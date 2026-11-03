@@ -165,4 +165,4 @@ This app has no multi-user authentication and must stay on a trusted local machi
 
 Small synthetic datasets, variable LLM judgments, strict extraction span boundaries, lexical multilingual retrieval limits and long-document context boundaries remain visible limitations. OCR, calibrated confidence, optional multilingual embeddings, broad merge/split inference, PDF report export, multi-user auth and distributed workers are future work. SQLite jobs are durable local processing, not a distributed queue.
 
-The supplied [GitHub repository](https://github.com/kairagz27/OrgDiff-AI) was already private and empty at the start. Local development does not imply that changes have been published; the first push requires the user's explicit approval.
+Source code: [kairagz27/OrgDiff-AI](https://github.com/kairagz27/OrgDiff-AI). Model weights, local credentials, runtime databases and user documents are excluded from version control.

@@ -41,4 +41,4 @@ The measured model result is not perfect: final hybrid full-diff finding F1 was 
 
 ## Publication
 
-The remote repository already existed and was private/empty. No first push is authorized solely by a local successful test run. Publication status must be stated explicitly after the user grants first-push permission. Model weights, local keys, `.env`, real documents, SQLite files and caches must remain excluded.
+The user approved the initial push on 3 November 2026 to the existing private repository `kairagz27/OrgDiff-AI`, branch `main`. Model weights, local keys, `.env`, real documents, SQLite files and caches are excluded from version control. GitHub publication concerns source code and synthetic evidence only; the application and inference continue to run locally.
