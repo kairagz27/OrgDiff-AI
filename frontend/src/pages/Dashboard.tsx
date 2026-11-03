@@ -1,0 +1,32 @@
+import { useState } from 'react'
+import { useMutation, useQueryClient } from '@tanstack/react-query'
+import { ArrowRight, ArrowUpRight, CheckCheck, FileSearch, Files, FolderOpen, GitCompareArrows, Loader2, Plus, Sparkles } from 'lucide-react'
+import { api } from '../lib/api'
+import { dateLabel, plural } from '../lib/labels'
+import { navigate } from '../App'
+import type { Project } from '../types'
+import { Button } from '../components/ui/button'
+import { Dialog } from '../components/ui/dialog'
+import { EmptyState, ErrorMessage, Loading } from '../components/shared'
+
+export function Dashboard({ projects, loading, error, retry, createOpen, setCreateOpen }: { projects?: Project[]; loading: boolean; error: unknown; retry: () => void; createOpen: boolean; setCreateOpen: (open: boolean) => void }) {
+  const client = useQueryClient()
+  const [name, setName] = useState('')
+  const [description, setDescription] = useState('')
+  const [search, setSearch] = useState('')
+  const created = (p: Project) => { void client.invalidateQueries({ queryKey: ['projects'] }); setCreateOpen(false); setName(''); setDescription(''); navigate(`project/${p.id}/documents`) }
+  const create = useMutation({ mutationFn: () => api.createProject(name.trim(), description.trim()), onSuccess: created })
+  const demo = useMutation({ mutationFn: api.createDemo, onSuccess: created })
+  const all = projects || []
+  const filtered = all.filter(p => `${p.name} ${p.description}`.toLowerCase().includes(search.toLowerCase()))
+  const stats = [{ label: 'Проектов анализа', value: all.length, icon: FolderOpen }, { label: 'Загружено документов', value: all.reduce((sum, p) => sum + p.document_count, 0), icon: Files }, { label: 'Выявлено изменений', value: all.reduce((sum, p) => sum + p.finding_count, 0), icon: GitCompareArrows }, { label: 'Проектов с выводами', value: all.filter(p => p.finding_count > 0).length, icon: CheckCheck }]
+  return <div className="page dashboard-page"><div className="page-heading"><div><p className="eyebrow">ОРГАНИЗАЦИОННАЯ АНАЛИТИКА</p><h1>Ясность в каждом изменении.</h1><p className="page-description">Сравнивайте структуры. Находите изменения. Проверяйте по источникам.</p></div><Button onClick={() => setCreateOpen(true)}><Plus size={17} />Новый анализ</Button></div>
+    <div className="stats-grid">{stats.map(s => <div className="stat" key={s.label}><div className="stat-icon"><s.icon size={19} strokeWidth={1.5} /></div><span>{s.label}</span><strong>{loading || error ? '—' : s.value}</strong></div>)}</div>
+    <section className="projects-section"><div className="section-heading"><div><h2>Ваши проекты <span className="count-label">{loading ? '…' : all.length}</span></h2><p>От документов до проверенного сравнительного отчёта</p></div><label className="search-field"><FileSearch size={17} /><input aria-label="Поиск проектов" value={search} onChange={e => setSearch(e.target.value)} placeholder="Найти проект…" /></label></div>
+      <ErrorMessage error={error} retry={retry} />{loading ? <Loading /> : !error && all.length === 0 ? <div className="welcome-workspace"><div className="comparison-symbol" aria-hidden="true"><span><Files size={27} strokeWidth={1.2} /></span><ArrowRight size={23} /><span><GitCompareArrows size={27} strokeWidth={1.2} /></span></div><h3>Начните с двух версий структуры</h3><p>Загрузите документы до и после реорганизации.<br />OrgDiff поможет увидеть, что изменилось и где нужна проверка.</p><Button onClick={() => setCreateOpen(true)}><Plus size={17} />Создать первый проект</Button><span className="supported-formats">PDF · DOCX · XLSX · CSV · JSON</span></div> : <div className="project-list">{filtered.length === 0 ? <EmptyState icon={<FileSearch size={24} />} title="Проектов не найдено" description="Попробуйте другое название или очистите поиск." /> : filtered.map(p => <a className="project-row" href={`#project/${p.id}/documents`} key={p.id}><div className="project-avatar"><FolderOpen size={22} strokeWidth={1.4} /></div><div className="project-row-main"><h3>{p.name}</h3><p>{p.description || 'Сравнение организационных структур'}</p><div className="project-meta"><span>{plural(p.document_count, 'документ', 'документа', 'документов')}</span><span>·</span><span>{plural(p.finding_count, 'изменение', 'изменения', 'изменений')}</span><span>·</span><span>{dateLabel(p.updated_at)}</span></div></div><span className={`project-status status-${p.latest_job?.status || 'draft'}`}>{p.latest_job?.status === 'completed' ? 'Задача завершена' : p.latest_job?.status === 'failed' ? 'Нужна проверка' : p.latest_job?.status === 'running' || p.latest_job?.status === 'queued' ? 'Обработка' : 'Черновик'}</span><ArrowUpRight size={20} /></a>)}</div>}
+    </section>
+    <section className="demo-banner"><div className="demo-icon"><Sparkles size={23} strokeWidth={1.5} /></div><div><span className="eyebrow">ПОПРОБУЙТЕ НА ПРИМЕРЕ</span><h3>Как меняется вымышленная компания?</h3><p>Создайте проект с демонстрационными документами и запустите настоящий анализ.</p></div><Button variant="secondary" onClick={() => demo.mutate()} disabled={demo.isPending}>{demo.isPending ? <Loader2 size={16} className="spin" /> : <ArrowRight size={16} />}Открыть демо</Button></section><ErrorMessage error={demo.error} />
+    <div className="workflow-caption"><span>01 <b>Загрузите документы</b></span><ArrowRight size={15} /><span>02 <b>Проверьте структуру</b></span><ArrowRight size={15} /><span>03 <b>Исследуйте изменения</b></span></div>
+    <Dialog open={createOpen} onOpenChange={setCreateOpen} title="Новый проект анализа" description="Один проект — одно сравнение структуры до и после реорганизации."><form onSubmit={e => { e.preventDefault(); create.mutate() }} className="form-stack"><label>Название проекта<input autoFocus required maxLength={160} value={name} onChange={e => setName(e.target.value)} placeholder="Например, реорганизация коммерческого блока" /></label><label>Описание <span className="muted">(необязательно)</span><textarea rows={3} maxLength={2000} value={description} onChange={e => setDescription(e.target.value)} placeholder="Контекст и цель сравнения" /></label><ErrorMessage error={create.error} /><div className="dialog-actions"><Button variant="secondary" type="button" onClick={() => setCreateOpen(false)}>Отмена</Button><Button type="submit" disabled={!name.trim() || create.isPending}>{create.isPending && <Loader2 size={16} className="spin" />}Создать проект<ArrowRight size={16} /></Button></div></form></Dialog>
+  </div>
+}
