@@ -78,7 +78,8 @@ def create_app(settings: Settings | None = None, *, initialize_database: bool = 
     @application.middleware("http")
     async def local_boundary(request: Request, call_next):
         origin = request.headers.get("origin")
-        if (origin and origin not in origins) or request.headers.get("sec-fetch-site") == "cross-site":
+        same_origin = str(request.base_url).rstrip("/")
+        if (origin and origin not in origins and origin != same_origin) or request.headers.get("sec-fetch-site") == "cross-site":
             return JSONResponse({"detail": "Доступ разрешён только из локального приложения"}, status_code=403)
         length = request.headers.get("content-length")
         if length and (not length.isdigit() or int(length) > (settings.max_upload_mb + 1) * 1024 * 1024):

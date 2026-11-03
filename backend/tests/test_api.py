@@ -152,3 +152,32 @@ def test_csv_formula_injection_escaped(client, app):
 def test_llm_cloud_endpoints_rejected():
     with pytest.raises(ValueError, match="loopback"):
         Settings(_env_file=None, llm_base_url="https://api.example.com/v1")
+
+
+def test_request_limit_without_content_length(tmp_path):
+    limited = create_app(Settings(_env_file=None, database_url=f"sqlite:///{tmp_path / 'limit.db'}",
+                                  data_dir=tmp_path / "uploads", worker_enabled=False, max_upload_mb=1), initialize_database=True)
+    with TestClient(limited, base_url="http://127.0.0.1") as client:
+        result = client.post("/api/projects", content=iter([b"x" * 1_100_000, b"x" * 1_100_000]),
+                             headers={"Content-Type": "application/json"})
+        assert result.status_code == 413
+
+
+def test_job_failure_is_persisted_and_bounded_recovery(client, app, monkeypatch):
+    from app import extraction
+
+    project_id = client.post("/api/projects/demo").json()["id"]
+    job_id = client.post(f"/api/projects/{project_id}/extract", json={"side": "before"}).json()["id"]
+
+    def fail(*args, **kwargs):
+        raise ValueError("Controlled parser failure")
+
+    monkeypatch.setattr(extraction, "extract_snapshot", fail)
+    assert app.state.worker.run_once()
+    result = client.get(f"/api/jobs/{job_id}").json()
+    assert result["status"] == "failed" and result["error"] == "Controlled parser failure"
+    with app.state.sessions.begin() as db:
+        db.execute(update(Job).where(Job.id == job_id).values(status="running", attempts=3, lease_until=time.time() - 1))
+    assert app.state.worker.claim() is None
+    result = client.get(f"/api/jobs/{job_id}").json()
+    assert result["status"] == "failed" and "трижды" in result["error"]

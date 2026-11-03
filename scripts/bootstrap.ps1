@@ -1,7 +1,11 @@
-param([string]$Python = 'py', [string]$Pnpm = 'pnpm')
+param([string]$Python = '', [string]$Pnpm = '')
 $ErrorActionPreference = 'Stop'
 $taskRoot = Split-Path $PSScriptRoot -Parent
 Set-Location $taskRoot
+if (!$Python) {
+    $bundledPython = Join-Path $env:USERPROFILE '.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe'
+    if (Test-Path $bundledPython) { $Python = $bundledPython } else { $Python = 'py' }
+}
 if (!(Test-Path '.venv/Scripts/python.exe')) {
     & $Python -m venv .venv
     if ($LASTEXITCODE) { throw 'Python 3.11+ is required. Pass -Python path/to/python.exe.' }
@@ -12,6 +16,10 @@ if ($LASTEXITCODE) { throw 'Local package installer update failed.' }
 if ($LASTEXITCODE) { throw 'Backend dependency installation failed.' }
 & '.venv/Scripts/python.exe' -m pip install -e . --no-deps
 if ($LASTEXITCODE) { throw 'Backend package installation failed.' }
-Push-Location frontend
-try { & $Pnpm install --frozen-lockfile; if ($LASTEXITCODE) { throw 'Frontend dependency installation failed.' } } finally { Pop-Location }
+if ($Pnpm) {
+    Push-Location frontend
+    try { & $Pnpm install --frozen-lockfile; if ($LASTEXITCODE) { throw 'Frontend dependency installation failed.' } } finally { Pop-Location }
+} else {
+    & (Join-Path $PSScriptRoot 'frontend.ps1') install --frozen-lockfile
+}
 Write-Output 'Ready. Copy .env.example to .env, set existing model paths, then run scripts/start-model.ps1 and scripts/start.ps1.'
