@@ -8,3 +8,7 @@
 *.docx binary
 *.xlsx binary
 *.png binary
+# Preserve the exact bytes covered by dataset seals and benchmark provenance.
+evaluation/portfolio_v1/* -text
+evaluation/results/*.json -text
+evaluation/results/*.md -text

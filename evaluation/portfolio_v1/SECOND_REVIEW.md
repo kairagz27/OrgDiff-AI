@@ -24,4 +24,4 @@ The set is deliberately patterned: each family supplies one row per category, an
 
 ## Disposition
 
-Pending author clarification/reseal of the channel wording above before the first benchmark. After any correction, retain this review and record the corrected dataset hash in the author's seal; do not retroactively describe a post-prediction correction as pre-benchmark review.
+Resolved before the first benchmark. The release coordinator clarified the English text-chat channel in `f24_game_moderation_e` and `f24_game_moderation_c`; gold labels stayed unchanged. The reviewer checked both corrected input sentences and their labels without inspecting predictions. Dataset version **1.0.1** was resealed at SHA256 `cad0f5cf91fe0cd2ef78a20cb2991b674546021f2000b9e23d75899df291238f`; the coordinator's `label_review.json` records the original seal, correction and reseal timing. This text clarification must remain disclosed as pre-benchmark label review, not hidden as if the original wording had been unambiguous.
