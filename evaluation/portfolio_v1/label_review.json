@@ -1,0 +1,114 @@
+{
+  "dataset_id": "orgdiff-portfolio-responsibility-pairs",
+  "version": "1.0.0",
+  "status": "sealed_before_first_algorithm_run",
+  "sealed_at_utc": "2026-11-03T06:40:25.623023+00:00",
+  "annotation_provenance": "AI-assisted synthetic labels authored by a separate agent; no independent human/native-speaker validation.",
+  "review_method": "Same-author AI second pass over all 96 newly authored pairs before any prediction access, plus deterministic structural checks. This is not an independent annotation agreement study.",
+  "author_blindness": {
+    "implementation_read": false,
+    "old_evaluation_cases_read": false,
+    "demo_cases_read": false,
+    "algorithm_predictions_read": false,
+    "algorithm_run_by_author": false
+  },
+  "semantic_review": {
+    "equivalence_check": "Full action set, object and explicit scope compared; actor/department changes alone ignored.",
+    "conflict_check": "Opposite duties or incompatible states checked under an explicit shared condition; different actions/objects/time windows remain non-conflicts.",
+    "ambiguity_check": "All 24 ambiguous pairs retain null labels and nonempty required-context questions.",
+    "language_check": "RU, KK, EN and cross-language text proofread by the AI author; native-speaker validation not performed.",
+    "independent_review_status": "Not yet performed at initial seal; a later labels-only reader may append a pre-benchmark review with explicit provenance.",
+    "disagreements": "No independent reviewer yet, so no inter-annotator agreement or disagreement statistic is claimed."
+  },
+  "preseal_adjustments": [
+    {
+      "case_id": "f05_rail_inspection_e",
+      "reason": "Made every-departure coverage explicit on both sides; no actor-scope ambiguity."
+    },
+    {
+      "case_id": "f09_kitchen_allergens_e",
+      "reason": "Aligned both trigger scopes to every contact of tongs A with peanut paste, rather than use versus contact."
+    },
+    {
+      "case_id": "f03_observatory_calibration_c",
+      "reason": "Required enabled versus disabled states throughout the same observing-session interval, avoiding sequential before-session actions."
+    },
+    {
+      "case_id": "f20_library_cataloguing_c",
+      "reason": "Required enabled versus disabled availability flags during the same ready-for-loan status."
+    },
+    {
+      "case_id": "f20_library_cataloguing_n",
+      "reason": "Changed the negative to different book collections with the same index, avoiding an implicit single-index exclusivity assumption."
+    },
+    {
+      "case_ids": [
+        "f19_vessel_hatches_e",
+        "f19_vessel_hatches_n",
+        "f19_vessel_hatches_a"
+      ],
+      "reason": "Specified verifying that the hatch is latched, rather than potentially inspecting the latch mechanism."
+    },
+    {
+      "case_id": "f23_animal_shelter_feeding_e",
+      "reason": "Specified one portion per occupied dog pen on both sides, avoiding a collective-portion reading."
+    }
+  ],
+  "structural_checks": {
+    "all_passed": true,
+    "unique_case_ids": 96,
+    "unique_text_pairs": 96,
+    "families": 24,
+    "categories_per_family": 4,
+    "family_split_overlap": 0,
+    "development_cases": 24,
+    "test_cases": 72,
+    "development_binary_cases_per_task": 18,
+    "test_binary_cases_per_task": 54,
+    "null_label_cases_excluded_from_binary_scoring": 24,
+    "missing_rationales": 0,
+    "ambiguous_without_required_context": 0,
+    "unicode_replacement_characters": 0,
+    "labels_are_strict_booleans_or_null": true,
+    "hash_split_reproduced": true
+  },
+  "counts": {
+    "by_category": {
+      "equivalent": 24,
+      "non_equivalent": 24,
+      "explicit_contradiction": 24,
+      "ambiguous": 24
+    },
+    "by_language": {
+      "ru": 24,
+      "kk": 24,
+      "en": 24,
+      "ru-kk": 8,
+      "en-ru": 8,
+      "en-kk": 4,
+      "ru-en": 4
+    },
+    "by_split": {
+      "test": 72,
+      "development": 24
+    }
+  },
+  "sha256_manifest": {
+    "cases.json": "cad0f5cf91fe0cd2ef78a20cb2991b674546021f2000b9e23d75899df291238f",
+    "DATASET_CARD.md": "8d677b8ba13013261f55aa0e16adc639c1d5c10894fb61121adb8af51ef9716e"
+  },
+  "immutability_policy": "No example or label changes after predictions within this version. A substantive pre-first-benchmark labels-only correction must be explained and resealed with replacement hashes. Post-benchmark changes require a new dataset version and a disclosed comparison.",
+  "pre_benchmark_second_review": {
+    "reviewer": "separate frontend agent, labels-only review",
+    "prediction_access": false,
+    "reviewed_cases": 96,
+    "changed_case_ids": [
+      "f24_game_moderation_e",
+      "f24_game_moderation_c"
+    ],
+    "reason": "Specify text chat rather than ambiguous voice/text mute. Gold labels unchanged.",
+    "previous_cases_sha256": "59751a7f11efe97147605b90fc455da52016ca5a6cb3c697103e7c90bf526d8f",
+    "resealed_version": "1.0.1",
+    "resealed_at": "2026-11-03T06:42:05.135280+00:00"
+  }
+}

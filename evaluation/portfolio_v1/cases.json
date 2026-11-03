@@ -1,0 +1,1496 @@
+{
+  "dataset_id": "orgdiff-portfolio-responsibility-pairs",
+  "version": "1.0.1",
+  "created_date": "2026-11-03",
+  "provenance": {
+    "authoring": "AI-assisted synthetic labels authored by a separate agent; no independent human/native-speaker validation.",
+    "independence": "The author did not inspect matching, extraction or analysis implementation, existing matching examples, demo examples or benchmark results before authoring.",
+    "external_human_annotation": false,
+    "fictional_entities": true,
+    "native_speaker_validation": false
+  },
+  "split_policy": {
+    "unit": "family_id",
+    "method": "Sort family IDs by ascending SHA256(seed + colon + family_id); first six families are development; remaining eighteen are test.",
+    "seed": "orgdiff-portfolio-v1-family-split-2026-11-03",
+    "development_families": [
+      "f03_observatory_calibration",
+      "f05_rail_inspection",
+      "f10_seed_bank_storage",
+      "f11_drone_field_boundary",
+      "f15_crane_exclusion_zone",
+      "f17_urban_tree_pruning"
+    ],
+    "test_families": [
+      "f01_archive_rescue",
+      "f02_greenhouse_pollination",
+      "f04_theatre_access",
+      "f06_aquarium_quarantine",
+      "f07_museum_pest_monitoring",
+      "f08_wind_turbine_isolation",
+      "f09_kitchen_allergens",
+      "f12_pool_access",
+      "f13_exam_supervision",
+      "f14_water_sampling",
+      "f16_fermentation_sampling",
+      "f18_lab_sample_retention",
+      "f19_vessel_hatches",
+      "f20_library_cataloguing",
+      "f21_textile_dye_batches",
+      "f22_film_prop_inventory",
+      "f23_animal_shelter_feeding",
+      "f24_game_moderation"
+    ],
+    "development_cases": 24,
+    "test_cases": 72
+  },
+  "label_policy": {
+    "equivalent": "Same operational action set, object and scope, including explicit conditions, timing, method and obligation strength. Actor or department changes alone do not change equivalence.",
+    "conflict": "Genuinely opposing duties or incompatible required states for the same object under the same condition. Different actions, objects or schedules are not automatically contradictions.",
+    "ambiguous": "Insufficient context to decide equivalence; gold_equivalent and gold_conflict are null. Exclude these cases from binary ground-truth scoring and report them separately.",
+    "language": "Language codes in source order; hyphenated codes mark cross-language pairs.",
+    "required_context": "Questions whose answers would resolve an ambiguous pair; empty for determinate pairs."
+  },
+  "families": [
+    {
+      "family_id": "f01_archive_rescue",
+      "topic": "Archival collection relocation"
+    },
+    {
+      "family_id": "f02_greenhouse_pollination",
+      "topic": "Greenhouse pollination"
+    },
+    {
+      "family_id": "f03_observatory_calibration",
+      "topic": "Observatory instrument calibration"
+    },
+    {
+      "family_id": "f04_theatre_access",
+      "topic": "Theatre access control"
+    },
+    {
+      "family_id": "f05_rail_inspection",
+      "topic": "Private industrial rail inspection"
+    },
+    {
+      "family_id": "f06_aquarium_quarantine",
+      "topic": "Aquarium quarantine release"
+    },
+    {
+      "family_id": "f07_museum_pest_monitoring",
+      "topic": "Museum pest traps"
+    },
+    {
+      "family_id": "f08_wind_turbine_isolation",
+      "topic": "Wind turbine maintenance isolation"
+    },
+    {
+      "family_id": "f09_kitchen_allergens",
+      "topic": "Fictional training kitchen utensils"
+    },
+    {
+      "family_id": "f10_seed_bank_storage",
+      "topic": "Seed bank humidity control"
+    },
+    {
+      "family_id": "f11_drone_field_boundary",
+      "topic": "Survey drone field operation"
+    },
+    {
+      "family_id": "f12_pool_access",
+      "topic": "Recreation pool access gates"
+    },
+    {
+      "family_id": "f13_exam_supervision",
+      "topic": "Examination room supervision"
+    },
+    {
+      "family_id": "f14_water_sampling",
+      "topic": "Reservoir sampling"
+    },
+    {
+      "family_id": "f15_crane_exclusion_zone",
+      "topic": "Crane work zone preparation"
+    },
+    {
+      "family_id": "f16_fermentation_sampling",
+      "topic": "Fictional fermentation pilot line"
+    },
+    {
+      "family_id": "f17_urban_tree_pruning",
+      "topic": "Urban tree pruning programme"
+    },
+    {
+      "family_id": "f18_lab_sample_retention",
+      "topic": "Materials laboratory sample retention"
+    },
+    {
+      "family_id": "f19_vessel_hatches",
+      "topic": "Vessel hatch control"
+    },
+    {
+      "family_id": "f20_library_cataloguing",
+      "topic": "Library collection classification"
+    },
+    {
+      "family_id": "f21_textile_dye_batches",
+      "topic": "Textile dye pilot batches"
+    },
+    {
+      "family_id": "f22_film_prop_inventory",
+      "topic": "Film set inert prop control"
+    },
+    {
+      "family_id": "f23_animal_shelter_feeding",
+      "topic": "Animal shelter feeding rounds"
+    },
+    {
+      "family_id": "f24_game_moderation",
+      "topic": "Fictional game lobby moderation"
+    }
+  ],
+  "cases": [
+    {
+      "id": "f01_archive_rescue_e",
+      "family_id": "f01_archive_rescue",
+      "split": "test",
+      "language": "ru",
+      "category": "equivalent",
+      "left": "При тревоге «Вода» хранитель обязан переместить коробки серии L на стеллаж D до 18:00.",
+      "right": "При тревоге «Вода» отдел сохранности должен до 18:00 перенести коробки серии L на стеллаж D.",
+      "gold_equivalent": true,
+      "gold_conflict": false,
+      "rationale": "Same mandatory relocation, collection, destination, trigger and deadline; the assigned actor changes.",
+      "required_context": []
+    },
+    {
+      "id": "f01_archive_rescue_n",
+      "family_id": "f01_archive_rescue",
+      "split": "test",
+      "language": "ru",
+      "category": "non_equivalent",
+      "left": "При тревоге «Вода» хранитель перемещает коробки серии L на стеллаж D.",
+      "right": "При тревоге «Вода» хранитель перемещает коробки серии K на стеллаж D.",
+      "gold_equivalent": false,
+      "gold_conflict": false,
+      "rationale": "The action and destination match, but collection identifiers designate different objects.",
+      "required_context": []
+    },
+    {
+      "id": "f01_archive_rescue_c",
+      "family_id": "f01_archive_rescue",
+      "split": "test",
+      "language": "ru",
+      "category": "explicit_contradiction",
+      "left": "При тревоге «Вода» хранитель обязан переместить коробки серии L на стеллаж D.",
+      "right": "При тревоге «Вода» хранителю запрещено перемещать коробки серии L на стеллаж D.",
+      "gold_equivalent": false,
+      "gold_conflict": true,
+      "rationale": "The same relocation under the same trigger is required versus prohibited.",
+      "required_context": []
+    },
+    {
+      "id": "f01_archive_rescue_a",
+      "family_id": "f01_archive_rescue",
+      "split": "test",
+      "language": "ru",
+      "category": "ambiguous",
+      "left": "При тревоге «Вода» хранитель перемещает коробки серии L на стеллаж D.",
+      "right": "Оператор переносит повреждённые коробки на резервный стеллаж.",
+      "gold_equivalent": null,
+      "gold_conflict": null,
+      "rationale": "The second duty does not identify the collection, destination or activating event.",
+      "required_context": [
+        "Whether damaged boxes means series L",
+        "Whether the reserve shelf is D",
+        "Whether the second duty is activated by the Water alarm"
+      ]
+    },
+    {
+      "id": "f02_greenhouse_pollination_e",
+      "family_id": "f02_greenhouse_pollination",
+      "split": "test",
+      "language": "kk",
+      "category": "equivalent",
+      "left": "Бағбан әр сейсенбіде сағат 08:00-де B аймағындағы қызанақ гүлдерін қолмен тозаңдандыруға міндетті.",
+      "right": "Бау-бақша тобы әр сейсенбі күні сағат 08:00-де B аймағының қызанақ гүлдерін қолмен тозаңдандыруы тиіс.",
+      "gold_equivalent": true,
+      "gold_conflict": false,
+      "rationale": "The crop, zone, method and weekly time are identical; assigning a team does not change the function.",
+      "required_context": []
+    },
+    {
+      "id": "f02_greenhouse_pollination_n",
+      "family_id": "f02_greenhouse_pollination",
+      "split": "test",
+      "language": "kk",
+      "category": "non_equivalent",
+      "left": "Бағбан B аймағындағы қызанақ гүлдерін қолмен тозаңдандырады.",
+      "right": "Бағбан B аймағындағы бұрыш гүлдерін қолмен тозаңдандырады.",
+      "gold_equivalent": false,
+      "gold_conflict": false,
+      "rationale": "Tomato and pepper flowers are distinct objects with the same action and zone.",
+      "required_context": []
+    },
+    {
+      "id": "f02_greenhouse_pollination_c",
+      "family_id": "f02_greenhouse_pollination",
+      "split": "test",
+      "language": "kk",
+      "category": "explicit_contradiction",
+      "left": "Әр сейсенбіде сағат 08:00-де B аймағындағы қызанақ гүлдерін қолмен тозаңдандыру міндетті.",
+      "right": "Әр сейсенбіде сағат 08:00-де B аймағындағы қызанақ гүлдерін қолмен тозаңдандыруға тыйым салынады.",
+      "gold_equivalent": false,
+      "gold_conflict": true,
+      "rationale": "The same pollination operation at the same time is mandatory versus forbidden.",
+      "required_context": []
+    },
+    {
+      "id": "f02_greenhouse_pollination_a",
+      "family_id": "f02_greenhouse_pollination",
+      "split": "test",
+      "language": "kk",
+      "category": "ambiguous",
+      "left": "Бағбан әр сейсенбіде B аймағындағы қызанақ гүлдерін қолмен тозаңдандырады.",
+      "right": "Бағбан жылыжайдағы гүлдерді тозаңдандырады.",
+      "gold_equivalent": null,
+      "gold_conflict": null,
+      "rationale": "The broad greenhouse wording leaves crop, zone, method and timing unspecified.",
+      "required_context": [
+        "Which flowers the broad duty covers",
+        "Whether hand pollination is intended",
+        "Whether the Tuesday schedule applies"
+      ]
+    },
+    {
+      "id": "f03_observatory_calibration_e",
+      "family_id": "f03_observatory_calibration",
+      "split": "development",
+      "language": "en",
+      "category": "equivalent",
+      "left": "The night technician must calibrate spectrograph P with lamp R before every observing session.",
+      "right": "Before each observing session, the instrumentation team is required to calibrate spectrograph P using lamp R.",
+      "gold_equivalent": true,
+      "gold_conflict": false,
+      "rationale": "Same instrument, source, obligation and pre-session condition; actor wording is immaterial.",
+      "required_context": []
+    },
+    {
+      "id": "f03_observatory_calibration_n",
+      "family_id": "f03_observatory_calibration",
+      "split": "development",
+      "language": "en",
+      "category": "non_equivalent",
+      "left": "The technician calibrates spectrograph P with lamp R before each observing session.",
+      "right": "The technician calibrates spectrograph P with lamp R after each observing session.",
+      "gold_equivalent": false,
+      "gold_conflict": false,
+      "rationale": "Before-session and after-session calibrations occupy different time scopes and can both be performed.",
+      "required_context": []
+    },
+    {
+      "id": "f03_observatory_calibration_c",
+      "family_id": "f03_observatory_calibration",
+      "split": "development",
+      "language": "en",
+      "category": "explicit_contradiction",
+      "left": "Throughout each observing session, the technician must keep automatic calibration on spectrograph P enabled.",
+      "right": "Throughout each observing session, the technician must keep automatic calibration on spectrograph P disabled.",
+      "gold_equivalent": false,
+      "gold_conflict": true,
+      "rationale": "The same automatic-calibration setting must have opposite states throughout the same observing-session interval.",
+      "required_context": []
+    },
+    {
+      "id": "f03_observatory_calibration_a",
+      "family_id": "f03_observatory_calibration",
+      "split": "development",
+      "language": "en",
+      "category": "ambiguous",
+      "left": "The technician calibrates spectrograph P with lamp R before each observing session.",
+      "right": "The engineer checks the instrument before use.",
+      "gold_equivalent": null,
+      "gold_conflict": null,
+      "rationale": "Checking may not mean the specified calibration; the instrument and session boundary are unnamed.",
+      "required_context": [
+        "Which instrument is checked",
+        "Whether checking includes calibration with lamp R",
+        "Whether use means each observing session"
+      ]
+    },
+    {
+      "id": "f04_theatre_access_e",
+      "family_id": "f04_theatre_access",
+      "split": "test",
+      "language": "ru-kk",
+      "category": "equivalent",
+      "left": "Перед каждым спектаклем дежурный обязан проверить, свободен ли проход E2.",
+      "right": "Кезекші әр спектакль алдында E2 өту жолының бос екенін тексеруге міндетті.",
+      "gold_equivalent": true,
+      "gold_conflict": false,
+      "rationale": "Both languages require the same clearance check of passage E2 before each performance.",
+      "required_context": []
+    },
+    {
+      "id": "f04_theatre_access_n",
+      "family_id": "f04_theatre_access",
+      "split": "test",
+      "language": "ru-kk",
+      "category": "non_equivalent",
+      "left": "Перед каждым спектаклем дежурный проверяет проход E2.",
+      "right": "Кезекші әр спектакль алдында E3 өту жолын тексереді.",
+      "gold_equivalent": false,
+      "gold_conflict": false,
+      "rationale": "E2 and E3 identify different passages; the checking operation is otherwise the same.",
+      "required_context": []
+    },
+    {
+      "id": "f04_theatre_access_c",
+      "family_id": "f04_theatre_access",
+      "split": "test",
+      "language": "ru-kk",
+      "category": "explicit_contradiction",
+      "left": "После объявления «Зал пуст» дежурный обязан закрыть дверь S4.",
+      "right": "«Зал бос» деген хабардан кейін кезекші S4 есігін жабуға тиіс емес; оны жабуға тыйым салынады.",
+      "gold_equivalent": false,
+      "gold_conflict": true,
+      "rationale": "After the same hall-empty announcement, closing S4 is required versus expressly prohibited.",
+      "required_context": []
+    },
+    {
+      "id": "f04_theatre_access_a",
+      "family_id": "f04_theatre_access",
+      "split": "test",
+      "language": "ru-kk",
+      "category": "ambiguous",
+      "left": "Перед каждым спектаклем дежурный проверяет, свободен ли проход E2.",
+      "right": "Кезекші негізгі өту жолын тексереді.",
+      "gold_equivalent": null,
+      "gold_conflict": null,
+      "rationale": "The Kazakh duty leaves route identity, clearance criterion and timing implicit.",
+      "required_context": [
+        "Whether the main passage is E2",
+        "Whether the check concerns clearance",
+        "Whether it occurs before every performance"
+      ]
+    },
+    {
+      "id": "f05_rail_inspection_e",
+      "family_id": "f05_rail_inspection",
+      "split": "development",
+      "language": "ru",
+      "category": "equivalent",
+      "left": "До каждого выезда вагонетки на ветку «Север» мастер и путевой техник совместно осматривают стрелку N7.",
+      "right": "Перед каждым выездом вагонетки на ветку «Север» путевой техник вместе с мастером осматривает стрелку N7.",
+      "gold_equivalent": true,
+      "gold_conflict": false,
+      "rationale": "The same jointly performed switch inspection precedes every departure onto the northern branch.",
+      "required_context": []
+    },
+    {
+      "id": "f05_rail_inspection_n",
+      "family_id": "f05_rail_inspection",
+      "split": "development",
+      "language": "ru",
+      "category": "non_equivalent",
+      "left": "До выхода вагонетки на ветку «Север» техник осматривает стрелку N7.",
+      "right": "До выхода вагонетки на ветку «Юг» техник осматривает стрелку N7.",
+      "gold_equivalent": false,
+      "gold_conflict": false,
+      "rationale": "The departure branch changes the triggering condition of the same inspection.",
+      "required_context": []
+    },
+    {
+      "id": "f05_rail_inspection_c",
+      "family_id": "f05_rail_inspection",
+      "split": "development",
+      "language": "ru",
+      "category": "explicit_contradiction",
+      "left": "При красном индикаторе N7 диспетчер обязан запретить выезд вагонетки на ветку «Север».",
+      "right": "При красном индикаторе N7 диспетчер обязан разрешить выезд вагонетки на ветку «Север».",
+      "gold_equivalent": false,
+      "gold_conflict": true,
+      "rationale": "The same red indicator requires opposite authorization decisions for the same departure.",
+      "required_context": []
+    },
+    {
+      "id": "f05_rail_inspection_a",
+      "family_id": "f05_rail_inspection",
+      "split": "development",
+      "language": "ru",
+      "category": "ambiguous",
+      "left": "До выхода вагонетки на ветку «Север» техник осматривает стрелку N7.",
+      "right": "Техник осматривает стрелки перед началом работы.",
+      "gold_equivalent": null,
+      "gold_conflict": null,
+      "rationale": "The general duty does not establish switch coverage or whether a work-start check covers each departure.",
+      "required_context": [
+        "Whether N7 is included",
+        "Whether work starts coincide with every northern-branch departure"
+      ]
+    },
+    {
+      "id": "f06_aquarium_quarantine_e",
+      "family_id": "f06_aquarium_quarantine",
+      "split": "test",
+      "language": "kk",
+      "category": "equivalent",
+      "left": "Аквариум маманы жаңа балықтарды негізгі бассейнге жібермес бұрын Q бөлмесінде 14 күн ұстауға міндетті.",
+      "right": "Жаңа балықтар негізгі бассейнге жіберілгенге дейін оларды Q бөлмесінде 14 күн ұстау карантин тобының міндеті.",
+      "gold_equivalent": true,
+      "gold_conflict": false,
+      "rationale": "Same fish, holding room, duration and release sequence; the responsible actor differs.",
+      "required_context": []
+    },
+    {
+      "id": "f06_aquarium_quarantine_n",
+      "family_id": "f06_aquarium_quarantine",
+      "split": "test",
+      "language": "kk",
+      "category": "non_equivalent",
+      "left": "Маман жаңа балықтарды Q бөлмесінде 14 күн ұстайды.",
+      "right": "Маман жаңа балықтарды Q бөлмесінде 7 күн ұстайды.",
+      "gold_equivalent": false,
+      "gold_conflict": false,
+      "rationale": "The holding durations differ; neither duty explicitly forbids a longer stay.",
+      "required_context": []
+    },
+    {
+      "id": "f06_aquarium_quarantine_c",
+      "family_id": "f06_aquarium_quarantine",
+      "split": "test",
+      "language": "kk",
+      "category": "explicit_contradiction",
+      "left": "Q-17 белгісі бар балықтарды бүгін негізгі бассейнге жіберу міндетті.",
+      "right": "Q-17 белгісі бар балықтарды бүгін негізгі бассейнге жіберуге тыйым салынады.",
+      "gold_equivalent": false,
+      "gold_conflict": true,
+      "rationale": "Release of the same tagged fish today is required versus forbidden.",
+      "required_context": []
+    },
+    {
+      "id": "f06_aquarium_quarantine_a",
+      "family_id": "f06_aquarium_quarantine",
+      "split": "test",
+      "language": "kk",
+      "category": "ambiguous",
+      "left": "Маман жаңа балықтарды негізгі бассейнге жібермес бұрын Q бөлмесінде 14 күн ұстайды.",
+      "right": "Маман балықтарды карантинде ұстайды.",
+      "gold_equivalent": null,
+      "gold_conflict": null,
+      "rationale": "Fish population, room, holding period and release condition are missing from the general duty.",
+      "required_context": [
+        "Which fish are covered",
+        "Whether quarantine means room Q",
+        "Whether the duration is 14 days before release"
+      ]
+    },
+    {
+      "id": "f07_museum_pest_monitoring_e",
+      "family_id": "f07_museum_pest_monitoring",
+      "split": "test",
+      "language": "en",
+      "category": "equivalent",
+      "left": "Every Friday, the conservation unit must replace the adhesive cards in insect traps M1 through M6.",
+      "right": "The gallery steward is required to change the sticky cards in traps M1–M6 each Friday.",
+      "gold_equivalent": true,
+      "gold_conflict": false,
+      "rationale": "Replace/change and adhesive/sticky are synonymous here; traps and weekly schedule match.",
+      "required_context": []
+    },
+    {
+      "id": "f07_museum_pest_monitoring_n",
+      "family_id": "f07_museum_pest_monitoring",
+      "split": "test",
+      "language": "en",
+      "category": "non_equivalent",
+      "left": "Every Friday, the steward replaces the adhesive cards in traps M1 through M6.",
+      "right": "Every Friday, the steward counts insects on the adhesive cards in traps M1 through M6.",
+      "gold_equivalent": false,
+      "gold_conflict": false,
+      "rationale": "Replacing cards and counting insects are separate compatible operations on the same cards.",
+      "required_context": []
+    },
+    {
+      "id": "f07_museum_pest_monitoring_c",
+      "family_id": "f07_museum_pest_monitoring",
+      "split": "test",
+      "language": "en",
+      "category": "explicit_contradiction",
+      "left": "During the sealed-room trial, the steward must remove trap M3 from room H.",
+      "right": "During the sealed-room trial, the steward must keep trap M3 in room H and must not remove it.",
+      "gold_equivalent": false,
+      "gold_conflict": true,
+      "rationale": "The same trial requires removal versus continued presence of the same trap in the same room.",
+      "required_context": []
+    },
+    {
+      "id": "f07_museum_pest_monitoring_a",
+      "family_id": "f07_museum_pest_monitoring",
+      "split": "test",
+      "language": "en",
+      "category": "ambiguous",
+      "left": "Every Friday, the steward replaces the adhesive cards in traps M1 through M6.",
+      "right": "The steward services the gallery traps regularly.",
+      "gold_equivalent": null,
+      "gold_conflict": null,
+      "rationale": "Servicing does not specify card replacement, trap coverage or the Friday schedule.",
+      "required_context": [
+        "Which traps belong to the gallery set",
+        "Whether servicing includes card replacement",
+        "What regularly means"
+      ]
+    },
+    {
+      "id": "f08_wind_turbine_isolation_e",
+      "family_id": "f08_wind_turbine_isolation",
+      "split": "test",
+      "language": "en-ru",
+      "category": "equivalent",
+      "left": "Before maintenance on turbine W8 begins, the shift lead must lock isolation switch I8 in the OFF position.",
+      "right": "До начала обслуживания турбины W8 начальник смены обязан заблокировать изолирующий выключатель I8 в положении «ВЫКЛ».",
+      "gold_equivalent": true,
+      "gold_conflict": false,
+      "rationale": "The device, locked-off state and maintenance-start condition match across languages.",
+      "required_context": []
+    },
+    {
+      "id": "f08_wind_turbine_isolation_n",
+      "family_id": "f08_wind_turbine_isolation",
+      "split": "test",
+      "language": "en-ru",
+      "category": "non_equivalent",
+      "left": "Before maintenance on turbine W8, the shift lead must lock isolation switch I8 in the OFF position.",
+      "right": "Перед обслуживанием турбины W8 начальник смены может заблокировать выключатель I8 в положении «ВЫКЛ».",
+      "gold_equivalent": false,
+      "gold_conflict": false,
+      "rationale": "A required lockout and a permitted lockout differ in obligation strength; permission is not an opposite command.",
+      "required_context": []
+    },
+    {
+      "id": "f08_wind_turbine_isolation_c",
+      "family_id": "f08_wind_turbine_isolation",
+      "split": "test",
+      "language": "en-ru",
+      "category": "explicit_contradiction",
+      "left": "While maintenance permit P8 remains open, the shift lead must keep switch I8 OFF.",
+      "right": "Пока разрешение P8 на обслуживание открыто, начальник смены обязан держать выключатель I8 включённым.",
+      "gold_equivalent": false,
+      "gold_conflict": true,
+      "rationale": "For the same open-permit interval, the same switch must be OFF versus ON.",
+      "required_context": []
+    },
+    {
+      "id": "f08_wind_turbine_isolation_a",
+      "family_id": "f08_wind_turbine_isolation",
+      "split": "test",
+      "language": "en-ru",
+      "category": "ambiguous",
+      "left": "Before maintenance on turbine W8, the shift lead locks isolation switch I8 in the OFF position.",
+      "right": "Начальник смены отключает установку перед работами.",
+      "gold_equivalent": null,
+      "gold_conflict": null,
+      "rationale": "The Russian wording omits installation identity, switch, locking action and maintenance scope.",
+      "required_context": [
+        "Whether the installation is W8",
+        "Whether shutting down includes locking I8 OFF",
+        "Which works trigger the duty"
+      ]
+    },
+    {
+      "id": "f09_kitchen_allergens_e",
+      "family_id": "f09_kitchen_allergens",
+      "split": "test",
+      "language": "ru",
+      "category": "equivalent",
+      "left": "Повар учебной кухни обязан мыть щипцы A после каждого контакта с арахисовой пастой.",
+      "right": "После каждого контакта щипцов A с арахисовой пастой их мойка входит в обязанности кухонной команды.",
+      "gold_equivalent": true,
+      "gold_conflict": false,
+      "rationale": "The same utensil must be washed after each peanut-paste contact; actor and wording change.",
+      "required_context": []
+    },
+    {
+      "id": "f09_kitchen_allergens_n",
+      "family_id": "f09_kitchen_allergens",
+      "split": "test",
+      "language": "ru",
+      "category": "non_equivalent",
+      "left": "Повар моет щипцы A после каждого контакта с арахисовой пастой.",
+      "right": "Повар моет стол A после каждого контакта с арахисовой пастой.",
+      "gold_equivalent": false,
+      "gold_conflict": false,
+      "rationale": "The object changes from tongs to a table despite a shared identifier and trigger.",
+      "required_context": []
+    },
+    {
+      "id": "f09_kitchen_allergens_c",
+      "family_id": "f09_kitchen_allergens",
+      "split": "test",
+      "language": "ru",
+      "category": "explicit_contradiction",
+      "left": "Для партии с меткой «Без орехов» повар обязан использовать только щипцы B.",
+      "right": "Для партии с меткой «Без орехов» повару запрещено использовать щипцы B.",
+      "gold_equivalent": false,
+      "gold_conflict": true,
+      "rationale": "Using B is mandatory for the same labelled batch versus prohibited for that batch.",
+      "required_context": []
+    },
+    {
+      "id": "f09_kitchen_allergens_a",
+      "family_id": "f09_kitchen_allergens",
+      "split": "test",
+      "language": "ru",
+      "category": "ambiguous",
+      "left": "Повар моет щипцы A после каждого контакта с арахисовой пастой.",
+      "right": "Повар очищает инвентарь после работы с аллергенами.",
+      "gold_equivalent": null,
+      "gold_conflict": null,
+      "rationale": "The broader duty leaves utensil set, cleaning method and per-contact trigger unresolved.",
+      "required_context": [
+        "Whether the inventory includes tongs A",
+        "Whether cleaning means washing",
+        "Whether every contact or only end-of-task cleaning is required"
+      ]
+    },
+    {
+      "id": "f10_seed_bank_storage_e",
+      "family_id": "f10_seed_bank_storage",
+      "split": "development",
+      "language": "kk",
+      "category": "equivalent",
+      "left": "Тұқым банкіне жауапты маман S бөлмесінің ылғалдылығын күн сайын сағат 09:00-де өлшеуге міндетті.",
+      "right": "Сақтау тобы күн сайын сағат 09:00-де S бөлмесіндегі ылғалдылықты өлшеуі тиіс.",
+      "gold_equivalent": true,
+      "gold_conflict": false,
+      "rationale": "Same measured property, room and daily time; department assignment does not change the function.",
+      "required_context": []
+    },
+    {
+      "id": "f10_seed_bank_storage_n",
+      "family_id": "f10_seed_bank_storage",
+      "split": "development",
+      "language": "kk",
+      "category": "non_equivalent",
+      "left": "Маман S бөлмесінің ылғалдылығын күн сайын өлшейді.",
+      "right": "Маман S бөлмесінің температурасын күн сайын өлшейді.",
+      "gold_equivalent": false,
+      "gold_conflict": false,
+      "rationale": "Humidity and temperature are different measured properties of the same room.",
+      "required_context": []
+    },
+    {
+      "id": "f10_seed_bank_storage_c",
+      "family_id": "f10_seed_bank_storage",
+      "split": "development",
+      "language": "kk",
+      "category": "explicit_contradiction",
+      "left": "Ылғалдылық 60 пайыздан асқанда маман S бөлмесіндегі құрғатқышты қосуға міндетті.",
+      "right": "Ылғалдылық 60 пайыздан асқанда маман S бөлмесіндегі құрғатқышты қоспауға міндетті.",
+      "gold_equivalent": false,
+      "gold_conflict": true,
+      "rationale": "The same threshold requires activating the same dehumidifier versus not activating it.",
+      "required_context": []
+    },
+    {
+      "id": "f10_seed_bank_storage_a",
+      "family_id": "f10_seed_bank_storage",
+      "split": "development",
+      "language": "kk",
+      "category": "ambiguous",
+      "left": "Маман S бөлмесінің ылғалдылығын күн сайын сағат 09:00-де өлшейді.",
+      "right": "Маман сақтау жағдайын тексереді.",
+      "gold_equivalent": null,
+      "gold_conflict": null,
+      "rationale": "The general check does not establish room, measured property or daily measurement time.",
+      "required_context": [
+        "Whether S is covered",
+        "Whether the check includes humidity measurement",
+        "Whether the daily 09:00 schedule applies"
+      ]
+    },
+    {
+      "id": "f11_drone_field_boundary_e",
+      "family_id": "f11_drone_field_boundary",
+      "split": "development",
+      "language": "en",
+      "category": "equivalent",
+      "left": "For every flight over plot D, the pilot and observer must jointly verify geofence file G2 before takeoff.",
+      "right": "Before each takeoff for plot D, checking geofence file G2 is a shared duty of the observer and pilot.",
+      "gold_equivalent": true,
+      "gold_conflict": false,
+      "rationale": "The file, flight area, timing and shared responsibility match.",
+      "required_context": []
+    },
+    {
+      "id": "f11_drone_field_boundary_n",
+      "family_id": "f11_drone_field_boundary",
+      "split": "development",
+      "language": "en",
+      "category": "non_equivalent",
+      "left": "Before every flight over plot D, the pilot verifies geofence file G2.",
+      "right": "Before the first flight of each month over plot D, the pilot verifies geofence file G2.",
+      "gold_equivalent": false,
+      "gold_conflict": false,
+      "rationale": "Every-flight verification is broader than first-flight-of-month verification; the duties are compatible.",
+      "required_context": []
+    },
+    {
+      "id": "f11_drone_field_boundary_c",
+      "family_id": "f11_drone_field_boundary",
+      "split": "development",
+      "language": "en",
+      "category": "explicit_contradiction",
+      "left": "If beacon B is red, the pilot must cancel the scheduled takeoff from pad D.",
+      "right": "If beacon B is red, the pilot must carry out the scheduled takeoff from pad D.",
+      "gold_equivalent": false,
+      "gold_conflict": true,
+      "rationale": "The same red beacon and scheduled takeoff require cancellation versus execution.",
+      "required_context": []
+    },
+    {
+      "id": "f11_drone_field_boundary_a",
+      "family_id": "f11_drone_field_boundary",
+      "split": "development",
+      "language": "en",
+      "category": "ambiguous",
+      "left": "Before every flight over plot D, the pilot verifies geofence file G2.",
+      "right": "The pilot confirms the boundary before flying.",
+      "gold_equivalent": null,
+      "gold_conflict": null,
+      "rationale": "The boundary and confirmation procedure may or may not denote plot D and file G2.",
+      "required_context": [
+        "Which plot boundary is meant",
+        "Whether confirmation requires verifying file G2",
+        "Whether the duty applies to every flight"
+      ]
+    },
+    {
+      "id": "f12_pool_access_e",
+      "family_id": "f12_pool_access",
+      "split": "test",
+      "language": "en-kk",
+      "category": "equivalent",
+      "left": "At 21:00 every day, the duty attendant must lock the east pool gate.",
+      "right": "Кезекші күн сайын сағат 21:00-де бассейннің шығыс қақпасын құлыптауға міндетті.",
+      "gold_equivalent": true,
+      "gold_conflict": false,
+      "rationale": "The same east gate must be locked at the same daily time in both languages.",
+      "required_context": []
+    },
+    {
+      "id": "f12_pool_access_n",
+      "family_id": "f12_pool_access",
+      "split": "test",
+      "language": "en-kk",
+      "category": "non_equivalent",
+      "left": "At 21:00 every day, the duty attendant locks the east pool gate.",
+      "right": "Кезекші күн сайын сағат 21:00-де бассейннің батыс қақпасын құлыптайды.",
+      "gold_equivalent": false,
+      "gold_conflict": false,
+      "rationale": "East and west identify different pool gates.",
+      "required_context": []
+    },
+    {
+      "id": "f12_pool_access_c",
+      "family_id": "f12_pool_access",
+      "split": "test",
+      "language": "en-kk",
+      "category": "explicit_contradiction",
+      "left": "While the CLOSED sign is displayed, the attendant must keep the east pool gate locked.",
+      "right": "«ЖАБЫҚ» белгісі тұрғанда кезекші бассейннің шығыс қақпасын құлыпсыз ұстауға міндетті.",
+      "gold_equivalent": false,
+      "gold_conflict": true,
+      "rationale": "During the same sign interval, the same gate must remain locked versus unlocked.",
+      "required_context": []
+    },
+    {
+      "id": "f12_pool_access_a",
+      "family_id": "f12_pool_access",
+      "split": "test",
+      "language": "en-kk",
+      "category": "ambiguous",
+      "left": "At 21:00 every day, the duty attendant locks the east pool gate.",
+      "right": "Кезекші бассейннің қақпасын кешке жабады.",
+      "gold_equivalent": null,
+      "gold_conflict": null,
+      "rationale": "The Kazakh sentence does not identify the gate, exact time or whether closing includes locking.",
+      "required_context": [
+        "Which gate is meant",
+        "Whether closing includes locking",
+        "Whether evening means daily at 21:00"
+      ]
+    },
+    {
+      "id": "f13_exam_supervision_e",
+      "family_id": "f13_exam_supervision",
+      "split": "test",
+      "language": "ru",
+      "category": "equivalent",
+      "left": "Перед началом каждого экзамена в аудитории T куратор обязан сверить номер студента с допуском.",
+      "right": "В аудитории T перед каждым экзаменом проверка соответствия номера студента номеру в допуске возложена на экзаменационную комиссию.",
+      "gold_equivalent": true,
+      "gold_conflict": false,
+      "rationale": "Both duties compare the same student identifier against the same authorization before each exam in room T.",
+      "required_context": []
+    },
+    {
+      "id": "f13_exam_supervision_n",
+      "family_id": "f13_exam_supervision",
+      "split": "test",
+      "language": "ru",
+      "category": "non_equivalent",
+      "left": "Перед экзаменом куратор сверяет номер студента с допуском.",
+      "right": "Перед экзаменом куратор сверяет номер аудитории с допуском.",
+      "gold_equivalent": false,
+      "gold_conflict": false,
+      "rationale": "The checked identifier is a student number versus a room number.",
+      "required_context": []
+    },
+    {
+      "id": "f13_exam_supervision_c",
+      "family_id": "f13_exam_supervision",
+      "split": "test",
+      "language": "ru",
+      "category": "explicit_contradiction",
+      "left": "При метке «Допуск отозван» куратор обязан отказать студенту во входе в аудиторию T.",
+      "right": "При метке «Допуск отозван» куратор обязан разрешить студенту вход в аудиторию T.",
+      "gold_equivalent": false,
+      "gold_conflict": true,
+      "rationale": "The same revoked-authorization label requires opposite access decisions for the same room.",
+      "required_context": []
+    },
+    {
+      "id": "f13_exam_supervision_a",
+      "family_id": "f13_exam_supervision",
+      "split": "test",
+      "language": "ru",
+      "category": "ambiguous",
+      "left": "Перед каждым экзаменом в аудитории T куратор сверяет номер студента с допуском.",
+      "right": "Куратор проверяет документы участников.",
+      "gold_equivalent": null,
+      "gold_conflict": null,
+      "rationale": "The broad document check does not establish identifier, authorization type, room or timing.",
+      "required_context": [
+        "Which participants and documents are covered",
+        "Whether student numbers are compared against authorizations",
+        "Whether this occurs before each exam in room T"
+      ]
+    },
+    {
+      "id": "f14_water_sampling_e",
+      "family_id": "f14_water_sampling",
+      "split": "test",
+      "language": "kk",
+      "category": "equivalent",
+      "left": "Зертхана маманы әр дүйсенбіде R2 су қоймасының беткі қабатынан су сынамасын алуға міндетті.",
+      "right": "Әр дүйсенбі күні R2 су қоймасының беткі қабатынан су сынамасын алу далалық топқа жүктеледі.",
+      "gold_equivalent": true,
+      "gold_conflict": false,
+      "rationale": "Both duties take the same surface-water sample at the same reservoir each Monday; the actor changes.",
+      "required_context": []
+    },
+    {
+      "id": "f14_water_sampling_n",
+      "family_id": "f14_water_sampling",
+      "split": "test",
+      "language": "kk",
+      "category": "non_equivalent",
+      "left": "Маман R2 су қоймасының беткі қабатынан су сынамасын алады.",
+      "right": "Маман R2 су қоймасының түбінен су сынамасын алады.",
+      "gold_equivalent": false,
+      "gold_conflict": false,
+      "rationale": "Surface and bottom sampling select different physical scopes within the same reservoir.",
+      "required_context": []
+    },
+    {
+      "id": "f14_water_sampling_c",
+      "family_id": "f14_water_sampling",
+      "split": "test",
+      "language": "kk",
+      "category": "explicit_contradiction",
+      "left": "«Сынама алу басталсын» деген белгі берілгенде маман V2 кранын ашуға міндетті.",
+      "right": "«Сынама алу басталсын» деген белгі берілгенде маман V2 кранын ашпауға міндетті.",
+      "gold_equivalent": false,
+      "gold_conflict": true,
+      "rationale": "The same signal requires opening V2 versus an explicit duty not to open it.",
+      "required_context": []
+    },
+    {
+      "id": "f14_water_sampling_a",
+      "family_id": "f14_water_sampling",
+      "split": "test",
+      "language": "kk",
+      "category": "ambiguous",
+      "left": "Маман әр дүйсенбіде R2 су қоймасының беткі қабатынан су сынамасын алады.",
+      "right": "Маман су сынамасын алады.",
+      "gold_equivalent": null,
+      "gold_conflict": null,
+      "rationale": "Location, depth and sampling schedule are omitted.",
+      "required_context": [
+        "Which reservoir and depth are covered",
+        "Whether sampling is scheduled every Monday"
+      ]
+    },
+    {
+      "id": "f15_crane_exclusion_zone_e",
+      "family_id": "f15_crane_exclusion_zone",
+      "split": "development",
+      "language": "en",
+      "category": "equivalent",
+      "left": "Before every lift with crane C4, the site marshal must place barrier cones along boundary Z.",
+      "right": "The rigging unit is required to set out cones on boundary Z before each C4 lift.",
+      "gold_equivalent": true,
+      "gold_conflict": false,
+      "rationale": "Same crane, cones, boundary and per-lift preparation; the named owner differs.",
+      "required_context": []
+    },
+    {
+      "id": "f15_crane_exclusion_zone_n",
+      "family_id": "f15_crane_exclusion_zone",
+      "split": "development",
+      "language": "en",
+      "category": "non_equivalent",
+      "left": "Before every lift with crane C4, the marshal places cones along boundary Z.",
+      "right": "After every lift with crane C4, the marshal removes cones from boundary Z.",
+      "gold_equivalent": false,
+      "gold_conflict": false,
+      "rationale": "Placing before and removing after are different compatible stages; opposite verbs alone do not establish conflict.",
+      "required_context": []
+    },
+    {
+      "id": "f15_crane_exclusion_zone_c",
+      "family_id": "f15_crane_exclusion_zone",
+      "split": "development",
+      "language": "en",
+      "category": "explicit_contradiction",
+      "left": "During an active C4 lift, the marshal must keep gate Z3 closed.",
+      "right": "During an active C4 lift, the marshal must keep gate Z3 open.",
+      "gold_equivalent": false,
+      "gold_conflict": true,
+      "rationale": "The same gate has incompatible required states throughout the same active-lift interval.",
+      "required_context": []
+    },
+    {
+      "id": "f15_crane_exclusion_zone_a",
+      "family_id": "f15_crane_exclusion_zone",
+      "split": "development",
+      "language": "en",
+      "category": "ambiguous",
+      "left": "Before every C4 lift, the marshal places barrier cones along boundary Z.",
+      "right": "The marshal secures the work zone.",
+      "gold_equivalent": null,
+      "gold_conflict": null,
+      "rationale": "Securing a zone does not identify crane, boundary, barrier method or per-lift trigger.",
+      "required_context": [
+        "Whether the work zone is boundary Z for C4",
+        "Whether securing requires cones",
+        "Whether preparation occurs before every lift"
+      ]
+    },
+    {
+      "id": "f16_fermentation_sampling_e",
+      "family_id": "f16_fermentation_sampling",
+      "split": "test",
+      "language": "ru-en",
+      "category": "equivalent",
+      "left": "Во время брожения партии F оператор обязан отбирать пробу из бака T2 каждые шесть часов.",
+      "right": "While batch F is fermenting, the process team must take a sample from tank T2 every six hours.",
+      "gold_equivalent": true,
+      "gold_conflict": false,
+      "rationale": "Batch, fermentation interval, tank and six-hour frequency match across languages.",
+      "required_context": []
+    },
+    {
+      "id": "f16_fermentation_sampling_n",
+      "family_id": "f16_fermentation_sampling",
+      "split": "test",
+      "language": "ru-en",
+      "category": "non_equivalent",
+      "left": "Во время брожения партии F оператор обязан отбирать пробу из бака T2 каждые шесть часов.",
+      "right": "During fermentation of batch F, the operator may take a sample from tank T2 every six hours.",
+      "gold_equivalent": false,
+      "gold_conflict": false,
+      "rationale": "The Russian statement assigns a sampling duty; the English statement only grants permission.",
+      "required_context": []
+    },
+    {
+      "id": "f16_fermentation_sampling_c",
+      "family_id": "f16_fermentation_sampling",
+      "split": "test",
+      "language": "ru-en",
+      "category": "explicit_contradiction",
+      "left": "При сигнале «Пауза F» оператор обязан выключить мешалку бака T2.",
+      "right": "On the PAUSE F signal, the operator must keep the agitator in tank T2 switched on and must not switch it off.",
+      "gold_equivalent": false,
+      "gold_conflict": true,
+      "rationale": "The same pause signal requires switching off versus expressly continuing the on-state of the same agitator.",
+      "required_context": []
+    },
+    {
+      "id": "f16_fermentation_sampling_a",
+      "family_id": "f16_fermentation_sampling",
+      "split": "test",
+      "language": "ru-en",
+      "category": "ambiguous",
+      "left": "Во время брожения партии F оператор отбирает пробу из бака T2 каждые шесть часов.",
+      "right": "The operator samples the active tank on schedule.",
+      "gold_equivalent": null,
+      "gold_conflict": null,
+      "rationale": "Active tank and schedule do not identify T2, batch F, fermentation or the six-hour interval.",
+      "required_context": [
+        "Whether the active tank is T2 for batch F",
+        "Whether the schedule is every six hours",
+        "Whether the duty applies during fermentation"
+      ]
+    },
+    {
+      "id": "f17_urban_tree_pruning_e",
+      "family_id": "f17_urban_tree_pruning",
+      "split": "development",
+      "language": "ru",
+      "category": "equivalent",
+      "left": "В период с 1 по 10 октября арборист обязан удалить сухие ветви у деревьев аллеи A.",
+      "right": "С 1 по 10 октября удаление сухих ветвей у деревьев аллеи A выполняет бригада озеленения.",
+      "gold_equivalent": true,
+      "gold_conflict": false,
+      "rationale": "Same removal action, branch condition, tree location and calendar window; actor naming changes.",
+      "required_context": []
+    },
+    {
+      "id": "f17_urban_tree_pruning_n",
+      "family_id": "f17_urban_tree_pruning",
+      "split": "development",
+      "language": "ru",
+      "category": "non_equivalent",
+      "left": "Арборист удаляет сухие ветви у деревьев аллеи A.",
+      "right": "Арборист осматривает сухие ветви у деревьев аллеи A.",
+      "gold_equivalent": false,
+      "gold_conflict": false,
+      "rationale": "Removing branches and inspecting them are distinct compatible functions.",
+      "required_context": []
+    },
+    {
+      "id": "f17_urban_tree_pruning_c",
+      "family_id": "f17_urban_tree_pruning",
+      "split": "development",
+      "language": "ru",
+      "category": "explicit_contradiction",
+      "left": "У дерева A17 с меткой «Работа разрешена» арборист обязан удалить ветвь B.",
+      "right": "У дерева A17 с меткой «Работа разрешена» арбористу запрещено удалять ветвь B.",
+      "gold_equivalent": false,
+      "gold_conflict": true,
+      "rationale": "The same labelled tree and branch have a removal requirement versus prohibition.",
+      "required_context": []
+    },
+    {
+      "id": "f17_urban_tree_pruning_a",
+      "family_id": "f17_urban_tree_pruning",
+      "split": "development",
+      "language": "ru",
+      "category": "ambiguous",
+      "left": "С 1 по 10 октября арборист удаляет сухие ветви у деревьев аллеи A.",
+      "right": "Бригада обрезает деревья осенью.",
+      "gold_equivalent": null,
+      "gold_conflict": null,
+      "rationale": "The broad autumn pruning duty leaves branch type, tree set and exact window unknown.",
+      "required_context": [
+        "Whether the tree set is alley A",
+        "Whether pruning includes removing dry branches",
+        "Whether the assigned window is 1–10 October"
+      ]
+    },
+    {
+      "id": "f18_lab_sample_retention_e",
+      "family_id": "f18_lab_sample_retention",
+      "split": "test",
+      "language": "kk",
+      "category": "equivalent",
+      "left": "Материалдар зертханасының маманы сынақ біткен соң L9 үлгісін S шкафында дәл 30 күн сақтауға міндетті.",
+      "right": "Сынақ аяқталғаннан кейін L9 үлгісін S шкафында дәл 30 күн сақтау зертхана тобына жүктеледі.",
+      "gold_equivalent": true,
+      "gold_conflict": false,
+      "rationale": "Same sample, cabinet, exact duration and test-completion trigger define the same duty.",
+      "required_context": []
+    },
+    {
+      "id": "f18_lab_sample_retention_n",
+      "family_id": "f18_lab_sample_retention",
+      "split": "test",
+      "language": "kk",
+      "category": "non_equivalent",
+      "left": "Маман сынақ біткен соң L9 үлгісін S шкафында сақтайды.",
+      "right": "Маман сынақ біткен соң L8 үлгісін S шкафында сақтайды.",
+      "gold_equivalent": false,
+      "gold_conflict": false,
+      "rationale": "L9 and L8 are different physical samples with the same retention action and cabinet.",
+      "required_context": []
+    },
+    {
+      "id": "f18_lab_sample_retention_c",
+      "family_id": "f18_lab_sample_retention",
+      "split": "test",
+      "language": "kk",
+      "category": "explicit_contradiction",
+      "left": "R9 жою пәрмені келгенде маман L9 үлгісін жоюға міндетті.",
+      "right": "R9 жою пәрмені келгенде маман L9 үлгісін жоймай, сақтауға міндетті.",
+      "gold_equivalent": false,
+      "gold_conflict": true,
+      "rationale": "The same disposal command requires destruction versus retaining the same sample without destruction.",
+      "required_context": []
+    },
+    {
+      "id": "f18_lab_sample_retention_a",
+      "family_id": "f18_lab_sample_retention",
+      "split": "test",
+      "language": "kk",
+      "category": "ambiguous",
+      "left": "Маман сынақ біткен соң L9 үлгісін S шкафында дәл 30 күн сақтайды.",
+      "right": "Маман үлгілерді белгіленген мерзімге сақтайды.",
+      "gold_equivalent": null,
+      "gold_conflict": null,
+      "rationale": "The generic duty does not identify sample, storage location, duration or trigger.",
+      "required_context": [
+        "Whether L9 is covered",
+        "Whether storage is in cabinet S",
+        "Whether the period is exactly 30 days after test completion"
+      ]
+    },
+    {
+      "id": "f19_vessel_hatches_e",
+      "family_id": "f19_vessel_hatches",
+      "split": "test",
+      "language": "en",
+      "category": "equivalent",
+      "left": "Before the vessel leaves berth K, the deck crew must close hatch H6 and verify that it is latched.",
+      "right": "Closing H6 and checking that it is latched before departure from berth K is a shared duty of the mate and deckhand.",
+      "gold_equivalent": true,
+      "gold_conflict": false,
+      "rationale": "Both require the same two actions on H6 before the same departure; shared ownership preserves the function.",
+      "required_context": []
+    },
+    {
+      "id": "f19_vessel_hatches_n",
+      "family_id": "f19_vessel_hatches",
+      "split": "test",
+      "language": "en",
+      "category": "non_equivalent",
+      "left": "Before departure from berth K, the crew closes hatch H6 and verifies that it is latched.",
+      "right": "Before departure from berth K, the crew closes hatch H6.",
+      "gold_equivalent": false,
+      "gold_conflict": false,
+      "rationale": "The first duty includes a latch check absent from the second; full action sets differ.",
+      "required_context": []
+    },
+    {
+      "id": "f19_vessel_hatches_c",
+      "family_id": "f19_vessel_hatches",
+      "split": "test",
+      "language": "en",
+      "category": "explicit_contradiction",
+      "left": "During wash cycle W, the crew must keep hatch H6 closed.",
+      "right": "During wash cycle W, the crew must keep hatch H6 open.",
+      "gold_equivalent": false,
+      "gold_conflict": true,
+      "rationale": "The same hatch is assigned opposite states for the same wash-cycle interval.",
+      "required_context": []
+    },
+    {
+      "id": "f19_vessel_hatches_a",
+      "family_id": "f19_vessel_hatches",
+      "split": "test",
+      "language": "en",
+      "category": "ambiguous",
+      "left": "Before departure from berth K, the crew closes hatch H6 and verifies that it is latched.",
+      "right": "The crew prepares the hatches for departure.",
+      "gold_equivalent": null,
+      "gold_conflict": null,
+      "rationale": "Preparation does not specify H6, closure, latch verification or the berth-specific departure.",
+      "required_context": [
+        "Whether H6 is included",
+        "Whether preparation includes both closure and latch verification",
+        "Whether departure is from berth K"
+      ]
+    },
+    {
+      "id": "f20_library_cataloguing_e",
+      "family_id": "f20_library_cataloguing",
+      "split": "test",
+      "language": "ru-kk",
+      "category": "equivalent",
+      "left": "При поступлении книг серии V библиотекарь обязан присвоить каждой книге индекс Q7.",
+      "right": "V сериясының кітаптары түскенде кітапханашы әр кітапқа Q7 индексін беруге міндетті.",
+      "gold_equivalent": true,
+      "gold_conflict": false,
+      "rationale": "The same arrival event, book series, per-item scope and index match across languages.",
+      "required_context": []
+    },
+    {
+      "id": "f20_library_cataloguing_n",
+      "family_id": "f20_library_cataloguing",
+      "split": "test",
+      "language": "ru-kk",
+      "category": "non_equivalent",
+      "left": "При поступлении книг серии V библиотекарь присваивает каждой книге индекс Q7.",
+      "right": "W сериясының кітаптары түскенде кітапханашы әр кітапқа Q7 индексін береді.",
+      "gold_equivalent": false,
+      "gold_conflict": false,
+      "rationale": "The classification action and index match, but series V and W identify different book collections.",
+      "required_context": []
+    },
+    {
+      "id": "f20_library_cataloguing_c",
+      "family_id": "f20_library_cataloguing",
+      "split": "test",
+      "language": "ru-kk",
+      "category": "explicit_contradiction",
+      "left": "Пока действует статус «Готов к выдаче», библиотекарь обязан держать отметку «Доступен для выдачи» экземпляра V12 включённой.",
+      "right": "«Беруге дайын» күйі күшінде болғанда кітапханашы V12 данасының «Беруге болады» белгісін өшірулі ұстауға міндетті.",
+      "gold_equivalent": false,
+      "gold_conflict": true,
+      "rationale": "During the same ready-for-loan status, the same copy availability flag must remain enabled versus disabled.",
+      "required_context": []
+    },
+    {
+      "id": "f20_library_cataloguing_a",
+      "family_id": "f20_library_cataloguing",
+      "split": "test",
+      "language": "ru-kk",
+      "category": "ambiguous",
+      "left": "При поступлении книг серии V библиотекарь присваивает каждой книге индекс Q7.",
+      "right": "Кітапханашы жаңа кітаптарды жүйеге енгізеді.",
+      "gold_equivalent": null,
+      "gold_conflict": null,
+      "rationale": "Entering new books in a system may or may not include Q7 classification for series V.",
+      "required_context": [
+        "Whether new books includes series V",
+        "Whether entering a book includes assigning Q7",
+        "Whether assignment occurs on arrival for every book"
+      ]
+    },
+    {
+      "id": "f21_textile_dye_batches_e",
+      "family_id": "f21_textile_dye_batches",
+      "split": "test",
+      "language": "ru",
+      "category": "equivalent",
+      "left": "Перед окрашиванием каждой партии ткани D оператор обязан взвесить краситель R на весах W2.",
+      "right": "Для каждой партии ткани D до начала окрашивания технолог и оператор совместно взвешивают краситель R на весах W2.",
+      "gold_equivalent": true,
+      "gold_conflict": false,
+      "rationale": "Material, equipment, per-batch scope and timing match; adding a joint owner does not change the action.",
+      "required_context": []
+    },
+    {
+      "id": "f21_textile_dye_batches_n",
+      "family_id": "f21_textile_dye_batches",
+      "split": "test",
+      "language": "ru",
+      "category": "non_equivalent",
+      "left": "Перед окрашиванием партии ткани D оператор взвешивает краситель R на весах W2.",
+      "right": "Перед окрашиванием партии ткани D оператор взвешивает ткань на весах W2.",
+      "gold_equivalent": false,
+      "gold_conflict": false,
+      "rationale": "The weighed object changes from dye to fabric.",
+      "required_context": []
+    },
+    {
+      "id": "f21_textile_dye_batches_c",
+      "family_id": "f21_textile_dye_batches",
+      "split": "test",
+      "language": "ru",
+      "category": "explicit_contradiction",
+      "left": "При метке партии «Рецепт R0» оператор обязан добавить краситель R в бак B.",
+      "right": "При метке партии «Рецепт R0» оператору запрещено добавлять краситель R в бак B.",
+      "gold_equivalent": false,
+      "gold_conflict": true,
+      "rationale": "The same recipe label requires versus prohibits the same addition to the same tank.",
+      "required_context": []
+    },
+    {
+      "id": "f21_textile_dye_batches_a",
+      "family_id": "f21_textile_dye_batches",
+      "split": "test",
+      "language": "ru",
+      "category": "ambiguous",
+      "left": "Перед окрашиванием каждой партии ткани D оператор взвешивает краситель R на весах W2.",
+      "right": "Оператор подготавливает краситель для партии.",
+      "gold_equivalent": null,
+      "gold_conflict": null,
+      "rationale": "Preparation leaves dye identity, weighing procedure, equipment and batch coverage implicit.",
+      "required_context": [
+        "Whether the batch is fabric D",
+        "Whether preparation includes weighing dye R on W2",
+        "Whether this happens before every dyeing batch"
+      ]
+    },
+    {
+      "id": "f22_film_prop_inventory_e",
+      "family_id": "f22_film_prop_inventory",
+      "split": "test",
+      "language": "kk",
+      "category": "equivalent",
+      "left": "Әр түсірілім күні аяқталғанда реквизит маманы P4 инертті макетін C жәшігіне салуға міндетті.",
+      "right": "Әр түсірілім күнінің соңында P4 инертті макетін C жәшігіне салу реквизит тобының міндеті.",
+      "gold_equivalent": true,
+      "gold_conflict": false,
+      "rationale": "Same inert prop, container and end-of-shooting-day condition; actor assignment changes.",
+      "required_context": []
+    },
+    {
+      "id": "f22_film_prop_inventory_n",
+      "family_id": "f22_film_prop_inventory",
+      "split": "test",
+      "language": "kk",
+      "category": "non_equivalent",
+      "left": "Маман әр түсірілім күні аяқталғанда P4 макетін C жәшігіне салады.",
+      "right": "Маман әр түсірілім күні басталғанда P4 макетін C жәшігіне салады.",
+      "gold_equivalent": false,
+      "gold_conflict": false,
+      "rationale": "Start-of-day and end-of-day storage have different compatible time scopes.",
+      "required_context": []
+    },
+    {
+      "id": "f22_film_prop_inventory_c",
+      "family_id": "f22_film_prop_inventory",
+      "split": "test",
+      "language": "kk",
+      "category": "explicit_contradiction",
+      "left": "«Сақтау» белгісі тұрғанда маман C жәшігін құлыптауға міндетті.",
+      "right": "«Сақтау» белгісі тұрғанда маман C жәшігін құлыптамауға міндетті.",
+      "gold_equivalent": false,
+      "gold_conflict": true,
+      "rationale": "The same storage sign requires locking the same box versus a duty not to lock it.",
+      "required_context": []
+    },
+    {
+      "id": "f22_film_prop_inventory_a",
+      "family_id": "f22_film_prop_inventory",
+      "split": "test",
+      "language": "kk",
+      "category": "ambiguous",
+      "left": "Әр түсірілім күні аяқталғанда маман P4 макетін C жәшігіне салады.",
+      "right": "Маман реквизитті жинайды.",
+      "gold_equivalent": null,
+      "gold_conflict": null,
+      "rationale": "Collecting props does not specify P4, box C or end-of-day storage.",
+      "required_context": [
+        "Whether P4 is included",
+        "Whether collecting means placing it in box C",
+        "Whether the duty occurs after every shooting day"
+      ]
+    },
+    {
+      "id": "f23_animal_shelter_feeding_e",
+      "family_id": "f23_animal_shelter_feeding",
+      "split": "test",
+      "language": "en",
+      "category": "equivalent",
+      "left": "At 07:00 daily, the feeding team must place portion F in every occupied dog pen in wing A.",
+      "right": "Each day at 07:00, the kennel attendant is required to place one portion F in each occupied dog pen in wing A.",
+      "gold_equivalent": true,
+      "gold_conflict": false,
+      "rationale": "Same portion, occupied-pen scope, wing and daily time; actor and distribute/place wording change.",
+      "required_context": []
+    },
+    {
+      "id": "f23_animal_shelter_feeding_n",
+      "family_id": "f23_animal_shelter_feeding",
+      "split": "test",
+      "language": "en",
+      "category": "non_equivalent",
+      "left": "At 07:00 daily, the attendant places portion F in every occupied dog pen in wing A.",
+      "right": "At 07:00 daily, the attendant places portion F in every occupied cat pen in wing A.",
+      "gold_equivalent": false,
+      "gold_conflict": false,
+      "rationale": "Dog pens and cat pens designate different recipient populations.",
+      "required_context": []
+    },
+    {
+      "id": "f23_animal_shelter_feeding_c",
+      "family_id": "f23_animal_shelter_feeding",
+      "split": "test",
+      "language": "en",
+      "category": "explicit_contradiction",
+      "left": "When pen A5 carries tag HOLD-F, the attendant must withhold portion F from that pen.",
+      "right": "When pen A5 carries tag HOLD-F, the attendant must place portion F in that pen.",
+      "gold_equivalent": false,
+      "gold_conflict": true,
+      "rationale": "The same tagged pen and portion require withholding versus feeding.",
+      "required_context": []
+    },
+    {
+      "id": "f23_animal_shelter_feeding_a",
+      "family_id": "f23_animal_shelter_feeding",
+      "split": "test",
+      "language": "en",
+      "category": "ambiguous",
+      "left": "At 07:00 daily, the attendant places portion F in every occupied dog pen in wing A.",
+      "right": "The attendant feeds the animals in the morning.",
+      "gold_equivalent": null,
+      "gold_conflict": null,
+      "rationale": "The general feeding duty omits species, wing, occupied pens, portion and precise schedule.",
+      "required_context": [
+        "Which animals and pens are covered",
+        "Whether the food is portion F",
+        "Whether morning means daily at 07:00"
+      ]
+    },
+    {
+      "id": "f24_game_moderation_e",
+      "family_id": "f24_game_moderation",
+      "split": "test",
+      "language": "en-ru",
+      "category": "equivalent",
+      "left": "When lobby L receives flag SPAM-3, the moderator must mute the text chat of account U for exactly ten minutes.",
+      "right": "При флаге SPAM-3 в лобби L модератор обязан отключить чат аккаунта U ровно на десять минут.",
+      "gold_equivalent": true,
+      "gold_conflict": false,
+      "rationale": "Muting means disabling the same account chat for the same flag, lobby and exact duration.",
+      "required_context": []
+    },
+    {
+      "id": "f24_game_moderation_n",
+      "family_id": "f24_game_moderation",
+      "split": "test",
+      "language": "en-ru",
+      "category": "non_equivalent",
+      "left": "When lobby L receives flag SPAM-3, the moderator must mute account U for exactly ten minutes.",
+      "right": "При флаге SPAM-3 в лобби L модератор обязан удалить аккаунт U из лобби на десять минут.",
+      "gold_equivalent": false,
+      "gold_conflict": false,
+      "rationale": "Muting chat and removing an account from a lobby are distinct actions despite the same trigger and duration.",
+      "required_context": []
+    },
+    {
+      "id": "f24_game_moderation_c",
+      "family_id": "f24_game_moderation",
+      "split": "test",
+      "language": "en-ru",
+      "category": "explicit_contradiction",
+      "left": "While appeal A4 remains pending, the moderator must keep the text chat of account U muted.",
+      "right": "Пока апелляция A4 рассматривается, модератор обязан снять отключение чата аккаунта U и держать его чат включённым.",
+      "gold_equivalent": false,
+      "gold_conflict": true,
+      "rationale": "During the same pending appeal, the same account chat must remain muted versus enabled.",
+      "required_context": []
+    },
+    {
+      "id": "f24_game_moderation_a",
+      "family_id": "f24_game_moderation",
+      "split": "test",
+      "language": "en-ru",
+      "category": "ambiguous",
+      "left": "When lobby L receives flag SPAM-3, the moderator mutes account U for exactly ten minutes.",
+      "right": "Модератор временно ограничивает нарушителя.",
+      "gold_equivalent": null,
+      "gold_conflict": null,
+      "rationale": "A temporary restriction does not identify account, chat-only action, trigger, lobby or duration.",
+      "required_context": [
+        "Whether the offender is account U in lobby L",
+        "Whether restriction means muting chat",
+        "Whether SPAM-3 triggers an exact ten-minute interval"
+      ]
+    }
+  ]
+}
