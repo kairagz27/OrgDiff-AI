@@ -1,10 +1,13 @@
 """Validated domain records. Evidence always refers to extracted, immutable blocks."""
 
 from enum import StrEnum
-from typing import Any, Literal
+from typing import Annotated, Any, Literal
 from uuid import uuid4
 
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_validator
+
+EntityId = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=160)]
+EntityLabel = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=20000)]
 
 
 class Record(BaseModel):
@@ -29,16 +32,16 @@ class SourceReference(Record):
 
 
 class Department(Record):
-    id: str
-    name: str = Field(min_length=1)
+    id: EntityId
+    name: EntityLabel
     parent_department_id: str | None = None
     description: str = ""
     source_references: list[SourceReference] = Field(default_factory=list)
 
 
 class Position(Record):
-    id: str
-    title: str = Field(min_length=1)
+    id: EntityId
+    title: EntityLabel
     department_id: str
     reports_to_position_id: str | None = None
     responsibility_ids: list[str] = Field(default_factory=list)
@@ -46,8 +49,8 @@ class Position(Record):
 
 
 class Responsibility(Record):
-    id: str
-    title: str = Field(min_length=1)
+    id: EntityId
+    title: EntityLabel
     description: str = ""
     assigned_position_ids: list[str] = Field(default_factory=list)
     ownership: Literal["unspecified", "shared", "exclusive"] = "unspecified"
@@ -55,7 +58,7 @@ class Responsibility(Record):
 
 
 class ReportingRelationship(Record):
-    id: str
+    id: EntityId
     from_position_id: str
     to_position_id: str
     source_references: list[SourceReference] = Field(default_factory=list)
@@ -63,10 +66,10 @@ class ReportingRelationship(Record):
 
 class OrganizationSnapshot(Record):
     side: Literal["before", "after"]
-    departments: list[Department] = Field(default_factory=list)
-    positions: list[Position] = Field(default_factory=list)
-    responsibilities: list[Responsibility] = Field(default_factory=list)
-    reporting_relationships: list[ReportingRelationship] = Field(default_factory=list)
+    departments: list[Department] = Field(default_factory=list, max_length=500)
+    positions: list[Position] = Field(default_factory=list, max_length=2000)
+    responsibilities: list[Responsibility] = Field(default_factory=list, max_length=2000)
+    reporting_relationships: list[ReportingRelationship] = Field(default_factory=list, max_length=4000)
     coverage: Literal["partial", "complete"] = "partial"
     extraction_method: str = "structured"
     warnings: list[str] = Field(default_factory=list)
@@ -130,22 +133,22 @@ class OrganizationSnapshot(Record):
             ):
                 raise ValueError("Invalid reporting relationship")
             reporting_edges[relation.from_position_id].add(relation.to_position_id)
-        visiting: set[str] = set()
-        visited: set[str] = set()
-
-        def visit(position_id: str) -> None:
-            if position_id in visiting:
-                raise ValueError("Cyclic reporting relationships")
-            if position_id in visited:
-                return
-            visiting.add(position_id)
+        # Kahn's algorithm avoids Python recursion limits on a valid deep hierarchy.
+        incoming = dict.fromkeys(positions, 0)
+        for managers in reporting_edges.values():
+            for manager_id in managers:
+                incoming[manager_id] += 1
+        ready = [key for key, count in incoming.items() if count == 0]
+        visited = 0
+        while ready:
+            position_id = ready.pop()
+            visited += 1
             for manager_id in reporting_edges[position_id]:
-                visit(manager_id)
-            visiting.remove(position_id)
-            visited.add(position_id)
-
-        for position_id in positions:
-            visit(position_id)
+                incoming[manager_id] -= 1
+                if incoming[manager_id] == 0:
+                    ready.append(manager_id)
+        if visited != len(positions):
+            raise ValueError("Cyclic reporting relationships")
         return self
 
 
@@ -186,3 +189,4 @@ class CandidateMatch(Record):
     method: str
     conflict: bool = False
     explanation: str = ""
+    needs_review: bool = False

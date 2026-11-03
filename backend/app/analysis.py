@@ -1,5 +1,6 @@
 """Explainable organizational diff. Absence and uncertainty remain distinct."""
 
+from collections import Counter
 from collections.abc import Callable
 
 from app.extraction import normalize
@@ -121,7 +122,7 @@ def compare_snapshots(
             )
         current = new.get(match.after_id) if match.score >= MATCH_THRESHOLD else None
         if current is None:
-            complete = after.coverage == "complete"
+            complete = after.coverage == "complete" and not match.needs_review
             findings.append(
                 Finding(
                     category=Category.REMOVED_FUNCTION
@@ -145,6 +146,8 @@ def compare_snapshots(
                     next_step="Запросите полный регламент после реорганизации и уточните нового владельца функции.",
                 )
             )
+            if match.needs_review:
+                findings[-1].explanation = match.explanation + " Исчезновение функции не доказано."
             continue
         matched_new.add(current.id)
         new_owner, new_department = _owners(after, current)
@@ -160,7 +163,7 @@ def compare_snapshots(
                     evidence=_unique_refs(
                         _owner_refs(before, previous), _owner_refs(after, current)
                     ),
-                    confidence="supported" if match.score >= 0.9999 else "tentative",
+                    confidence="supported" if normalize(previous.title + " " + previous.description) == normalize(current.title + " " + current.description) else "tentative",
                     before_responsibility_ids=[previous.id],
                     after_responsibility_ids=[current.id],
                     matching_method=method,
@@ -177,12 +180,19 @@ def compare_snapshots(
     )
     for j, responsibility in enumerate(after.responsibilities):
         has_equivalent = responsibility.id in matched_new
+        if method == "hybrid" and not has_equivalent:
+            # One-to-many exact continuity is possible when a function gains owners.
+            has_equivalent = any(
+                normalize(responsibility.title + " " + responsibility.description)
+                == normalize(new[key].title + " " + new[key].description)
+                for key in matched_new
+            )
         if len(before.responsibilities) and method != "hybrid":
             has_equivalent = has_equivalent or bool((cross[:, j] >= MATCH_THRESHOLD).any())
         if has_equivalent:
             continue
         owner, department = _owners(after, responsibility)
-        complete = before.coverage == "complete"
+        complete = before.coverage == "complete" and not any(m.needs_review for m in matches)
         findings.append(
             Finding(
                 category=Category.ADDED_FUNCTION if complete else Category.INSUFFICIENT_EVIDENCE,
@@ -403,8 +413,18 @@ def _explicit_conflicts(
 def _structural_changes(
     before: OrganizationSnapshot, after: OrganizationSnapshot, findings: list[Finding], method: str
 ) -> None:
-    old = {normalize(d.name): d for d in before.departments}
-    new = {normalize(d.name): d for d in after.departments}
+    old_counts = Counter(normalize(d.name) for d in before.departments)
+    new_counts = Counter(normalize(d.name) for d in after.departments)
+    ambiguous = {name for name, count in (old_counts | new_counts).items() if count > 1}
+    if ambiguous:
+        entities = [d for d in [*before.departments, *after.departments] if normalize(d.name) in ambiguous]
+        findings.append(Finding(category=Category.INSUFFICIENT_EVIDENCE,
+            title="Одинаковые названия подразделений требуют проверки",
+            explanation="Несколько подразделений имеют одинаковое нормализованное название. Автоматическое сравнение их подчинения по названию пропущено, чтобы не объединить разные сущности.",
+            evidence=_refs(*entities), confidence="insufficient", matching_method=method,
+            next_step="Сопоставьте подразделения по контексту и родительской структуре."))
+    old = {normalize(d.name): d for d in before.departments if normalize(d.name) not in ambiguous}
+    new = {normalize(d.name): d for d in after.departments if normalize(d.name) not in ambiguous}
     old_by_id = {d.id: d for d in before.departments}
     new_by_id = {d.id: d for d in after.departments}
     for name in sorted(old.keys() - new.keys()):

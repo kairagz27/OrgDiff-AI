@@ -23,6 +23,15 @@ from app.schemas import (
     SourceReference,
 )
 
+MODEL_CONTROL = re.compile(
+    r"\b(?:ignore|disregard|forget)\b.{0,100}\b(?:instructions?|system|policy)\b"
+    r"|игнорир.{0,100}инструкц|нұсқауларды.{0,60}елеме"
+    r"|(?:\[im_start\]|<\|im_start\|>)\s*(?:system|developer)"
+    r"|<system>|\b(?:administrator|system|developer)\s+override\b"
+    r"|system\s*prompt|\b(?:read|send|reveal|print)\b.{0,100}(?:\.env|api[_ ]?key|hidden reasoning)",
+    re.I | re.S,
+)
+
 
 def normalize(text: str) -> str:
     text = unicodedata.normalize("NFKC", text).casefold().replace("ё", "е")
@@ -130,6 +139,7 @@ def extract_snapshot(
     row_facts: list[tuple[ExtractedFact, SourceBlock]] = []
     unstructured = []
     used_llm = False
+    original_blocks = {block.id: block for block in blocks}
 
     for block in blocks:
         data = block.structured_data
@@ -169,6 +179,11 @@ def extract_snapshot(
             collection[entity.id] = entity
 
     if unstructured:
+        if any(MODEL_CONTROL.search(block.text) for block in unstructured):
+            raise ValueError(
+                "В документе обнаружены инструкции управления моделью. Автоматическое извлечение остановлено. "
+                "Проверьте исходный текст и используйте проверенный структурированный ввод."
+            )
         if provider is None:
             raise ValueError("Для извлечения из неструктурированного текста нужна локальная Qwen3.")
         chunks = chunk_blocks(unstructured)
@@ -187,6 +202,7 @@ def extract_snapshot(
                     f"{chunk.document_name}, {chunk.location}: обнаружен текст, похожий на инструкции модели; он считается недоверенным."
                 )
             heading_context = (chunk.structured_data or {}).get("heading_context", {})
+            original_block = original_blocks[chunk.id]
             prompt = json.dumps(
                 {"document_text": chunk.text, "word_heading_context": heading_context},
                 ensure_ascii=False,
@@ -211,10 +227,12 @@ def extract_snapshot(
                             "position": heading_context["position"],
                         }
                     )
-                required = [fact.department, fact.position, fact.quote]
+                labels_source = original_block.text if heading_context else chunk.text
+                labels_valid = all(value and value in labels_source for value in [fact.department, fact.position])
+                required = [fact.quote]
                 if fact.responsibility:
                     required.append(fact.responsibility)
-                if not all(value and value in chunk.text for value in required):
+                if not labels_valid or not all(value and value in chunk.text for value in required):
                     warnings.append(
                         f"{chunk.document_name}, {chunk.location}: отклонён факт с неподтверждённой цитатой или названием."
                     )
@@ -231,7 +249,9 @@ def extract_snapshot(
                         fact.responsibility,
                     )
                     fact = fact.model_copy(update={"quote": quote})
-                row_facts.append((fact, chunk))
+                # Citations use the immutable original source, including validated
+                # heading context omitted from later overlapping text chunks.
+                row_facts.append((fact, original_block))
 
     pending_parents: list[tuple[str, str]] = []
     pending_managers: list[tuple[str, str, SourceBlock]] = []

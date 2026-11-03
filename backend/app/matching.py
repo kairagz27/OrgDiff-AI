@@ -4,7 +4,7 @@ import json
 from collections.abc import Callable
 
 import numpy as np
-from pydantic import Field
+from pydantic import Field, StrictBool, model_validator
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 
@@ -18,9 +18,16 @@ MAX_HYBRID_PAIRS = 36
 
 
 class PairDecision(Record):
-    equivalent: bool
-    conflict: bool = False
+    equivalent: StrictBool
+    conflict: StrictBool
     explanation: str = Field(max_length=1000)
+    needs_review: StrictBool
+
+    @model_validator(mode="after")
+    def consistent_decision(self):
+        if self.equivalent and (self.conflict or self.needs_review):
+            raise ValueError("An equivalent pair cannot also be conflicting or unresolved")
+        return self
 
 
 def negation_mismatch(left: str, right: str) -> bool:
@@ -77,6 +84,8 @@ equivalent. Different department names, position titles or owners do not change 
 identity when the activity and output are the same; ownership changes are assessed separately.
 Different approval/creation/execution actions are different functions. Opposite
 requirements or negation are not equivalent; mark conflict only for explicit contradiction.
+If the available text lacks scope or conditions needed to decide, set needs_review=true,
+equivalent=false and conflict=false. Do not assume unspecified scope, timing or permissions.
 Do not infer missing organizational facts. Return a brief explanation, not reasoning traces."""
     prompt = json.dumps({"before": text(before), "after": text(after)}, ensure_ascii=False)
     return provider.generate_json(system, prompt, PairDecision)
@@ -107,11 +116,15 @@ def match_responsibilities(
         score = float(matrix[i, best])
         conflict_index: int | None = None
         conflict_explanation = ""
+        needs_review = False
+        review_reason = ""
         if method == "hybrid" and score < 0.999999:
             accepted: int | None = None
             # Top three lexical candidates, maximum 36 local calls per analysis.
             for j in order[:3]:
                 if decisions >= MAX_HYBRID_PAIRS:
+                    needs_review = True
+                    review_reason = "Достигнут лимит семантических проверок; оставшиеся кандидаты не проверены."
                     break
                 decision = adjudicate_pair(responsibility, after[int(j)], provider)
                 decisions += 1
@@ -123,13 +136,20 @@ def match_responsibilities(
                 if decision.equivalent and not decision.conflict:
                     accepted = int(j)
                     break
+                if decision.needs_review:
+                    needs_review = True
+                    review_reason = "Недостаточно контекста для семантического сопоставления. " + decision.explanation
                 if decision.conflict and conflict_index is None:
                     conflict_index = int(j)
                     conflict_explanation = decision.explanation
             if accepted is not None:
                 best, score = accepted, 1.0
+                needs_review = False
             else:
                 score = 0.0
+                if len(order) > 3:
+                    needs_review = True
+                    review_reason = review_reason or "Проверен только ограниченный список кандидатов; отсутствие эквивалента не установлено."
                 if conflict_index is not None:
                     best = conflict_index
         result.append(
@@ -139,7 +159,8 @@ def match_responsibilities(
                 score=score,
                 method=method,
                 conflict=conflict_index is not None and score == 0,
-                explanation=conflict_explanation if score == 0 else "",
+                explanation=(review_reason if needs_review else conflict_explanation) if score == 0 else "",
+                needs_review=needs_review,
             )
         )
     return result
