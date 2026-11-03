@@ -20,7 +20,7 @@ class Settings(BaseSettings):
     llm_max_concurrency: int = Field(default=1, ge=1, le=2)
     max_upload_mb: int = Field(default=15, ge=1, le=50)
     worker_enabled: bool = True
-    job_lease_seconds: int = Field(default=1800, ge=60)
+    job_lease_seconds: int = Field(default=120, ge=60)
 
     @field_validator("llm_base_url")
     @classmethod

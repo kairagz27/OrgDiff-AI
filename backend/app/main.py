@@ -288,14 +288,20 @@ def create_app(settings: Settings | None = None, *, initialize_database: bool = 
 
     @application.patch("/api/findings/{finding_id}")
     def review(finding_id: str, payload: FindingReview, db: Session = Depends(db_session)):
-        record = db.get(FindingRecord, finding_id)
-        if not record:
-            raise HTTPException(404, "Вывод не найден")
-        require_idle(db, record.project_id)
-        record.review_status = payload.review_status
-        record.review_note = payload.review_note
-        db.commit()
-        return finding_data(record)
+        with mutation_lock:
+            record = db.get(FindingRecord, finding_id)
+            if not record:
+                raise HTTPException(404, "Вывод не найден")
+            require_idle(db, record.project_id)
+            # An already running analysis might have completed between the first
+            # read and idle check. Re-read after that check before saving review.
+            record = db.scalar(select(FindingRecord).where(FindingRecord.id == finding_id).execution_options(populate_existing=True))
+            if record is None:
+                raise HTTPException(404, "Вывод был заменён новым анализом. Обновите список.")
+            record.review_status = payload.review_status
+            record.review_note = payload.review_note
+            db.commit()
+            return finding_data(record)
 
     @application.get("/api/projects/{project_id}/export")
     def export(project_id: str, format: Literal["json", "csv"] = "json", db: Session = Depends(db_session)):

@@ -181,3 +181,13 @@ def test_job_failure_is_persisted_and_bounded_recovery(client, app, monkeypatch)
     assert app.state.worker.claim() is None
     result = client.get(f"/api/jobs/{job_id}").json()
     assert result["status"] == "failed" and "трижды" in result["error"]
+
+
+def test_review_cannot_race_queued_reanalysis(client, app):
+    project = analyzed_demo(client, app)
+    findings = client.get(f"/api/projects/{project['id']}/findings").json()
+    job = client.post(f"/api/projects/{project['id']}/analyze", json={"method": "tfidf"})
+    assert job.status_code == 202
+    response = client.patch(f"/api/findings/{findings[0]['id']}", json={"review_status": "confirmed"})
+    assert response.status_code == 409
+    assert client.get(f"/api/projects/{project['id']}/findings").json()[0]["review_status"] == "pending"

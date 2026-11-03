@@ -1,6 +1,7 @@
 """Exercise the running local app, including real Qwen inference (never a mock)."""
 import argparse
 import json
+import sys
 import time
 from pathlib import Path
 from urllib.parse import urlparse
@@ -11,6 +12,8 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def main():
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--base-url", default="http://127.0.0.1:8000")
     parser.add_argument("--keep", action="store_true", help="Keep synthetic projects for a live demonstration")
