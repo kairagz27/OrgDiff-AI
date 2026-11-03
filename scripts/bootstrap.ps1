@@ -22,4 +22,8 @@ if ($Pnpm) {
 } else {
     & (Join-Path $PSScriptRoot 'frontend.ps1') install --frozen-lockfile
 }
-Write-Output 'Ready. Copy .env.example to .env, set existing model paths, then run scripts/start-model.ps1 and scripts/start.ps1.'
+if (Test-Path '.env') {
+    Write-Output 'Ready. Existing .env preserved. Run scripts/start-model.ps1 and scripts/start.ps1.'
+} else {
+    Write-Output 'Ready. Copy .env.example to .env, set existing model paths, then run scripts/start-model.ps1 and scripts/start.ps1.'
+}

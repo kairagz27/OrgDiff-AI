@@ -1,0 +1,88 @@
+{
+  "recorded_at": "2026-11-03T06:11:45.155205+00:00",
+  "real_local_model": true,
+  "provider": "llama_cpp",
+  "model": "orgdiff-qwen",
+  "seed": 42,
+  "thinking": false,
+  "documents": [
+    {
+      "document": "qwen_smoke.docx",
+      "elapsed_seconds": 2.321449500000199,
+      "source_block_count": 1,
+      "department_count": 1,
+      "position_count": 1,
+      "responsibility_count": 1,
+      "source_reference_count": 3,
+      "source_reference_valid_rate": 1.0,
+      "snapshot": {
+        "side": "before",
+        "departments": [
+          {
+            "id": "d_55a8c9a32b086a2d",
+            "name": "Финансовый отдел",
+            "parent_department_id": null,
+            "description": "",
+            "source_references": [
+              {
+                "block_id": "smoke-before:0",
+                "document_id": "smoke-before",
+                "document_name": "qwen_smoke.docx",
+                "location": "Текст документа (абзацы и таблицы по порядку)",
+                "quote": "Вымышленная компания Север Лаб\n\nПодразделение: Финансовый отдел. Должность: Финансовый аналитик.\n\nФинансовый аналитик готовит ежемесячную управленческую отчётность."
+              }
+            ]
+          }
+        ],
+        "positions": [
+          {
+            "id": "p_784613d2cf4e60e8",
+            "title": "Финансовый аналитик",
+            "department_id": "d_55a8c9a32b086a2d",
+            "reports_to_position_id": null,
+            "responsibility_ids": [
+              "r_88727223ee60f242"
+            ],
+            "source_references": [
+              {
+                "block_id": "smoke-before:0",
+                "document_id": "smoke-before",
+                "document_name": "qwen_smoke.docx",
+                "location": "Текст документа (абзацы и таблицы по порядку)",
+                "quote": "Вымышленная компания Север Лаб\n\nПодразделение: Финансовый отдел. Должность: Финансовый аналитик.\n\nФинансовый аналитик готовит ежемесячную управленческую отчётность."
+              }
+            ]
+          }
+        ],
+        "responsibilities": [
+          {
+            "id": "r_88727223ee60f242",
+            "title": "Финансовый аналитик готовит ежемесячную управленческую отчётность.",
+            "description": "",
+            "assigned_position_ids": [
+              "p_784613d2cf4e60e8"
+            ],
+            "ownership": "unspecified",
+            "source_references": [
+              {
+                "block_id": "smoke-before:0",
+                "document_id": "smoke-before",
+                "document_name": "qwen_smoke.docx",
+                "location": "Текст документа (абзацы и таблицы по порядку)",
+                "quote": "Финансовый аналитик готовит ежемесячную управленческую отчётность."
+              }
+            ]
+          }
+        ],
+        "reporting_relationships": [],
+        "coverage": "partial",
+        "extraction_method": "qwen3+structured",
+        "warnings": []
+      }
+    }
+  ],
+  "inference_latencies_seconds": [
+    2.2638847000007445
+  ],
+  "smoke_passed": true
+}

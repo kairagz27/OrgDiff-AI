@@ -1,0 +1,748 @@
+{
+  "recorded_at": "2026-11-03T06:10:20.547298+00:00",
+  "real_local_model": true,
+  "provider": "llama_cpp",
+  "model": "orgdiff-qwen",
+  "seed": 42,
+  "thinking": false,
+  "documents": [
+    {
+      "document": "sever_before.docx",
+      "elapsed_seconds": 23.70760059999975,
+      "source_block_count": 6,
+      "department_count": 5,
+      "position_count": 6,
+      "responsibility_count": 8,
+      "source_reference_count": 19,
+      "source_reference_valid_rate": 1.0,
+      "snapshot": {
+        "side": "before",
+        "departments": [
+          {
+            "id": "d_71ed4863ca494593",
+            "name": "Дирекция",
+            "parent_department_id": null,
+            "description": "",
+            "source_references": [
+              {
+                "block_id": "smoke-before:0",
+                "document_id": "smoke-before",
+                "document_name": "sever_before.docx",
+                "location": "Раздел роли, блоки 5–5",
+                "quote": "Дирекция\n\nГенеральный директор"
+              }
+            ]
+          },
+          {
+            "id": "d_55a8c9a32b086a2d",
+            "name": "Финансовый отдел",
+            "parent_department_id": null,
+            "description": "",
+            "source_references": [
+              {
+                "block_id": "smoke-before:1",
+                "document_id": "smoke-before",
+                "document_name": "sever_before.docx",
+                "location": "Раздел роли, блоки 8–11",
+                "quote": "Финансовый отдел\n\nПодчиняется: Дирекция.\n\nФинансовый аналитик\n\nПодготовка управленческой отчётности. Финансовый аналитик готовит ежемесячную управленческую отчётность.\n\nРасчёт заработной платы. Финансовый аналитик рассчитывает заработную плату сотрудников.\n\nКоординация инцидентов. Менеджер клиентского сервиса совместно с финансовым аналитиком координирует инциденты."
+              }
+            ]
+          },
+          {
+            "id": "d_ec484fe17f395150",
+            "name": "Операционный отдел",
+            "parent_department_id": null,
+            "description": "",
+            "source_references": [
+              {
+                "block_id": "smoke-before:2",
+                "document_id": "smoke-before",
+                "document_name": "sever_before.docx",
+                "location": "Раздел роли, блоки 14–15",
+                "quote": "Операционный отдел\n\nПодчиняется: Дирекция.\n\nСпециалист по закупкам\n\nСогласование закупок. Специалист по закупкам согласует закупки оборудования."
+              }
+            ]
+          },
+          {
+            "id": "d_8212095a4c3b1449",
+            "name": "Команда персонала",
+            "parent_department_id": null,
+            "description": "",
+            "source_references": [
+              {
+                "block_id": "smoke-before:4",
+                "document_id": "smoke-before",
+                "document_name": "sever_before.docx",
+                "location": "Раздел роли, блоки 21–22",
+                "quote": "Команда персонала\n\nПодчиняется: Дирекция.\n\nСпециалист по персоналу\n\nАдаптация новых сотрудников. Специалист по персоналу организует адаптацию новых сотрудников."
+              }
+            ]
+          },
+          {
+            "id": "d_9445411ca95051b9",
+            "name": "Архивная служба",
+            "parent_department_id": null,
+            "description": "",
+            "source_references": [
+              {
+                "block_id": "smoke-before:5",
+                "document_id": "smoke-before",
+                "document_name": "sever_before.docx",
+                "location": "Раздел роли, начиная с блока 25",
+                "quote": "Архивная служба\n\nПодчиняется: Дирекция.\n\nАрхивариус\n\nАрхивирование бумажных актов. Архивариус хранит оригиналы бумажных актов и ведёт журнал передачи."
+              }
+            ]
+          }
+        ],
+        "positions": [
+          {
+            "id": "p_745e3666be839436",
+            "title": "Генеральный директор",
+            "department_id": "d_71ed4863ca494593",
+            "reports_to_position_id": null,
+            "responsibility_ids": [],
+            "source_references": [
+              {
+                "block_id": "smoke-before:0",
+                "document_id": "smoke-before",
+                "document_name": "sever_before.docx",
+                "location": "Раздел роли, блоки 5–5",
+                "quote": "Дирекция\n\nГенеральный директор"
+              }
+            ]
+          },
+          {
+            "id": "p_784613d2cf4e60e8",
+            "title": "Финансовый аналитик",
+            "department_id": "d_55a8c9a32b086a2d",
+            "reports_to_position_id": null,
+            "responsibility_ids": [
+              "r_5293f0bce24b7b09",
+              "r_597319951999528f",
+              "r_4bcbe1e213916749"
+            ],
+            "source_references": [
+              {
+                "block_id": "smoke-before:1",
+                "document_id": "smoke-before",
+                "document_name": "sever_before.docx",
+                "location": "Раздел роли, блоки 8–11",
+                "quote": "Финансовый отдел\n\nПодчиняется: Дирекция.\n\nФинансовый аналитик\n\nПодготовка управленческой отчётности. Финансовый аналитик готовит ежемесячную управленческую отчётность.\n\nРасчёт заработной платы. Финансовый аналитик рассчитывает заработную плату сотрудников.\n\nКоординация инцидентов. Менеджер клиентского сервиса совместно с финансовым аналитиком координирует инциденты."
+              }
+            ]
+          },
+          {
+            "id": "p_2689006a688588a9",
+            "title": "Специалист по закупкам",
+            "department_id": "d_ec484fe17f395150",
+            "reports_to_position_id": null,
+            "responsibility_ids": [
+              "r_1a0fda9d2231bdea"
+            ],
+            "source_references": [
+              {
+                "block_id": "smoke-before:2",
+                "document_id": "smoke-before",
+                "document_name": "sever_before.docx",
+                "location": "Раздел роли, блоки 14–15",
+                "quote": "Операционный отдел\n\nПодчиняется: Дирекция.\n\nСпециалист по закупкам\n\nСогласование закупок. Специалист по закупкам согласует закупки оборудования."
+              }
+            ]
+          },
+          {
+            "id": "p_c2a435346d779cc5",
+            "title": "Менеджер клиентского сервиса",
+            "department_id": "d_ec484fe17f395150",
+            "reports_to_position_id": null,
+            "responsibility_ids": [
+              "r_06c7a87456441c00",
+              "r_c918fcc527030f64"
+            ],
+            "source_references": [
+              {
+                "block_id": "smoke-before:3",
+                "document_id": "smoke-before",
+                "document_name": "sever_before.docx",
+                "location": "Раздел роли, блоки 16–18",
+                "quote": "Операционный отдел\n\nПодчиняется: Дирекция.\n\nМенеджер клиентского сервиса\n\nОбработка обращений клиентов. Менеджер клиентского сервиса единолично принимает окончательные решения по обращениям клиентов.\n\nКоординация инцидентов. Менеджер клиентского сервиса совместно с финансовым аналитиком координирует инциденты."
+              }
+            ]
+          },
+          {
+            "id": "p_5a085612d4deabb5",
+            "title": "Специалист по персоналу",
+            "department_id": "d_8212095a4c3b1449",
+            "reports_to_position_id": null,
+            "responsibility_ids": [
+              "r_19984bd7a5f58355"
+            ],
+            "source_references": [
+              {
+                "block_id": "smoke-before:4",
+                "document_id": "smoke-before",
+                "document_name": "sever_before.docx",
+                "location": "Раздел роли, блоки 21–22",
+                "quote": "Команда персонала\n\nПодчиняется: Дирекция.\n\nСпециалист по персоналу\n\nАдаптация новых сотрудников. Специалист по персоналу организует адаптацию новых сотрудников."
+              }
+            ]
+          },
+          {
+            "id": "p_9a0d0a2407dbe95c",
+            "title": "Архивариус",
+            "department_id": "d_9445411ca95051b9",
+            "reports_to_position_id": null,
+            "responsibility_ids": [
+              "r_fbba225202a7ba43"
+            ],
+            "source_references": [
+              {
+                "block_id": "smoke-before:5",
+                "document_id": "smoke-before",
+                "document_name": "sever_before.docx",
+                "location": "Раздел роли, начиная с блока 25",
+                "quote": "Архивная служба\n\nПодчиняется: Дирекция.\n\nАрхивариус\n\nАрхивирование бумажных актов. Архивариус хранит оригиналы бумажных актов и ведёт журнал передачи."
+              }
+            ]
+          }
+        ],
+        "responsibilities": [
+          {
+            "id": "r_5293f0bce24b7b09",
+            "title": "Подготовка управленческой отчётности. Финансовый аналитик готовит ежемесячную управленческую отчётность.",
+            "description": "",
+            "assigned_position_ids": [
+              "p_784613d2cf4e60e8"
+            ],
+            "ownership": "unspecified",
+            "source_references": [
+              {
+                "block_id": "smoke-before:1",
+                "document_id": "smoke-before",
+                "document_name": "sever_before.docx",
+                "location": "Раздел роли, блоки 8–11",
+                "quote": "Подготовка управленческой отчётности. Финансовый аналитик готовит ежемесячную управленческую отчётность."
+              }
+            ]
+          },
+          {
+            "id": "r_597319951999528f",
+            "title": "Расчёт заработной платы. Финансовый аналитик рассчитывает заработную плату сотрудников.",
+            "description": "",
+            "assigned_position_ids": [
+              "p_784613d2cf4e60e8"
+            ],
+            "ownership": "unspecified",
+            "source_references": [
+              {
+                "block_id": "smoke-before:1",
+                "document_id": "smoke-before",
+                "document_name": "sever_before.docx",
+                "location": "Раздел роли, блоки 8–11",
+                "quote": "Расчёт заработной платы. Финансовый аналитик рассчитывает заработную плату сотрудников."
+              }
+            ]
+          },
+          {
+            "id": "r_4bcbe1e213916749",
+            "title": "Координация инцидентов. Менеджер клиентского сервиса совместно с финансовым аналитиком координирует инциденты.",
+            "description": "",
+            "assigned_position_ids": [
+              "p_784613d2cf4e60e8"
+            ],
+            "ownership": "shared",
+            "source_references": [
+              {
+                "block_id": "smoke-before:1",
+                "document_id": "smoke-before",
+                "document_name": "sever_before.docx",
+                "location": "Раздел роли, блоки 8–11",
+                "quote": "Координация инцидентов. Менеджер клиентского сервиса совместно с финансовым аналитиком координирует инциденты."
+              }
+            ]
+          },
+          {
+            "id": "r_1a0fda9d2231bdea",
+            "title": "Согласование закупок. Специалист по закупкам согласует закупки оборудования.",
+            "description": "",
+            "assigned_position_ids": [
+              "p_2689006a688588a9"
+            ],
+            "ownership": "unspecified",
+            "source_references": [
+              {
+                "block_id": "smoke-before:2",
+                "document_id": "smoke-before",
+                "document_name": "sever_before.docx",
+                "location": "Раздел роли, блоки 14–15",
+                "quote": "Согласование закупок. Специалист по закупкам согласует закупки оборудования."
+              }
+            ]
+          },
+          {
+            "id": "r_06c7a87456441c00",
+            "title": "Обработка обращений клиентов. Менеджер клиентского сервиса единолично принимает окончательные решения по обращениям клиентов.",
+            "description": "",
+            "assigned_position_ids": [
+              "p_c2a435346d779cc5"
+            ],
+            "ownership": "exclusive",
+            "source_references": [
+              {
+                "block_id": "smoke-before:3",
+                "document_id": "smoke-before",
+                "document_name": "sever_before.docx",
+                "location": "Раздел роли, блоки 16–18",
+                "quote": "Обработка обращений клиентов. Менеджер клиентского сервиса единолично принимает окончательные решения по обращениям клиентов."
+              }
+            ]
+          },
+          {
+            "id": "r_c918fcc527030f64",
+            "title": "Координация инцидентов. Менеджер клиентского сервиса совместно с финансовым аналитиком координирует инциденты.",
+            "description": "",
+            "assigned_position_ids": [
+              "p_c2a435346d779cc5"
+            ],
+            "ownership": "shared",
+            "source_references": [
+              {
+                "block_id": "smoke-before:3",
+                "document_id": "smoke-before",
+                "document_name": "sever_before.docx",
+                "location": "Раздел роли, блоки 16–18",
+                "quote": "Координация инцидентов. Менеджер клиентского сервиса совместно с финансовым аналитиком координирует инциденты."
+              }
+            ]
+          },
+          {
+            "id": "r_19984bd7a5f58355",
+            "title": "Адаптация новых сотрудников. Специалист по персоналу организует адаптацию новых сотрудников.",
+            "description": "",
+            "assigned_position_ids": [
+              "p_5a085612d4deabb5"
+            ],
+            "ownership": "unspecified",
+            "source_references": [
+              {
+                "block_id": "smoke-before:4",
+                "document_id": "smoke-before",
+                "document_name": "sever_before.docx",
+                "location": "Раздел роли, блоки 21–22",
+                "quote": "Адаптация новых сотрудников. Специалист по персоналу организует адаптацию новых сотрудников."
+              }
+            ]
+          },
+          {
+            "id": "r_fbba225202a7ba43",
+            "title": "Архивирование бумажных актов",
+            "description": "",
+            "assigned_position_ids": [
+              "p_9a0d0a2407dbe95c"
+            ],
+            "ownership": "unspecified",
+            "source_references": [
+              {
+                "block_id": "smoke-before:5",
+                "document_id": "smoke-before",
+                "document_name": "sever_before.docx",
+                "location": "Раздел роли, начиная с блока 25",
+                "quote": "Архивирование бумажных актов. Архивариус хранит оригиналы бумажных актов и ведёт журнал передачи."
+              }
+            ]
+          }
+        ],
+        "reporting_relationships": [],
+        "coverage": "partial",
+        "extraction_method": "qwen3+structured",
+        "warnings": [
+          "sever_before.docx, Раздел роли, начиная с блока 25: отклонён факт с неподтверждённой цитатой или названием."
+        ]
+      }
+    },
+    {
+      "document": "sever_after.docx",
+      "elapsed_seconds": 20.103696299999683,
+      "source_block_count": 6,
+      "department_count": 5,
+      "position_count": 6,
+      "responsibility_count": 9,
+      "source_reference_count": 20,
+      "source_reference_valid_rate": 1.0,
+      "snapshot": {
+        "side": "after",
+        "departments": [
+          {
+            "id": "d_71ed4863ca494593",
+            "name": "Дирекция",
+            "parent_department_id": null,
+            "description": "",
+            "source_references": [
+              {
+                "block_id": "smoke-after:0",
+                "document_id": "smoke-after",
+                "document_name": "sever_after.docx",
+                "location": "Раздел роли, блоки 5–5",
+                "quote": "Дирекция\n\nГенеральный директор"
+              }
+            ]
+          },
+          {
+            "id": "d_55a8c9a32b086a2d",
+            "name": "Финансовый отдел",
+            "parent_department_id": null,
+            "description": "",
+            "source_references": [
+              {
+                "block_id": "smoke-after:1",
+                "document_id": "smoke-after",
+                "document_name": "sever_after.docx",
+                "location": "Раздел роли, блоки 8–10",
+                "quote": "Финансовый отдел\n\nПодчиняется: Дирекция.\n\nФинансовый аналитик\n\nРасчет заработной платы сотрудников. Финансовый аналитик рассчитывает заработную плату сотрудников.\n\nКоординация инцидентов. Менеджер клиентского сервиса совместно с финансовым аналитиком координирует инциденты."
+              }
+            ]
+          },
+          {
+            "id": "d_ec484fe17f395150",
+            "name": "Операционный отдел",
+            "parent_department_id": null,
+            "description": "",
+            "source_references": [
+              {
+                "block_id": "smoke-after:2",
+                "document_id": "smoke-after",
+                "document_name": "sever_after.docx",
+                "location": "Раздел роли, блоки 13–14",
+                "quote": "Операционный отдел\n\nПодчиняется: Дирекция.\n\nКоординатор закупок\n\nСогласование закупок. Координатор закупок согласует закупки оборудования."
+              }
+            ]
+          },
+          {
+            "id": "d_8212095a4c3b1449",
+            "name": "Команда персонала",
+            "parent_department_id": null,
+            "description": "",
+            "source_references": [
+              {
+                "block_id": "smoke-after:4",
+                "document_id": "smoke-after",
+                "document_name": "sever_after.docx",
+                "location": "Раздел роли, блоки 20–21",
+                "quote": "Команда персонала\n\nПодчиняется: Дирекция.\n\nСпециалист по персоналу\n\nАдаптация новых сотрудников. Специалист по персоналу организует адаптацию новых сотрудников."
+              }
+            ]
+          },
+          {
+            "id": "d_a47336f0d1c8e2a4",
+            "name": "Отдел данных",
+            "parent_department_id": null,
+            "description": "",
+            "source_references": [
+              {
+                "block_id": "smoke-after:5",
+                "document_id": "smoke-after",
+                "document_name": "sever_after.docx",
+                "location": "Раздел роли, начиная с блока 24",
+                "quote": "Отдел данных\n\nПодчиняется: Дирекция.\n\nАналитик данных\n\nПодготовка управленческой отчётности. Аналитик данных готовит ежемесячную управленческую отчётность.\n\nОбработка обращений клиентов. Аналитик данных единолично принимает окончательные решения по обращениям клиентов.\n\nКонтроль качества данных. Аналитик данных проверяет полноту и корректность данных в реестрах."
+              }
+            ]
+          }
+        ],
+        "positions": [
+          {
+            "id": "p_745e3666be839436",
+            "title": "Генеральный директор",
+            "department_id": "d_71ed4863ca494593",
+            "reports_to_position_id": null,
+            "responsibility_ids": [],
+            "source_references": [
+              {
+                "block_id": "smoke-after:0",
+                "document_id": "smoke-after",
+                "document_name": "sever_after.docx",
+                "location": "Раздел роли, блоки 5–5",
+                "quote": "Дирекция\n\nГенеральный директор"
+              }
+            ]
+          },
+          {
+            "id": "p_784613d2cf4e60e8",
+            "title": "Финансовый аналитик",
+            "department_id": "d_55a8c9a32b086a2d",
+            "reports_to_position_id": null,
+            "responsibility_ids": [
+              "r_f184f343e089cb6d",
+              "r_5aabc414117561f0"
+            ],
+            "source_references": [
+              {
+                "block_id": "smoke-after:1",
+                "document_id": "smoke-after",
+                "document_name": "sever_after.docx",
+                "location": "Раздел роли, блоки 8–10",
+                "quote": "Финансовый отдел\n\nПодчиняется: Дирекция.\n\nФинансовый аналитик\n\nРасчет заработной платы сотрудников. Финансовый аналитик рассчитывает заработную плату сотрудников.\n\nКоординация инцидентов. Менеджер клиентского сервиса совместно с финансовым аналитиком координирует инциденты."
+              }
+            ]
+          },
+          {
+            "id": "p_1382c82a053d42d0",
+            "title": "Координатор закупок",
+            "department_id": "d_ec484fe17f395150",
+            "reports_to_position_id": null,
+            "responsibility_ids": [
+              "r_8a0ea63920aedf80"
+            ],
+            "source_references": [
+              {
+                "block_id": "smoke-after:2",
+                "document_id": "smoke-after",
+                "document_name": "sever_after.docx",
+                "location": "Раздел роли, блоки 13–14",
+                "quote": "Операционный отдел\n\nПодчиняется: Дирекция.\n\nКоординатор закупок\n\nСогласование закупок. Координатор закупок согласует закупки оборудования."
+              }
+            ]
+          },
+          {
+            "id": "p_c2a435346d779cc5",
+            "title": "Менеджер клиентского сервиса",
+            "department_id": "d_ec484fe17f395150",
+            "reports_to_position_id": null,
+            "responsibility_ids": [
+              "r_06c7a87456441c00",
+              "r_c918fcc527030f64"
+            ],
+            "source_references": [
+              {
+                "block_id": "smoke-after:3",
+                "document_id": "smoke-after",
+                "document_name": "sever_after.docx",
+                "location": "Раздел роли, блоки 15–17",
+                "quote": "Операционный отдел\n\nПодчиняется: Дирекция.\n\nМенеджер клиентского сервиса\n\nОбработка обращений клиентов. Менеджер клиентского сервиса единолично принимает окончательные решения по обращениям клиентов.\n\nКоординация инцидентов. Менеджер клиентского сервиса совместно с финансовым аналитиком координирует инциденты."
+              }
+            ]
+          },
+          {
+            "id": "p_5a085612d4deabb5",
+            "title": "Специалист по персоналу",
+            "department_id": "d_8212095a4c3b1449",
+            "reports_to_position_id": null,
+            "responsibility_ids": [
+              "r_19984bd7a5f58355"
+            ],
+            "source_references": [
+              {
+                "block_id": "smoke-after:4",
+                "document_id": "smoke-after",
+                "document_name": "sever_after.docx",
+                "location": "Раздел роли, блоки 20–21",
+                "quote": "Команда персонала\n\nПодчиняется: Дирекция.\n\nСпециалист по персоналу\n\nАдаптация новых сотрудников. Специалист по персоналу организует адаптацию новых сотрудников."
+              }
+            ]
+          },
+          {
+            "id": "p_72a5e7b06cc70621",
+            "title": "Аналитик данных",
+            "department_id": "d_a47336f0d1c8e2a4",
+            "reports_to_position_id": null,
+            "responsibility_ids": [
+              "r_363afa07ace259c2",
+              "r_2c6f2fc364bc5f42",
+              "r_b7701ac61923371a"
+            ],
+            "source_references": [
+              {
+                "block_id": "smoke-after:5",
+                "document_id": "smoke-after",
+                "document_name": "sever_after.docx",
+                "location": "Раздел роли, начиная с блока 24",
+                "quote": "Отдел данных\n\nПодчиняется: Дирекция.\n\nАналитик данных\n\nПодготовка управленческой отчётности. Аналитик данных готовит ежемесячную управленческую отчётность.\n\nОбработка обращений клиентов. Аналитик данных единолично принимает окончательные решения по обращениям клиентов.\n\nКонтроль качества данных. Аналитик данных проверяет полноту и корректность данных в реестрах."
+              }
+            ]
+          }
+        ],
+        "responsibilities": [
+          {
+            "id": "r_f184f343e089cb6d",
+            "title": "Расчет заработной платы сотрудников. Финансовый аналитик рассчитывает заработную плату сотрудников.",
+            "description": "",
+            "assigned_position_ids": [
+              "p_784613d2cf4e60e8"
+            ],
+            "ownership": "unspecified",
+            "source_references": [
+              {
+                "block_id": "smoke-after:1",
+                "document_id": "smoke-after",
+                "document_name": "sever_after.docx",
+                "location": "Раздел роли, блоки 8–10",
+                "quote": "Расчет заработной платы сотрудников. Финансовый аналитик рассчитывает заработную плату сотрудников."
+              }
+            ]
+          },
+          {
+            "id": "r_5aabc414117561f0",
+            "title": "Координация инцидентов",
+            "description": "",
+            "assigned_position_ids": [
+              "p_784613d2cf4e60e8"
+            ],
+            "ownership": "shared",
+            "source_references": [
+              {
+                "block_id": "smoke-after:1",
+                "document_id": "smoke-after",
+                "document_name": "sever_after.docx",
+                "location": "Раздел роли, блоки 8–10",
+                "quote": "Координация инцидентов. Менеджер клиентского сервиса совместно с финансовым аналитиком координирует инциденты."
+              }
+            ]
+          },
+          {
+            "id": "r_8a0ea63920aedf80",
+            "title": "Согласование закупок. Координатор закупок согласует закупки оборудования.",
+            "description": "",
+            "assigned_position_ids": [
+              "p_1382c82a053d42d0"
+            ],
+            "ownership": "unspecified",
+            "source_references": [
+              {
+                "block_id": "smoke-after:2",
+                "document_id": "smoke-after",
+                "document_name": "sever_after.docx",
+                "location": "Раздел роли, блоки 13–14",
+                "quote": "Согласование закупок. Координатор закупок согласует закупки оборудования."
+              }
+            ]
+          },
+          {
+            "id": "r_06c7a87456441c00",
+            "title": "Обработка обращений клиентов. Менеджер клиентского сервиса единолично принимает окончательные решения по обращениям клиентов.",
+            "description": "",
+            "assigned_position_ids": [
+              "p_c2a435346d779cc5"
+            ],
+            "ownership": "exclusive",
+            "source_references": [
+              {
+                "block_id": "smoke-after:3",
+                "document_id": "smoke-after",
+                "document_name": "sever_after.docx",
+                "location": "Раздел роли, блоки 15–17",
+                "quote": "Обработка обращений клиентов. Менеджер клиентского сервиса единолично принимает окончательные решения по обращениям клиентов."
+              }
+            ]
+          },
+          {
+            "id": "r_c918fcc527030f64",
+            "title": "Координация инцидентов. Менеджер клиентского сервиса совместно с финансовым аналитиком координирует инциденты.",
+            "description": "",
+            "assigned_position_ids": [
+              "p_c2a435346d779cc5"
+            ],
+            "ownership": "shared",
+            "source_references": [
+              {
+                "block_id": "smoke-after:3",
+                "document_id": "smoke-after",
+                "document_name": "sever_after.docx",
+                "location": "Раздел роли, блоки 15–17",
+                "quote": "Координация инцидентов. Менеджер клиентского сервиса совместно с финансовым аналитиком координирует инциденты."
+              }
+            ]
+          },
+          {
+            "id": "r_19984bd7a5f58355",
+            "title": "Адаптация новых сотрудников. Специалист по персоналу организует адаптацию новых сотрудников.",
+            "description": "",
+            "assigned_position_ids": [
+              "p_5a085612d4deabb5"
+            ],
+            "ownership": "unspecified",
+            "source_references": [
+              {
+                "block_id": "smoke-after:4",
+                "document_id": "smoke-after",
+                "document_name": "sever_after.docx",
+                "location": "Раздел роли, блоки 20–21",
+                "quote": "Адаптация новых сотрудников. Специалист по персоналу организует адаптацию новых сотрудников."
+              }
+            ]
+          },
+          {
+            "id": "r_363afa07ace259c2",
+            "title": "Подготовка управленческой отчётности. Аналитик данных готовит ежемесячную управленческую отчётность.",
+            "description": "",
+            "assigned_position_ids": [
+              "p_72a5e7b06cc70621"
+            ],
+            "ownership": "unspecified",
+            "source_references": [
+              {
+                "block_id": "smoke-after:5",
+                "document_id": "smoke-after",
+                "document_name": "sever_after.docx",
+                "location": "Раздел роли, начиная с блока 24",
+                "quote": "Подготовка управленческой отчётности. Аналитик данных готовит ежемесячную управленческую отчётность."
+              }
+            ]
+          },
+          {
+            "id": "r_2c6f2fc364bc5f42",
+            "title": "Обработка обращений клиентов. Аналитик данных единолично принимает окончательные решения по обращениям клиентов.",
+            "description": "",
+            "assigned_position_ids": [
+              "p_72a5e7b06cc70621"
+            ],
+            "ownership": "exclusive",
+            "source_references": [
+              {
+                "block_id": "smoke-after:5",
+                "document_id": "smoke-after",
+                "document_name": "sever_after.docx",
+                "location": "Раздел роли, начиная с блока 24",
+                "quote": "Обработка обращений клиентов. Аналитик данных единолично принимает окончательные решения по обращениям клиентов."
+              }
+            ]
+          },
+          {
+            "id": "r_b7701ac61923371a",
+            "title": "Контроль качества данных. Аналитик данных проверяет полноту и корректность данных в реестрах.",
+            "description": "",
+            "assigned_position_ids": [
+              "p_72a5e7b06cc70621"
+            ],
+            "ownership": "unspecified",
+            "source_references": [
+              {
+                "block_id": "smoke-after:5",
+                "document_id": "smoke-after",
+                "document_name": "sever_after.docx",
+                "location": "Раздел роли, начиная с блока 24",
+                "quote": "Контроль качества данных. Аналитик данных проверяет полноту и корректность данных в реестрах."
+              }
+            ]
+          }
+        ],
+        "reporting_relationships": [],
+        "coverage": "partial",
+        "extraction_method": "qwen3+structured",
+        "warnings": []
+      }
+    }
+  ],
+  "inference_latencies_seconds": [
+    1.1895069000001968,
+    7.437847099999999,
+    2.0363987000000634,
+    5.306338200000027,
+    2.3689569000007396,
+    5.297996799999964,
+    0.9159625000002052,
+    4.019802599999821,
+    1.8384915999995428,
+    5.279614299999594,
+    2.335138999999799,
+    5.683993399999963
+  ],
+  "smoke_passed": true
+}
