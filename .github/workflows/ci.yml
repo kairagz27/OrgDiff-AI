@@ -1,0 +1,85 @@
+name: Quality gates
+
+on:
+  push:
+    branches: [main, 'codex/**']
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows-local-mvp:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    env:
+      PYTHONUTF8: '1'
+      ORGDIFF_UI_URL: http://127.0.0.1:8000
+      ORGDIFF_EXPECT_MODEL_AVAILABLE: 'false'
+      ORGDIFF_CAPTURE_EVIDENCE: 'false'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+      - uses: pnpm/action-setup@f40ffcd9367d9f12939873eb1018b921a783ffaa # v4
+        with:
+          version: 11.25.0
+      - name: Install pinned Python dependencies
+        run: |
+          python -m pip install pip==26.3
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python -m pip install -r requirements.lock.txt
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python -m pip install -e . --no-deps
+      - name: Backend tests and lint
+        run: |
+          python -m pytest -q --cov=app --cov-branch --cov-report=term --cov-fail-under=80
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python -m ruff check backend evaluation scripts
+      - name: Audit source and historical blobs
+        run: python scripts/audit_repository.py
+      - name: Frontend tests and build
+        working-directory: frontend
+        run: |
+          pnpm install --frozen-lockfile
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          pnpm test
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          pnpm build
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          pnpm exec playwright install chromium
+      - name: Start local API without a model download
+        run: |
+          python -m alembic upgrade head
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          New-Item -ItemType Directory -Force .local/logs | Out-Null
+          $taskPython = (Get-Command python).Source
+          Start-Process -FilePath $taskPython -ArgumentList @('-m','uvicorn','app.main:app','--host','127.0.0.1','--port','8000') -WindowStyle Hidden -RedirectStandardOutput .local/logs/api.stdout.log -RedirectStandardError .local/logs/api.stderr.log
+          $ready = $false
+          for ($attempt = 0; $attempt -lt 30; $attempt++) {
+            try { Invoke-RestMethod http://127.0.0.1:8000/api/health | Out-Null; $ready = $true; break } catch { Start-Sleep -Seconds 1 }
+          }
+          if (!$ready) { throw 'Local API did not become ready.' }
+      - name: Full browser workflow with real API and TF-IDF
+        working-directory: frontend
+        run: pnpm test:e2e
+      - name: Preserve failure evidence
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: windows-failure-evidence
+          path: |
+            frontend/test-results
+            frontend/playwright-report
+            .local/logs
+          include-hidden-files: true
+          retention-days: 7

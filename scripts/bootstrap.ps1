@@ -8,8 +8,10 @@ if (!$Python) {
 }
 if (!(Test-Path '.venv/Scripts/python.exe')) {
     & $Python -m venv .venv
-    if ($LASTEXITCODE) { throw 'Python 3.11+ is required. Pass -Python path/to/python.exe.' }
+    if ($LASTEXITCODE) { throw 'Python 3.12+ is required. Pass -Python path/to/python.exe.' }
 }
+& '.venv/Scripts/python.exe' -c 'import sys; sys.exit(0 if sys.version_info >= (3, 12) else 1)'
+if ($LASTEXITCODE) { throw 'The v0.1.0 pinned NumPy/SciPy dependencies require Python 3.12+. Recreate the project venv with a compatible interpreter.' }
 & '.venv/Scripts/python.exe' -m pip install 'pip==26.3'
 if ($LASTEXITCODE) { throw 'Local package installer update failed.' }
 & '.venv/Scripts/python.exe' -m pip install -r requirements.lock.txt
