@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "head": "1e44cf7c9648cac368431c7c53909a573556775a",
+  "tracked_file_count": 163,
+  "historical_unique_blob_count": 231,
+  "historical_commits_checked": 16,
+  "index_manifest_sha256": "50f05075e66fb95546250df9277e96c3ab0f3430b337e5014f58128d9e815473",
+  "max_blob_bytes": 2097152,
+  "actual_local_key_checked": true,
+  "findings": [],
+  "limitations": [
+    "Pattern-based audit is not a proof of absence of arbitrary secrets.",
+    "Model training data and operating-system credential stores are not inspected.",
+    "The generated audit report is excluded from its own manifest fingerprint."
+  ]
+}

@@ -14,7 +14,7 @@ LLM_CONTEXT_SIZE=4096
 LLM_TIMEOUT=180
 LLM_MAX_OUTPUT_TOKENS=1800
 LLM_MAX_CONCURRENCY=1
-# If the existing server requires a bearer key, keep it only in ignored .env:
+# Existing server key, or leave blank for the launcher to generate a local key:
 LLM_API_KEY=
 ```
 

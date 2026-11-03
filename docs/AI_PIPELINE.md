@@ -27,6 +27,8 @@ The MVP recognizes all eight finding categories: `REMOVED_FUNCTION`, `DUPLICATED
 
 An unmatched old duty is a removal candidate only under explicitly complete after coverage. Partial coverage produces insufficient evidence. Shared ownership is not automatically a violation. Exclusive overlapping authority can raise a duplication or conflict hypothesis. Role rename uses responsibility continuity rather than a title string alone.
 
+Complete document coverage is insufficient when inference itself is incomplete: semantic uncertainty, an exhausted request budget or an unsuccessful bounded shortlist produces an explicit review requirement. Every semantic response must supply equivalent, conflict and needs_review flags; defaults cannot hide omitted model fields. The release benchmark still observed poor ambiguous-case review behavior, so this contract is not a claim that Qwen abstains reliably.
+
 ## Evidence and uncertainty
 
 Source verification checks stored block identity, document identity, location and an exact quote substring. This prevents fabricated URLs, page numbers and quotations. It does not establish that every natural-language explanation follows logically from the quote. Human review remains necessary.

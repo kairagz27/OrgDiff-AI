@@ -1,0 +1,72 @@
+{
+  "recorded_at": "2026-11-03T07:24:05.337531+00:00",
+  "platform": "Windows 11",
+  "python": "3.12.14",
+  "python_tests": {
+    "passed": 152,
+    "failed": 0,
+    "warnings": 1,
+    "seconds": 20.07,
+    "warning": "Installed Starlette HTTPX TestClient deprecation; not hidden."
+  },
+  "coverage": {
+    "covered_lines": 1682,
+    "num_statements": 1842,
+    "percent_covered": 88.28685258964144,
+    "percent_covered_display": "88",
+    "missing_lines": 160,
+    "excluded_lines": 5,
+    "percent_statements_covered": 91.31378935939196,
+    "percent_statements_covered_display": "91",
+    "num_branches": 668,
+    "num_partial_branches": 114,
+    "covered_branches": 534,
+    "missing_branches": 134,
+    "percent_branches_covered": 79.94011976047904,
+    "percent_branches_covered_display": "80"
+  },
+  "frontend_unit_tests": {
+    "passed": 33,
+    "failed": 0
+  },
+  "production_e2e": {
+    "passed": 3,
+    "skipped": 0,
+    "seconds": 17.9
+  },
+  "model_free_e2e": {
+    "date": "2026-11-03",
+    "tested_origin": "http://127.0.0.1:8002",
+    "llm_base_url": "http://127.0.0.1:9/v1",
+    "model_available": false,
+    "expected_model_available": false,
+    "capture_evidence": false,
+    "tests_passed": 3,
+    "tests_skipped": 0,
+    "elapsed_seconds": 16.7,
+    "curated_evidence_files": 22,
+    "curated_evidence_hashes_unchanged": true
+  },
+  "ruff": "passed",
+  "alembic_check": "no new operations",
+  "pip_check": "passed",
+  "pip_audit": "no known vulnerabilities",
+  "pnpm_audit": {
+    "info": 0,
+    "low": 0,
+    "moderate": 0,
+    "high": 0,
+    "critical": 0
+  },
+  "hosted_github_actions_executed": false,
+  "real_http_smoke": {
+    "status": "passed",
+    "findings": 9,
+    "verified_references": 31,
+    "real_docx_entities": {
+      "departments": 1,
+      "positions": 1,
+      "responsibilities": 1
+    }
+  }
+}

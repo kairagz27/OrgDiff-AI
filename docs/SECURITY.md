@@ -22,6 +22,8 @@ Source text is untrusted data. Extraction instructions are outside a JSON-encode
 
 These controls do not prove semantic entailment and are not a guarantee against every adversarial document. A malicious passage can still resemble a factual organizational statement. Review extracted entities and findings before using them for decisions. Quote validity, factual accuracy and business meaning are separate properties.
 
+Release hardening rejects recognized model-control instructions in unstructured input before any inference request. That conservative guard can reject legitimate documents discussing system prompts; use reviewed structured input when appropriate. A disclosed 11-attack real-model regression initially followed one Russian instruction. The preserved hardening repeat blocked eight before inference and processed the other three plus a clean control without observed substitution. Blocked inputs are not successful model extractions, and this suite does not establish resistance to unseen attacks. See the [initial](../evaluation/results/security-smoke-v0.1.0-initial.json) and [repeat](../evaluation/results/security-smoke-v0.1.0.json) artifacts.
+
 ## Inference resource controls
 
 The provider validates a loopback HTTP address, selects an explicitly configured model, checks availability, bounds context/output, serializes requests by default and applies timeouts. Temporary retries are limited. A model outage, malformed answer or truncation is surfaced as a failed job; the application does not substitute fabricated output.

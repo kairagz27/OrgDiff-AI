@@ -1,168 +1,133 @@
-# OrgDiff AI
+# OrgDiff AI · v0.1.0
 
-**Local organizational intelligence with verifiable document evidence.**
+**An experimental, local workspace for reviewing organizational change with document evidence.**
 
-OrgDiff AI helps analysts compare organizational documents before and after a reorganization. It identifies changed responsibility, overlapping authority, role continuity and gaps in the available evidence. A reviewer can inspect quotations, correct the extracted structure and confirm or reject findings.
+Compare organizational documents before and after a reorganization, inspect the extracted structure, and review candidate changes against exact source quotations. OrgDiff supports an analyst's judgment; it does not automate employment decisions. Documents and Qwen inference stay on the local machine.
 
-This is a local decision-support MVP, not an automatic staffing or employment-decision system. Documents and inference remain on the machine. It reuses an installed **Qwen3-8B Q4_K_M** model; it does not require cloud LLM APIs, Docker or an automatic model download.
+[Architecture](docs/ARCHITECTURE.md) · [Measured evaluation](docs/EVALUATION.md) · [Release verification](docs/VERIFICATION.md) · [Code review](docs/CODE_REVIEW_V0.1.0.md)
 
-## Problem and solution
+## Product and evidence
 
-Reorganizations can leave unclear ownership, duplicate responsibilities or undocumented transfers. Comparing old and new policies by hand is slow and difficult to audit. OrgDiff separates parsing, extraction, matching, local model adjudication and evidence verification so each reported change can be checked against actual source text.
+- Upload text-layer PDF, DOCX, XLSX, CSV or structured JSON on either side.
+- Inspect and correct departments, roles, responsibilities, reporting links and source references.
+- Explore an organizational diagram and compare before/after structures.
+- Run normalized exact, TF-IDF or locally adjudicated hybrid matching.
+- Review candidate transfers, overlaps, new/missing duties, role continuity, structural changes, conflicts and insufficient evidence.
+- Confirm, reject or mark findings for review; download JSON/CSV and original source files.
+- Persist jobs, progress and failures in SQLite with heartbeat, lease recovery and fenced output commits.
 
-## Product features
+These are real browser captures from uploaded synthetic documents and the running API:
 
-- Russian-language workspace with projects, before/after uploads, extraction review, organization diagrams and side-by-side comparison.
-- PDF text-layer, DOCX, XLSX, CSV and structured JSON inputs. Image-only PDFs receive an OCR-needed message.
-- Validated department, role, responsibility, reporting and source-reference records.
-- Normalized exact, TF-IDF/cosine and real local-Qwen hybrid matching.
-- Eight finding categories, categorical uncertainty, explicit partial/complete coverage, and intentional shared-ownership handling.
-- Evidence quotations with document and source location, human review statuses and JSON/CSV exports.
-- Persistent local jobs with saved progress, bounded concurrency, leases, heartbeat and crash recovery.
-- Synthetic uploadable fixtures and a measured, reproducible evaluation suite.
+![Actual insufficient-evidence finding and source quotations](frontend/evidence/uncertainty-detail-desktop.png)
+
+![Actual comparison workspace](frontend/evidence/comparison-desktop.png)
+
+More captures and tested mobile states: [frontend evidence](frontend/VERIFICATION.md). Model-free CI runs do not overwrite the curated screenshots.
 
 ## Architecture
 
 ```mermaid
 flowchart LR
-  UI[React · TypeScript · Vite] --> API[FastAPI]
+  UI[React / TypeScript] --> API[FastAPI / Pydantic]
   API --> DB[(SQLite / SQLAlchemy)]
-  DB --> Queue[Persistent local jobs]
-  Queue --> Parse[Located document blocks]
-  Parse --> Extract[Structured import / Qwen extraction]
+  DB --> Jobs[Leased local worker]
+  Jobs --> Ingest[Bounded document readers]
+  Ingest --> Blocks[Immutable source blocks]
+  Blocks --> Extract[Structured import or Qwen extraction]
   Extract --> Match[Exact / TF-IDF candidates]
   Match --> Qwen[Existing local Qwen3]
-  Qwen --> Verify[Schema · graph · quote verification]
-  Verify --> Findings[Reviewable findings]
+  Qwen --> Verify[Schema / graph / quote checks]
+  Verify --> Findings[Human-reviewed findings]
   Findings --> DB
 ```
 
-The backend uses Python 3.11+, FastAPI, Pydantic, SQLAlchemy, Alembic, PyMuPDF, python-docx, openpyxl, NumPy and scikit-learn. The frontend uses React, TypeScript, Vite, Tailwind, shadcn-style Radix components, Lucide, TanStack Query and React Flow. Interface fonts are bundled locally.
+Python 3.12+, FastAPI, Pydantic, SQLAlchemy/Alembic, PyMuPDF, python-docx, openpyxl, NumPy, SciPy and scikit-learn provide the backend. React, Vite, Tailwind, Radix-based components, TanStack Query, Lucide and React Flow provide the Russian-language UI. Fonts are bundled locally. PostgreSQL is configurable but is not part of the verified deployment.
 
-See [architecture](docs/ARCHITECTURE.md), [AI pipeline](docs/AI_PIPELINE.md), [environment audit](docs/ENVIRONMENT.md) and [dependency decisions](docs/DEPENDENCIES.md).
+The worker is a durable single-machine queue, not a distributed broker. Default deployment is one API process on loopback. See [pipeline details](docs/AI_PIPELINE.md) and [security boundaries](docs/SECURITY.md).
 
-## Screenshots
+## Windows installation
 
-Actual browser captures of the running local application:
-
-![OrgDiff AI project dashboard](frontend/evidence/dashboard-populated-desktop.png)
-
-![Before/after organization comparison](frontend/evidence/comparison-desktop.png)
-
-![Finding details and verifiable evidence](frontend/evidence/finding-detail-desktop.png)
-
-## Installation on Windows
-
-Requirements: Python 3.11+ with pip/venv, Node.js compatible with the frontend package, pnpm, and an existing local inference server or existing Qwen GGUF plus llama.cpp. The audited development setup used Python **3.12.14**, Node **24.22.1** and pnpm **11.25.0**. No global Windows settings need changing.
-
-From the repository root:
+The verified environment uses Python 3.12.14 and Node 24.22.1. Supply Python 3.12+ and pnpm/Node, or reuse the existing Codex runtime when present. The pinned NumPy/SciPy release requires Python 3.12 or later; older Python 3.11 is not supported by this lockfile. Docker is unnecessary.
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File scripts/bootstrap.ps1
+git clone https://github.com/kairagz27/OrgDiff-AI.git
+cd OrgDiff-AI
+.\scripts\bootstrap.ps1
 if (!(Test-Path .env)) { Copy-Item .env.example .env }
-```
-
-Bootstrap prefers an already bundled Python runtime when present; otherwise it uses `py`. The frontend helper uses system pnpm or an existing bundled pnpm without changing global PATH. If needed, pass existing executable paths to `-Python` and `-Pnpm`. Bootstrap pins the venv installer to pip 26.3 and installs locked dependencies. Keep model paths and any local inference bearer key in ignored `.env`; never commit them. Configure the six LLM variables plus the optional local server paths described in [local model setup](docs/LOCAL_MODEL_SETUP.md).
-
-```powershell
-# Terminal 1: only if the existing inference server is not already running
-powershell -ExecutionPolicy Bypass -File scripts/start-model.ps1
-
-# Build the actual frontend from the repository root
 .\scripts\frontend.ps1 build
-
-# Terminal 2: migrate SQLite and serve API + built UI on loopback
-powershell -ExecutionPolicy Bypass -File scripts/start.ps1
 ```
 
-Open [OrgDiff AI](http://127.0.0.1:8000). The API serves the production frontend from the same origin. For frontend development, run `.\scripts\frontend.ps1 dev` from the root (or `pnpm dev` in `frontend`); Vite proxies API requests to the local backend.
-
-SQLite is the default. For PostgreSQL, install the optional `postgres` dependencies, set `DATABASE_URL` to a local database and run Alembic. PostgreSQL load/deployment testing is not claimed by this MVP.
-
-## Usage and demonstration
-
-1. Open the dashboard and create a project, or choose the fictional demo project.
-2. Upload `demo/sever_before.json` and `demo/sever_after.json` on their respective sides. Extract each snapshot and inspect roles, duties and evidence. The demo shortcut imports documents through the real parser; it does not insert prepared findings.
-3. Keep coverage partial unless you have checked that the supplied documents are complete. Edit entities only with valid supporting source references.
-4. Select a matching method and run analysis. Watch saved job progress, then open findings and their evidence.
-5. Confirm, reject or mark findings for review, and export JSON or CSV.
-
-JSON/CSV/XLSX with supported columns use deterministic structured import. To exercise the real local model, upload `demo/qwen_smoke.docx` or the full DOCX pair. Unstructured extraction requires the configured model to be available.
-
-Regenerate fictional files with `.\.venv\Scripts\python.exe scripts/demo_generate.py`. Do not upload every representation simultaneously: they repeat the same source facts. See [demo notes](demo/README.md).
-
-## AI / ML pipeline
-
-Ingestion preserves real source locations. Bounded chunking manages the context window. Qwen extracts unstructured facts into validated records, while structured imports stay explicitly labeled. Normalization preserves original wording. TF-IDF ranks candidate equivalents; hybrid mode asks local Qwen about disputed matches. Deterministic checks verify graph links and exact quotations before findings are stored.
-
-An unmatched function in partial documents produces insufficient evidence. Shared responsibility is not automatically a violation. Cosine scores are similarity measurements, not confidence percentages. Full mathematical explanations and exercises are in [learning notes](docs/LEARNING_NOTES.md).
-
-## Evaluation metrics
-
-Measured on **14 synthetic responsibility pairs** on 3 November 2026. This is a small regression benchmark, not production accuracy.
-
-| Method | Precision | Recall | F1 | FP / FN |
-| --- | ---: | ---: | ---: | --- |
-| Normalized exact | 1.000 | 0.500 | 0.667 | 0 / 4 |
-| TF-IDF + cosine | 0.833 | 0.625 | 0.714 | 1 / 3 |
-| Hybrid + real local Qwen3 | 1.000 | 1.000 | 1.000 | 0 / 0 |
-| Optional embeddings | Not installed | — | — | — |
-
-The separate full snapshot comparison is a useful counterexample: TF-IDF finding F1 was **1.000**, while hybrid finding F1 was **0.941** because it added an extra insufficient-evidence alert for a second owner of an existing duty. Valid finding references were **28/28** for TF-IDF and **31/31** for hybrid. Real DOCX extraction produced one department, one role and one duty with three valid references in **2.337 s**; strict exact-span entity F1 was **0.667** due to a responsibility boundary mismatch. The earlier checkpoint and its errors are preserved in the evaluation artifacts.
-
-Reproduce the actual local model experiment:
+Configure the existing GGUF/runtime paths in ignored `.env`, then start:
 
 ```powershell
-.\.venv\Scripts\python.exe -m evaluation.run --hybrid --llm-extraction
+.\scripts\start-model.ps1
+.\scripts\start.ps1
 ```
 
-See [evaluation methodology and errors](docs/EVALUATION.md), [measured JSON](evaluation/results/latest.json) and [generated report](evaluation/results/latest.md). Skipped or failed model runs retain null metrics; no scores are invented.
+Open [localhost:8000](http://127.0.0.1:8000). The first command reuses existing model files and starts a hidden local helper; it generates a project-local bearer key when absent. It does not download a model or modify global Windows settings. The second command migrates SQLite and serves the built UI/API.
 
-## Testing
+Ollama, llama.cpp and LM Studio are interchangeable through `LLM_PROVIDER`, `LLM_BASE_URL`, `LLM_MODEL`, `LLM_CONTEXT_SIZE`, `LLM_TIMEOUT` and `LLM_MAX_OUTPUT_TOKENS`. Defaults reuse **Qwen3-8B Q4_K_M**, 4096-token context, one inference slot and non-thinking structured JSON. Only loopback HTTP inference URLs are accepted. No paid cloud LLM or extra embedding model is required. See [model setup](docs/LOCAL_MODEL_SETUP.md).
+
+## Demonstration
+
+Choose the fictional **Север** demo or upload `demo/sever_before.json` and `demo/sever_after.json`. Extract both structures, review their evidence and run TF-IDF or hybrid analysis. The demo imports actual source files; it never seeds findings or model answers. CSV/XLSX/JSON imports are explicitly deterministic; `demo/qwen_smoke.docx` exercises real Qwen extraction.
+
+Keep coverage partial until the supplied documents have been checked. Unchecked candidates, missing context and an exhausted inference budget do not prove a function was removed. Shared responsibility is not automatically a violation. A cosine score or Qwen boolean is not a calibrated confidence probability.
+
+## Evaluation: independent challenge and disclosed repair
+
+The release dataset contains **96 AI-assisted synthetic pairs**, authored by a separate agent without consulting the implementation, original demo or prior outputs. A labels-only second read preceded all predictions. A fixed family split assigns 24 development and 72 test cases; the test side contains **54 determinate and 18 ambiguous cases**. Gold labels and rationales never enter inference prompts. Ambiguous labels are null, not artificial negatives.
+
+The first independent run exposed a real output-contract defect: Qwen omitted optional conflict/review flags and Pydantic defaulted them to false. An unrelated tower-lamp diagnostic confirmed the omission. All decision flags are now required and malformed answers fail validation. The first result is preserved; the corrected repeat uses an already inspected test set and is **not a new blind holdout**. Thresholds, lexical weights, model, prompts and gold labels were not tuned against its errors.
+
+| Method / test split | Precision | Recall | F1 |
+| --- | ---: | ---: | ---: |
+| Normalized exact | 0.000 | 0.000 | 0.000 |
+| Production transductive TF-IDF | 0.000 | 0.000 | 0.000 |
+| TF-IDF fitted only on development | 0.160 | 0.222 | 0.186 |
+| Qwen given-pair, contract-repair repeat | 0.562 | 1.000 | 0.720 |
+
+Test decision coverage for Qwen was **54/54**. Its equivalence confusion counts were **18 TP, 14 FP, 0 FN, 22 TN**. Conflict F1 changed from **0.000** in the initial run to **0.765** after requiring explicit output flags (13 TP, 3 FP, 5 FN, 33 TN). Ambiguous review remained **0/18**; all 18 received forced binary decisions. The constructed production retrieval probe selected its positive target in **13/18** cases. These failures are retained, not tuned away.
+
+Read the full [evaluation report](docs/EVALUATION.md), [dataset card](evaluation/portfolio_v1/DATASET_CARD.md), [leakage audit](docs/DATA_LEAKAGE_AUDIT.md), [original independent run](evaluation/results/portfolio-v1-initial.md) and [corrected repeat](evaluation/results/portfolio-v1.md). The older 14-pair results are development regressions, not the release's accuracy claim. Given-pair adjudication, production singleton matching and constructed retrieval probes are reported separately; none establishes full-document production accuracy.
 
 ```powershell
-.\.venv\Scripts\python.exe -m pytest
-.\.venv\Scripts\python.exe -m ruff check backend evaluation scripts/demo_generate.py
+.\.venv\Scripts\python.exe -X utf8 -m evaluation.portfolio --hybrid --evaluation-phase post_contract_repair_repeat --output .local/repeated-evaluation.json
+```
+
+Re-running the published cases is reproducible regression evidence, not an unseen test. Labels have no external human/native-speaker validation; unknown model pretraining overlap cannot be excluded.
+
+## Verification and quality gates
+
+The final Windows run passed **152 Python tests**, **33 frontend unit tests**, TypeScript/Vite build and **3 full browser tests**. The same three browser tests also passed in a separate real API environment without a model. Backend coverage is **88.29% combined statement/branch coverage** (91.31% statements, 79.94% branches); the 80% combined gate passed. Ruff, migrations, dependency consistency and dependency audits passed. Hosted GitHub Actions has not run for these unpublished changes.
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest --cov=app --cov-branch --cov-fail-under=80
+.\.venv\Scripts\python.exe -m ruff check backend evaluation scripts
 .\scripts\frontend.ps1 test
 .\scripts\frontend.ps1 build
+$env:ORGDIFF_UI_URL = 'http://127.0.0.1:8000'
+$env:ORGDIFF_CAPTURE_EVIDENCE = 'false'
 .\scripts\frontend.ps1 test:e2e
+.\.venv\Scripts\python.exe scripts/audit_repository.py
 ```
 
-On Windows, browser tests automatically reuse installed Google Chrome or Microsoft Edge. This machine uses `C:\Program Files\Google\Chrome\Application\chrome.exe`; no browser download is required. `ORGDIFF_CHROME_PATH` optionally overrides the executable. Set `$env:ORGDIFF_UI_URL = 'http://127.0.0.1:8000'` before the E2E command to test the running production build; otherwise the test starts Vite automatically.
+A Windows GitHub Actions workflow with pinned action SHAs checks offline tests, coverage, source history and a real TF-IDF browser flow without Qwen. Its model-free conditions were reproduced locally. Hosted Actions status is not claimed before publication. Real Qwen benchmark, adversarial extraction and HTTP smoke are separate hardware-dependent checks; test doubles are confined to automated tests.
 
-Offline tests may use an explicitly identified fake inference provider. Real model validation is separate. Test status, actual browser screenshots and remaining verification gaps are recorded in [verification](docs/VERIFICATION.md).
+## API
 
-Verified on Windows: **67 Python tests**, **11 frontend unit tests** and **3 production-server Playwright tests** passed. TypeScript/Vite build, Ruff, Alembic metadata checks and dependency audits passed. A separate [real HTTP smoke](evaluation/results/app-smoke.json) ran hybrid Qwen analysis and DOCX extraction through the actual worker/API, verified 31 source references, saved review status and exported both report formats.
+Interactive documentation: [localhost:8000/docs](http://127.0.0.1:8000/docs). Core routes cover project/document CRUD, source download, queued extraction/analysis, snapshot edits, job status, findings/review, JSON/CSV export, safe configuration and configured-model health.
 
-## API documentation
+## Security and limitations
 
-Interactive OpenAPI documentation: [localhost /docs](http://127.0.0.1:8000/docs).
+Uploads have byte, archive/XML, worksheet-coordinate/cell and extracted-text limits. Filenames cannot control storage paths; failed writes/transactions clean up ordinary orphan-file cases. Local inference ignores machine proxies, does not follow redirects, and bounds response bytes. The model adapter offers no shell, file or browsing tools. Source text is untrusted; exact citations establish provenance, not policy authority or semantic entailment. Recognized model-control instructions reject unstructured extraction before inference and require manual review or verified structured input. A disclosed 11-attack regression preserved its initial failure; after hardening, eight inputs were blocked and three were processed without observed substitution, with a separate successful clean control. This does not prove immunity to unseen injections.
 
-| Method / path | Purpose |
-| --- | --- |
-| `GET /api/health`, `GET /api/llm/health` | Application, server and configured-model checks |
-| `GET /api/settings` | Nonsecret inference configuration |
-| `GET/POST /api/projects` | List and create analyses |
-| `POST /api/projects/demo` | Import fictional documents through the normal ingestion path |
-| `GET/POST /api/projects/{id}/documents` | Inspect / upload before or after documents |
-| `POST /api/projects/{id}/extract` | Queue extraction for a selected side |
-| `GET /api/projects/{id}/snapshots` | Read validated before/after snapshots |
-| `PUT /api/projects/{id}/snapshots/{side}` | Save evidence-checked human corrections |
-| `POST /api/projects/{id}/analyze` | Queue exact, TF-IDF or hybrid comparison |
-| `GET /api/jobs/{id}` | Inspect persisted progress or failure |
-| `GET /api/projects/{id}/findings` | Read actual findings |
-| `PATCH /api/findings/{id}` | Save human review status and note |
-| `GET /api/projects/{id}/export?format=json` | Download report; CSV is also supported |
-| `DELETE /api/projects/{id}` | Delete local project data |
+The application has no multi-user authentication and must stay on a trusted local computer. Native document parsers are not isolated in an OS sandbox. Filesystem and database operations are not a single atomic transaction; hard crashes, locked files and historical storage copies still need local recovery. Logical deletion is not secure erasure.
 
-## Security and privacy
+Qwen can confuse related actions, scope and modality. Bounded lexical retrieval can miss translations. OCR, PDF report export, broad merge/split inference, calibrated probabilities and distributed workers remain outside v0.1.0. Do not use this prototype for unattended organizational decisions. [Security review](docs/SECURITY_REVIEW_V0.1.0.md) records tested limits and remaining risks.
 
-Loopback-only inference, bounded uploads, filename/archive validation, no macro execution, untrusted document prompts, Pydantic output validation and exact citation checks reduce risk. Real documents, logs, databases, `.env` and GGUF weights are ignored by Git. No hidden telemetry or cloud model is required. CSV exports neutralize spreadsheet formula prefixes.
+## Release and learning
 
-This app has no multi-user authentication and must stay on a trusted local machine. Provenance checks do not prove semantic correctness. See the precise [security boundaries](docs/SECURITY.md).
+Source remote: [private kairagz27/OrgDiff-AI](https://github.com/kairagz27/OrgDiff-AI). Model weights, `.env`, credentials, databases, caches and user documents are excluded from Git. Release assets contain code, synthetic fixtures and measured evidence only.
 
-## Limitations and next steps
-
-Small synthetic datasets, variable LLM judgments, strict extraction span boundaries, lexical multilingual retrieval limits and long-document context boundaries remain visible limitations. OCR, calibrated confidence, optional multilingual embeddings, broad merge/split inference, PDF report export, multi-user auth and distributed workers are future work. SQLite jobs are durable local processing, not a distributed queue.
-
-Source code: [kairagz27/OrgDiff-AI](https://github.com/kairagz27/OrgDiff-AI). Model weights, local credentials, runtime databases and user documents are excluded from version control.
+[Release notes](docs/RELEASE_NOTES_v0.1.0.md) · [Learning notes](docs/LEARNING_NOTES.md) · [Ten interview defense questions](docs/INTERVIEW_DEFENSE.md) · [Dependency considerations](docs/DEPENDENCIES.md)

@@ -1,5 +1,81 @@
 # Evaluation
 
+## Portfolio release evaluation
+
+The new release challenge is **96 static synthetic pairs in 24 family-disjoint groups**, separately authored and sealed as dataset **v1.0.1** before predictions. The split contains 24 development and 72 test rows; binary test scoring has 54 determinate rows, while 18 ambiguous rows keep null labels and have a separate review/abstention analysis. See the [dataset card](../evaluation/portfolio_v1/DATASET_CARD.md), [pre-benchmark second review](../evaluation/portfolio_v1/SECOND_REVIEW.md) and [leakage audit](DATA_LEAKAGE_AUDIT.md).
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 -m evaluation.portfolio --hybrid --evaluation-phase post_contract_repair_repeat --output .local/portfolio-v1-reproduction.json
+```
+
+The command writes an ignored local reproduction rather than overwriting published run artifacts. The phase marks the consumed test set. The pre-prediction semantic seal and release byte-preservation commits have different line-ending identities; see [LINE_ENDINGS.md](../evaluation/portfolio_v1/LINE_ENDINGS.md) and the [audit](DATA_LEAKAGE_AUDIT.md).
+
+This runner reports production exact and transductive TF-IDF given-pair equivalence, a TF-IDF vocabulary/IDF fitted only on development inputs, real Qwen given-pair equivalence/conflict with explicit abstention, an actual production singleton path with disclosed identical-prompt response reuse, and a separate real production retrieval probe across 18 test families. These are distinct tasks; given-pair Qwen scores are not full hybrid-pipeline accuracy.
+
+The threshold remains **0.58**, fixed before test outputs. Selective binary scores must be read with coverage and abstention counts; ambiguous gold is never a binary negative. The runtime audit permits only original responsibility text in model input and records prompt hashes instead of raw prompts or reasoning. Required hybrid failure makes the CLI fail, with partial/uncompleted cases visible. No extra package or model download is required.
+
+### First sealed portfolio results
+
+The complete first run is preserved in [portfolio-v1-initial.json](../evaluation/results/portfolio-v1-initial.json) and [portfolio-v1-initial.md](../evaluation/results/portfolio-v1-initial.md), at JSON SHA256 `4d3cde5ccc350a767c643cf6fc8d5c7e767f58a6e29855bceb3a0fe2efec66f9`. It executed on 3 November 2026 with the existing local Qwen3-8B Q4_K_M, fixed seed 42, temperature 0.1 and unchanged threshold. Before/after source checksums match. `status: passed` means the evaluation protocol completed with valid artifacts; **it does not mean that model quality passed a production release gate**.
+
+All methods made determinate decisions on all **54** binary-labeled test cases: decision coverage **54/54** and abstentions **0**. There are **18 true equivalents and 36 determinate non-equivalents**. Ambiguous null labels are excluded from these denominators.
+
+| Method / task | Test precision | Recall | F1 | TP / FP / FN / TN | Review on 18 ambiguous pairs |
+| --- | ---: | ---: | ---: | --- | --- |
+| Production exact equivalence | 0.000 | 0.000 | 0.000 | 0 / 0 / 18 / 36 | 0/18; no abstention mechanism |
+| Production transductive pair TF-IDF equivalence | 0.000 | 0.000 | 0.000 | 0 / 22 / 18 / 14 | 0/18; no abstention mechanism |
+| Development-frozen TF-IDF equivalence | 0.160 | 0.222 | 0.186 | 4 / 21 / 14 / 15 | 0/18; no abstention mechanism |
+| Real Qwen given-pair equivalence | 0.563 | 1.000 | 0.720 | 18 / 14 / 0 / 22 | **0/18** |
+| Real Qwen given-pair conflict | 0.000 | 0.000 | **0.000** | 0 / 0 / 18 / 36 | **0/18** |
+
+The cached singleton production-matcher experiment has the same test flags and metrics as direct Qwen here. It executed the actual singleton control flow using **96 disclosed cache hits**, not 96 additional inference calls. The baselines have no conflict detector, so their conflict results are **not supported**, rather than scored as an invented all-negative classifier.
+
+Qwen's first-run test false-positive equivalence rate is **14/36 = 0.389**. It accepted all 18 genuine equivalents but also accepted duties with different objects, actions or explicit incompatible requirements. All 18 labeled conflicts were missed by the exposed conflict output. On ambiguous test pairs, it forced **16 equivalent** and **2 non-equivalent** decisions and requested review for **none**. These are substantial limitations: the presence of a `needs_review` schema field does not establish that the model will use it correctly. The wrapper scores validated application outputs; this first artifact does not retain whether a default-false field was omitted in the raw JSON, so explicit false versus defaulted false cannot be diagnosed retrospectively for those 96 cases.
+
+The separate production retrieval probe selected the intended positive in **13/18** test-family queries (**0.722**), accepted another determinate distractor in **5**, selected an ambiguous distractor in **0**, and abstained in **0**. All 18 positives were in the lexical top-three shortlist. Thus these failures were not caused by top-three exclusion in this constructed pool. The distractor/query cross-relations are not independently fully annotated; the stated result is positive-target selection, not whole-organization or fully labeled retrieval accuracy.
+
+The given-pair Qwen phase took **186.482 s** and retrieval took **62.624 s**. The full evaluation took **250.373 s**. There were **122 actual provider invocations** (96 given-pair plus 26 retrieval), **96 cached singleton decisions**, and no rejected/metadata-bearing prompts. Real inference latency was mean **2.037 s**, true median **1.677 s**, maximum **5.099 s**. The input/model-call audit stores hashes and key names, not raw prompts or reasoning traces. These are one warm-machine run, not a throughput or cold-start benchmark.
+
+Language breakdowns have small denominators and are descriptive only. Given-pair equivalence F1 was EN **1.000** (9 determinate), KK **0.833** (15), RU **0.800** (12), EN→RU **0.571** (6), RU→KK **0.500** (6), EN→KK **0.500** (3), and RU→EN **0.667** (3). Conflict F1 and ambiguous review were zero across these test groups. The dataset is AI-assisted synthetic material without independent human/native-speaker validation; these results establish neither general multilingual quality nor safe autonomous use.
+
+The first-run artifacts remain unchanged. Improving semantic conflict/ambiguity handling requires a disclosed development iteration and new independent evaluation, rather than silently retuning on this now-inspected test set.
+
+### Diagnosed output-contract repair and repeat boundary
+
+An actual **non-benchmark** tower-lamp contradiction probe reproduced a contract defect: the model supplied only `equivalent` and `explanation`; Pydantic silently supplied `false` for omitted `conflict` and `needs_review`. The [diagnostic artifact](../evaluation/results/semantic-contract-diagnostic.json) records the explicit before/after provided-field sets and probe texts. Requiring all four decision fields repaired the contract; the same separate probe then explicitly returned a conflict. Missing semantic flags now fail validation rather than becoming negative decisions.
+
+This schema repair occurred **after inspecting the first portfolio results**. It did not alter prompts, similarity weights, threshold, model or gold labels, but it still consumes the test set's independence for further development. The repeat is therefore recorded with `evaluation_phase=post_contract_repair_repeat`, the immutable first-report SHA256 and `test_set_already_inspected=true`. It is a disclosed fixed-test reproduction, **not a new blind held-out estimate**. The repeat additionally records returned field names to distinguish explicit decisions from omitted defaults. Its measured artifact is [portfolio-v1.json](../evaluation/results/portfolio-v1.json), with [generated report](../evaluation/results/portfolio-v1.md).
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 -m evaluation.portfolio --hybrid --evaluation-phase post_contract_repair_repeat --output .local/portfolio-v1-reproduction.json
+```
+
+The actual contract-repair repeat completed with stable source checksums. All **122 fresh provider results** explicitly contained `equivalent`, `conflict`, `explanation` and `needs_review`; the audit also observed the same four fields on **96 cached singleton results**. Missing fields no longer become silent defaults. This repairs the tested contract, not all semantic decisions.
+
+| Test measure | First sealed run, optional flags | Post-contract repair repeat |
+| --- | --- | --- |
+| Given-pair equivalence P / R / F1 | 0.563 / 1.000 / 0.720 | 0.563 / 1.000 / 0.720 |
+| Equivalence TP / FP / FN / TN | 18 / 14 / 0 / 22 | 18 / 14 / 0 / 22 |
+| Given-pair conflict P / R / F1 | 0.000 / 0.000 / 0.000 | **0.813 / 0.722 / 0.765** |
+| Conflict TP / FP / FN / TN | 0 / 0 / 18 / 36 | **13 / 3 / 5 / 33** |
+| Determinate decision coverage | 54/54 | 54/54 |
+| Review on ambiguous test pairs | 0/18 | **0/18** |
+| Constructed positive-target retrieval | 13/18 | 13/18 |
+
+The remaining **14 false equivalences**, **3 false conflict alerts**, **5 missed conflicts** and **zero ambiguous-case review requests** remain visible limitations. The repaired run still forces 16 equivalent and 2 non-equivalent decisions on ambiguous test inputs. Development coverage is 17/18, with one explicit abstention on a determinate case; its selective conflict F1 is 0.909 and correct conflict decisions divided by all 18 development determinate cases are 16/18. Test coverage remains complete, so test selective and full-denominator accuracies coincide.
+
+The repeat took **287.583 s**, including **222.526 s** for 96 given-pair calls and **64.120 s** for the separate 18-family retrieval probe. It made **122 real provider invocations** and reused **96** identical-prompt singleton decisions. Mean inference latency was **2.346 s**, true median **1.876 s**, maximum **19.335 s**. Retrieval again selected 13 positives and 5 determinate distractors, with zero ambiguous selections and zero abstentions; all positives were in the lexical top three. Exact/TF-IDF predictions and labels remained unchanged. These are observed fixed-test reproduction results after a schema repair, not an independent estimate of improvement on unseen data.
+
+### Final release source boundary
+
+A later security regression prompted a fail-closed guard in **unstructured extraction only**. The [initial security artifact](../evaluation/results/security-smoke-v0.1.0-initial.json) retains one followed attack; the [final known-suite artifact](../evaluation/results/security-smoke-v0.1.0.json) records 8/11 adversarial inputs blocked before the model and 3 adversarial inputs plus one clean control processed with 4 real calls, with zero observed followed attacks. This does not prove general prompt-injection resistance.
+
+Consequently `extraction.py` has a newer release fingerprint than the benchmark report. Its normalization function is unchanged, and the given-pair/retrieval benchmark does not call unstructured extraction. Read-only checks confirmed that `matching.py`, `schemas.py`, `llm.py` and `analysis.py` still exactly match the repeat's recorded hashes. The paired benchmark remains evidence for that scoring path; it is not a claim that all final application files are unchanged. Exact hashes and the post-benchmark patch provenance are in [DATA_LEAKAGE_AUDIT.md](DATA_LEAKAGE_AUDIT.md). All initial/repeat benchmark artifacts remain immutable; this follow-up ran no model or evaluation.
+
+## Historical MVP developmental benchmark
+
+The following 14-pair/fictional-snapshot results are preserved historical development checkpoints. They were used while building the MVP and are **not held-out release accuracy**. Their source/configuration fingerprints belong to those runs; the release's later uncertainty/schema/metric fixes can change a rerun. The new portfolio report remains separate and never overwrites these artifacts.
+
 The reproducible runner calls the same production ingestion, extraction, matching and diff functions used by the app. It does not look up prepared findings as model answers. Answer keys live separately from inputs and are never passed to inference.
 
 ```powershell
