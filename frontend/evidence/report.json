@@ -1,5 +1,7 @@
 {
   "contract": "../DESIGN_CONTRACT.md: local analyst workspace in Russian, real API data, warm cream/terracotta, paired versions and independently reviewable evidence.",
+  "release": "0.1.0",
+  "testedOrigin": "http://127.0.0.1:8000",
   "targetViewports": ["1440x900", "390x844"],
   "accessibility": {
     "status": "pass",
@@ -12,9 +14,9 @@
   "contentStates": {
     "loading": { "status": "pass", "evidence": "state-loading.png captures the real loading component while an automated network fixture delays the projects response; durable jobs also render persisted stage/progress during the real upload/extraction flow." },
     "empty": { "status": "pass", "evidence": "state-empty.png shows no projects with an actionable create control; automated network fixture returns an empty array. Real newly created projects also show empty before/after upload zones." },
-    "error": { "status": "pass", "evidence": "state-error.png shows a controlled HTTP503 response with the actual error component and retry button. API client tests cover broken connections and validation messages; an initial real backend analysis failure was displayed as a persisted job error before the backend was corrected." },
+    "error": { "status": "pass", "evidence": "state-error.png shows a controlled HTTP503 response with the actual error component and retry button. snapshot-editor-error-desktop.png shows a real malformed JSON draft rejected without losing the text or crashing the form. API/workspace tests cover broken connections, validation messages and retry preserving the original failed job method." },
     "partial": { "status": "pass", "evidence": "state-partial-mobile.png shows a real long-named uploaded document on the before side with the after side still empty. documents-mobile.png shows explicit incomplete coverage on the after snapshot." },
-    "success": { "status": "pass", "evidence": "The real API E2E uploads two JSON documents, extracts both snapshots, saves a reviewed structure, runs TF-IDF analysis, opens verified source text, confirms one finding, and downloads JSON and CSV reports. finding-review-desktop.png captures the saved human review state; finding-detail-desktop.png shows the top of the evidence dialog." },
+    "success": { "status": "pass", "evidence": "The final release E2E passed 3/3 tests in 17.9 seconds against the production app on port 8000. It uploads two JSON documents, extracts both snapshots, retains and corrects an invalid draft, saves a reviewed structure, runs TF-IDF analysis, opens verified source text, confirms one finding, inspects actual insufficient evidence and downloads JSON/CSV reports. finding-review-desktop.png captures saved human review; uncertainty-detail-desktop.png explicitly does not assert removal from partial documents." },
     "permission": { "status": "not-applicable", "reason": "This localhost single-user MVP has no accounts or application roles. The local inference availability boundary is presented in settings and the connection status; API denial/failure uses the error state." }
   },
   "renderedEvidence": [
@@ -22,6 +24,9 @@
     { "viewport": "390x844", "artifact": "documents-mobile.png", "observation": "Actual extracted snapshots in stacked before/after panels; long heading wraps and page has no horizontal overflow." },
     { "viewport": "390x844", "artifact": "state-partial-mobile.png", "observation": "Real partial project and long upload filename remain within viewport width." },
     { "viewport": "1440x900", "artifact": "finding-detail-desktop.png", "observation": "Viewport capture of the finding explanation and actual source quotations, starting at top of dialog." },
-    { "viewport": "1440x900", "artifact": "finding-review-desktop.png", "observation": "Confirmed human review and note saved through backend, captured without full-page modal-overlay artifacts." }
+    { "viewport": "1440x900", "artifact": "finding-review-desktop.png", "observation": "Confirmed human review and note saved through backend, captured without full-page modal-overlay artifacts." },
+    { "viewport": "1440x900", "artifact": "uncertainty-detail-desktop.png", "observation": "Actual insufficient-evidence finding for the fictional archive function: its after equivalent is not found, but the missing function is not asserted removed because the after documents are partial." },
+    { "viewport": "1440x900", "artifact": "comparison-desktop.png", "observation": "Actual extracted organizational structures with separate completeness statements before and after." },
+    { "viewport": "1440x900", "artifact": "snapshot-editor-error-desktop.png", "observation": "An intentionally invalid user draft is retained in the real editor with an actionable shape-validation error; no fake inference output." }
   ]
 }

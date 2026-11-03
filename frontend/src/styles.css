@@ -57,3 +57,4 @@ body .page .eyebrow{font-size:9px;color:#786b58}
 /* Contrast for progress indicators and secondary navigation counts. */
 .workflow-steps{color:#6e604c}.workflow-steps b{color:#6b5940}.workflow-steps .done b{color:#506333}.workflow-steps .current b{color:#8e542d}.page-footer{color:#6d604c}.nav-count{color:#6f5a42}.workspace-tabs a span{color:#7b502b}.text-button{color:#88432c}
 .brand b{color:#984c32}.nav-label,.sidebar-foot,.sidebar-foot span{color:#71644f}.privacy-note span{color:#6f6554}.job-progress{color:#80602e}.job-failed{color:#8e452e}
+.comparison-coverage{padding:13px 20px;border-bottom:1px solid var(--border);background:#fbf8f1}.job-progress>.btn{margin-top:12px}
