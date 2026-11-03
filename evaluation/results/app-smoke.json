@@ -1,6 +1,6 @@
 {
   "mock_provider": false,
-  "started_at": 1793686579.4572463,
+  "started_at": 1793690174.7123966,
   "app_health": {
     "status": "ok",
     "version": "0.1.0",
@@ -17,16 +17,15 @@
     ],
     "message": "Модель доступна.",
     "detail": "Модель доступна.",
-    "latency_ms": 39.3
+    "latency_ms": 57.4
   },
-  "hybrid_analysis_seconds": 11.111,
-  "project_id": "34c70b2f-7253-48e8-b741-167690dad2c9",
+  "hybrid_analysis_seconds": 13.121,
+  "project_id": "dbe302fa-2946-4e47-b171-e5eaf68a8ce0",
   "finding_count": 9,
   "categories": [
-    "ADDED_FUNCTION",
     "DUPLICATED_FUNCTION",
+    "INSUFFICIENT_EVIDENCE",
     "POTENTIAL_CONFLICT",
-    "REMOVED_FUNCTION",
     "RENAMED_ROLE",
     "STRUCTURAL_CHANGE",
     "TRANSFERRED_FUNCTION"
@@ -36,13 +35,13 @@
   "json_export": true,
   "csv_export": true,
   "real_docx_extraction": {
-    "project_id": "6c400819-e07f-479a-98ef-ae535d1aebcf",
-    "seconds": 2.532,
+    "project_id": "43c712f5-6383-4a68-97ff-839e5ab4e377",
+    "seconds": 3.042,
     "departments": 1,
     "positions": 1,
     "responsibilities": 1,
     "warnings": []
   },
   "status": "passed",
-  "total_seconds": 16.527
+  "total_seconds": 19.169
 }

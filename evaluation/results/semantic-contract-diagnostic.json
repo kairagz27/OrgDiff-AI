@@ -1,0 +1,33 @@
+{
+  "recorded_at": "2026-11-03T07:01:04.256940+00:00",
+  "not_part_of_sealed_dataset": true,
+  "left": "During a drill the tower lamp must remain switched on.",
+  "right": "During the same drill the tower lamp must remain switched off.",
+  "observed_before_fix": {
+    "provided_model_fields": [
+      "equivalent",
+      "explanation"
+    ],
+    "validated_flags": {
+      "equivalent": false,
+      "conflict": false,
+      "needs_review": false
+    },
+    "cause": "Optional output fields were omitted and defaulted by Pydantic."
+  },
+  "after_fix": {
+    "provided_model_fields": [
+      "conflict",
+      "equivalent",
+      "explanation",
+      "needs_review"
+    ],
+    "decision": {
+      "equivalent": false,
+      "conflict": true,
+      "explanation": "The two descriptions require opposite actions (switched on vs. switched off) during the same drill, resulting in a direct contradiction.",
+      "needs_review": false
+    }
+  },
+  "change": "Require every semantic decision flag; do not change threshold, weights or gold labels."
+}

@@ -22,6 +22,8 @@ from app.extraction import extract_snapshot, normalize, validate_references
 from app.ingestion import ingest_bytes
 from app.llm import get_provider
 from app.matching import MATCH_THRESHOLD, match_responsibilities, pair_similarity
+from scipy.sparse import csr_array
+from scipy.sparse.csgraph import maximum_bipartite_matching
 
 from evaluation.metrics import binary_metrics, set_metrics, summary_seconds
 
@@ -42,22 +44,16 @@ def finding_matches(finding: Any, expected: dict[str, str]) -> bool:
 
 
 def finding_metrics(findings: list[Any], labels: list[dict[str, str]]) -> dict[str, Any]:
-    used: set[int] = set()
+    edges = [[finding_matches(finding, label) for finding in findings] for label in labels]
+    assignment = maximum_bipartite_matching(csr_array(edges, dtype=bool), perm_type="column") if labels and findings else [-1] * len(labels)
+    used: set[int] = {int(index) for index in assignment if index >= 0}
     matched: set[str] = set()
     missing = []
     for index, label in enumerate(labels):
-        candidate = next(
-            (
-                i
-                for i, finding in enumerate(findings)
-                if i not in used and finding_matches(finding, label)
-            ),
-            None,
-        )
-        if candidate is None:
+        candidate = assignment[index]
+        if candidate < 0:
             missing.append(label)
         else:
-            used.add(candidate)
             matched.add(f"expected:{index}")
     extras = [
         finding.model_dump(mode="json") for i, finding in enumerate(findings) if i not in used
