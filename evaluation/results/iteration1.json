@@ -1,0 +1,440 @@
+{
+  "generated_at": "2026-11-03T06:00:36.111212+00:00",
+  "dataset_ids": [
+    "orgdiff-matching-v1",
+    "sever-lab-v1"
+  ],
+  "python": "3.12.14",
+  "platform": "Windows",
+  "threshold": 0.58,
+  "limitations": [
+    "Tiny manually authored synthetic regression set, not a held-out production benchmark.",
+    "Pairwise baseline TF-IDF fits the two compared texts; corpus matching fits both complete snapshots.",
+    "Evidence validity is exact source/quote verification, not semantic entailment.",
+    "Hybrid candidate retrieval inspects only a bounded lexical shortlist and may miss translations."
+  ],
+  "methods": {
+    "exact": {
+      "status": "completed",
+      "elapsed_seconds": 0.014814199999818811,
+      "pair_metrics": {
+        "sample_count": 14,
+        "true_positives": 4,
+        "false_positives": 0,
+        "false_negatives": 4,
+        "true_negatives": 6,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666
+      },
+      "pair_errors": [
+        {
+          "id": "payroll_paraphrase",
+          "expected": true,
+          "predicted": false,
+          "similarity": 0.0
+        },
+        {
+          "id": "support_paraphrase",
+          "expected": true,
+          "predicted": false,
+          "similarity": 0.0
+        },
+        {
+          "id": "cross_language",
+          "expected": true,
+          "predicted": false,
+          "similarity": 0.0
+        },
+        {
+          "id": "ru_kk_translation",
+          "expected": true,
+          "predicted": false,
+          "similarity": 0.0
+        }
+      ],
+      "corpus_matching_metrics": {
+        "sample_count": 6,
+        "true_positives": 3,
+        "false_positives": 0,
+        "false_negatives": 3,
+        "true_negatives": 0,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "predicted_pairs": [
+          "b_incident|a_incident",
+          "b_support|a_support",
+          "b_train|a_train"
+        ]
+      },
+      "finding_metrics": {
+        "sample_count": 12,
+        "true_positives": 6,
+        "false_positives": 4,
+        "false_negatives": 2,
+        "true_negatives": 0,
+        "precision": 0.6,
+        "recall": 0.75,
+        "f1": 0.6666666666666665,
+        "missed_findings": [
+          {
+            "category": "TRANSFERRED_FUNCTION",
+            "before_id": "b_report",
+            "after_id": "a_report"
+          },
+          {
+            "category": "RENAMED_ROLE",
+            "before_id": "b_proc",
+            "after_id": "a_proc"
+          }
+        ],
+        "extra_findings": [
+          {
+            "id": "2b65960e-709c-403d-8062-9f0e4047dcdd",
+            "category": "INSUFFICIENT_EVIDENCE",
+            "title": "Эквивалент функции не найден: Подготовка управленческой отчётности",
+            "department": "Финансовый отдел",
+            "before": "Финансовый отдел / Финансовый аналитик",
+            "after": "Эквивалент в документах после не найден",
+            "explanation": "В документах после не найден эквивалент. Полнота этих документов не подтверждена, поэтому исчезновение функции не доказано.",
+            "evidence": [
+              {
+                "block_id": "benchmark-before:11",
+                "document_id": "benchmark-before",
+                "document_name": "sever_before.json",
+                "location": "responsibilities[0]",
+                "quote": "Подготовка управленческой отчётности"
+              }
+            ],
+            "confidence": "insufficient",
+            "risk": "medium",
+            "next_step": "Запросите полный регламент после реорганизации и уточните нового владельца функции.",
+            "review_status": "pending",
+            "before_responsibility_ids": [
+              "b_report"
+            ],
+            "after_responsibility_ids": [],
+            "matching_method": "exact",
+            "similarity": 0.0
+          },
+          {
+            "id": "59e39dd0-38ce-4cb2-81b3-c46111cd6594",
+            "category": "INSUFFICIENT_EVIDENCE",
+            "title": "Эквивалент функции не найден: Согласование закупок",
+            "department": "Операционный отдел",
+            "before": "Операционный отдел / Специалист по закупкам",
+            "after": "Эквивалент в документах после не найден",
+            "explanation": "В документах после не найден эквивалент. Полнота этих документов не подтверждена, поэтому исчезновение функции не доказано.",
+            "evidence": [
+              {
+                "block_id": "benchmark-before:12",
+                "document_id": "benchmark-before",
+                "document_name": "sever_before.json",
+                "location": "responsibilities[1]",
+                "quote": "Согласование закупок"
+              }
+            ],
+            "confidence": "insufficient",
+            "risk": "medium",
+            "next_step": "Запросите полный регламент после реорганизации и уточните нового владельца функции.",
+            "review_status": "pending",
+            "before_responsibility_ids": [
+              "b_proc"
+            ],
+            "after_responsibility_ids": [],
+            "matching_method": "exact",
+            "similarity": 0.0
+          },
+          {
+            "id": "8928a354-9174-4e33-8c49-67383d2a1f19",
+            "category": "INSUFFICIENT_EVIDENCE",
+            "title": "Эквивалент функции не найден: Расчёт заработной платы",
+            "department": "Финансовый отдел",
+            "before": "Финансовый отдел / Финансовый аналитик",
+            "after": "Эквивалент в документах после не найден",
+            "explanation": "В документах после не найден эквивалент. Полнота этих документов не подтверждена, поэтому исчезновение функции не доказано.",
+            "evidence": [
+              {
+                "block_id": "benchmark-before:13",
+                "document_id": "benchmark-before",
+                "document_name": "sever_before.json",
+                "location": "responsibilities[2]",
+                "quote": "Расчёт заработной платы"
+              }
+            ],
+            "confidence": "insufficient",
+            "risk": "medium",
+            "next_step": "Запросите полный регламент после реорганизации и уточните нового владельца функции.",
+            "review_status": "pending",
+            "before_responsibility_ids": [
+              "b_pay"
+            ],
+            "after_responsibility_ids": [],
+            "matching_method": "exact",
+            "similarity": 0.0
+          },
+          {
+            "id": "436105d4-6db0-4979-8121-10fce56f73f9",
+            "category": "INSUFFICIENT_EVIDENCE",
+            "title": "Возможно новая функция: Расчет заработной платы сотрудников",
+            "department": "Финансовый отдел",
+            "before": "Эквивалент в документах до не найден",
+            "after": "Финансовый отдел / Финансовый аналитик",
+            "explanation": "Обязанность присутствует после, но полнота документов до не подтверждена. Её появление требует проверки.",
+            "evidence": [
+              {
+                "block_id": "benchmark-after:13",
+                "document_id": "benchmark-after",
+                "document_name": "sever_after.json",
+                "location": "responsibilities[2]",
+                "quote": "Расчет заработной платы сотрудников"
+              }
+            ],
+            "confidence": "insufficient",
+            "risk": "low",
+            "next_step": "Подтвердите, что функция отсутствовала в прежнем полном регламенте.",
+            "review_status": "pending",
+            "before_responsibility_ids": [],
+            "after_responsibility_ids": [
+              "a_pay"
+            ],
+            "matching_method": "exact",
+            "similarity": null
+          }
+        ],
+        "finding_count": 10
+      },
+      "evidence": {
+        "reference_count": 12,
+        "valid_reference_count": 12,
+        "valid_reference_fraction": 1.0,
+        "findings_with_evidence_fraction": 1.0
+      }
+    },
+    "tfidf": {
+      "status": "completed",
+      "elapsed_seconds": 0.05348229999981413,
+      "pair_metrics": {
+        "sample_count": 14,
+        "true_positives": 5,
+        "false_positives": 1,
+        "false_negatives": 3,
+        "true_negatives": 5,
+        "precision": 0.8333333333333334,
+        "recall": 0.625,
+        "f1": 0.7142857142857143
+      },
+      "pair_errors": [
+        {
+          "id": "support_paraphrase",
+          "expected": true,
+          "predicted": false,
+          "similarity": 0.5782649711090855
+        },
+        {
+          "id": "cross_language",
+          "expected": true,
+          "predicted": false,
+          "similarity": 0.0
+        },
+        {
+          "id": "ru_kk_translation",
+          "expected": true,
+          "predicted": false,
+          "similarity": 0.0
+        },
+        {
+          "id": "negation",
+          "expected": false,
+          "predicted": true,
+          "similarity": 0.6224029026446086
+        }
+      ],
+      "corpus_matching_metrics": {
+        "sample_count": 6,
+        "true_positives": 6,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "true_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "predicted_pairs": [
+          "b_incident|a_incident",
+          "b_pay|a_pay",
+          "b_proc|a_proc",
+          "b_report|a_report",
+          "b_support|a_support",
+          "b_train|a_train"
+        ]
+      },
+      "finding_metrics": {
+        "sample_count": 8,
+        "true_positives": 8,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "true_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "missed_findings": [],
+        "extra_findings": [],
+        "finding_count": 8
+      },
+      "evidence": {
+        "reference_count": 12,
+        "valid_reference_count": 12,
+        "valid_reference_fraction": 1.0,
+        "findings_with_evidence_fraction": 1.0
+      }
+    },
+    "hybrid": {
+      "status": "completed",
+      "elapsed_seconds": 43.713272699999834,
+      "pair_metrics": {
+        "sample_count": 14,
+        "true_positives": 8,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "true_negatives": 6,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "pair_errors": [],
+      "corpus_matching_metrics": {
+        "sample_count": 6,
+        "true_positives": 6,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "true_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "predicted_pairs": [
+          "b_incident|a_incident",
+          "b_pay|a_pay",
+          "b_proc|a_proc",
+          "b_report|a_report",
+          "b_support|a_support",
+          "b_train|a_train"
+        ]
+      },
+      "finding_metrics": {
+        "sample_count": 9,
+        "true_positives": 7,
+        "false_positives": 1,
+        "false_negatives": 1,
+        "true_negatives": 0,
+        "precision": 0.875,
+        "recall": 0.875,
+        "f1": 0.875,
+        "missed_findings": [
+          {
+            "category": "TRANSFERRED_FUNCTION",
+            "before_id": "b_report",
+            "after_id": "a_report"
+          }
+        ],
+        "extra_findings": [
+          {
+            "id": "e1cea747-674c-42c5-a6fd-5ecaf55ecc8d",
+            "category": "INSUFFICIENT_EVIDENCE",
+            "title": "Эквивалент функции не найден: Подготовка управленческой отчётности",
+            "department": "Финансовый отдел",
+            "before": "Финансовый отдел / Финансовый аналитик",
+            "after": "Эквивалент в документах после не найден",
+            "explanation": "В документах после не найден эквивалент. Полнота этих документов не подтверждена, поэтому исчезновение функции не доказано.",
+            "evidence": [
+              {
+                "block_id": "benchmark-before:11",
+                "document_id": "benchmark-before",
+                "document_name": "sever_before.json",
+                "location": "responsibilities[0]",
+                "quote": "Подготовка управленческой отчётности"
+              }
+            ],
+            "confidence": "insufficient",
+            "risk": "medium",
+            "next_step": "Запросите полный регламент после реорганизации и уточните нового владельца функции.",
+            "review_status": "pending",
+            "before_responsibility_ids": [
+              "b_report"
+            ],
+            "after_responsibility_ids": [],
+            "matching_method": "hybrid",
+            "similarity": 0.0
+          }
+        ],
+        "finding_count": 8
+      },
+      "evidence": {
+        "reference_count": 11,
+        "valid_reference_count": 11,
+        "valid_reference_fraction": 1.0,
+        "findings_with_evidence_fraction": 1.0
+      }
+    },
+    "embeddings": {
+      "status": "not_installed",
+      "reason": "No extra model downloaded; optional future experiment",
+      "pair_metrics": null
+    }
+  },
+  "local_model": {
+    "provider": "llamacpp",
+    "model": "orgdiff-qwen",
+    "context_size": 4096,
+    "max_output_tokens": 1800,
+    "available": true,
+    "model_available": true
+  },
+  "structured_ingestion_seconds": 0.002709600000343926,
+  "structured_entity_counts": {
+    "before": {
+      "departments": 5,
+      "positions": 6,
+      "responsibilities": 7
+    },
+    "after": {
+      "departments": 5,
+      "positions": 6,
+      "responsibilities": 8
+    }
+  },
+  "coverage_regression": {
+    "method": "tfidf",
+    "before_coverage": "complete",
+    "after_coverage": "complete",
+    "removed_archive_found": true,
+    "added_quality_found": true
+  },
+  "llm_extraction": {
+    "status": "completed",
+    "elapsed_seconds": 2.189251900000272,
+    "metrics": {
+      "sample_count": 4,
+      "true_positives": 2,
+      "false_positives": 1,
+      "false_negatives": 1,
+      "true_negatives": 0,
+      "precision": 0.6666666666666666,
+      "recall": 0.6666666666666666,
+      "f1": 0.6666666666666666
+    },
+    "predicted_entities": [
+      "department:финансовый отдел",
+      "position:финансовый аналитик",
+      "responsibility:финансовый аналитик готовит ежемесячную управленческую отчетность"
+    ],
+    "warnings": [],
+    "source_reference_count": 3
+  },
+  "inference_latency_seconds": {
+    "count": 29,
+    "mean": 1.5767700793102417,
+    "p50": 1.5258628999999928,
+    "max": 3.2641404999994847
+  }
+}

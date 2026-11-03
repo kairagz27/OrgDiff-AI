@@ -1,0 +1,181 @@
+{
+  "side": "before",
+  "coverage": "partial",
+  "departments": [
+    {
+      "id": "b_exec",
+      "name": "Дирекция",
+      "description": "Управление компанией"
+    },
+    {
+      "id": "b_fin",
+      "name": "Финансовый отдел",
+      "parent_department_id": "b_exec"
+    },
+    {
+      "id": "b_ops",
+      "name": "Операционный отдел",
+      "parent_department_id": "b_exec"
+    },
+    {
+      "id": "b_people",
+      "name": "Команда персонала",
+      "parent_department_id": "b_exec"
+    },
+    {
+      "id": "b_archive",
+      "name": "Архивная служба",
+      "parent_department_id": "b_exec"
+    }
+  ],
+  "positions": [
+    {
+      "id": "b_director",
+      "title": "Генеральный директор",
+      "department_id": "b_exec",
+      "reports_to_position_id": null,
+      "responsibility_ids": []
+    },
+    {
+      "id": "b_fin",
+      "title": "Финансовый аналитик",
+      "department_id": "b_fin",
+      "reports_to_position_id": "b_director",
+      "responsibility_ids": [
+        "b_report",
+        "b_pay",
+        "b_incident"
+      ]
+    },
+    {
+      "id": "b_proc",
+      "title": "Специалист по закупкам",
+      "department_id": "b_ops",
+      "reports_to_position_id": "b_director",
+      "responsibility_ids": [
+        "b_proc"
+      ]
+    },
+    {
+      "id": "b_support",
+      "title": "Менеджер клиентского сервиса",
+      "department_id": "b_ops",
+      "reports_to_position_id": "b_director",
+      "responsibility_ids": [
+        "b_support",
+        "b_incident"
+      ]
+    },
+    {
+      "id": "b_hr",
+      "title": "Специалист по персоналу",
+      "department_id": "b_people",
+      "reports_to_position_id": "b_director",
+      "responsibility_ids": [
+        "b_train"
+      ]
+    },
+    {
+      "id": "b_archive",
+      "title": "Архивариус",
+      "department_id": "b_archive",
+      "reports_to_position_id": "b_director",
+      "responsibility_ids": [
+        "b_archive"
+      ]
+    }
+  ],
+  "responsibilities": [
+    {
+      "id": "b_report",
+      "title": "Подготовка управленческой отчётности",
+      "description": "Финансовый аналитик готовит ежемесячную управленческую отчётность.",
+      "assigned_position_ids": [
+        "b_fin"
+      ],
+      "ownership": "exclusive"
+    },
+    {
+      "id": "b_proc",
+      "title": "Согласование закупок",
+      "description": "Специалист по закупкам согласует закупки оборудования.",
+      "assigned_position_ids": [
+        "b_proc"
+      ],
+      "ownership": "exclusive"
+    },
+    {
+      "id": "b_pay",
+      "title": "Расчёт заработной платы",
+      "description": "Финансовый аналитик рассчитывает заработную плату сотрудников.",
+      "assigned_position_ids": [
+        "b_fin"
+      ],
+      "ownership": "exclusive"
+    },
+    {
+      "id": "b_support",
+      "title": "Обработка обращений клиентов",
+      "description": "Менеджер клиентского сервиса единолично принимает окончательные решения по обращениям клиентов.",
+      "assigned_position_ids": [
+        "b_support"
+      ],
+      "ownership": "exclusive"
+    },
+    {
+      "id": "b_train",
+      "title": "Адаптация новых сотрудников",
+      "description": "Специалист по персоналу организует адаптацию новых сотрудников.",
+      "assigned_position_ids": [
+        "b_hr"
+      ],
+      "ownership": "exclusive"
+    },
+    {
+      "id": "b_incident",
+      "title": "Координация инцидентов",
+      "description": "Менеджер клиентского сервиса совместно с финансовым аналитиком координирует инциденты.",
+      "assigned_position_ids": [
+        "b_support",
+        "b_fin"
+      ],
+      "ownership": "shared"
+    },
+    {
+      "id": "b_archive",
+      "title": "Архивирование бумажных актов",
+      "description": "Архивариус хранит оригиналы бумажных актов и ведёт журнал передачи.",
+      "assigned_position_ids": [
+        "b_archive"
+      ],
+      "ownership": "exclusive"
+    }
+  ],
+  "reporting_relationships": [
+    {
+      "id": "b_rel_1",
+      "from_position_id": "b_fin",
+      "to_position_id": "b_director"
+    },
+    {
+      "id": "b_rel_2",
+      "from_position_id": "b_proc",
+      "to_position_id": "b_director"
+    },
+    {
+      "id": "b_rel_3",
+      "from_position_id": "b_support",
+      "to_position_id": "b_director"
+    },
+    {
+      "id": "b_rel_4",
+      "from_position_id": "b_hr",
+      "to_position_id": "b_director"
+    },
+    {
+      "id": "b_rel_5",
+      "from_position_id": "b_archive",
+      "to_position_id": "b_director"
+    }
+  ]
+}

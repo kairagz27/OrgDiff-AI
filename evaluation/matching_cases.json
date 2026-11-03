@@ -1,0 +1,20 @@
+{
+  "dataset_id": "orgdiff-matching-v1",
+  "description": "Manually authored synthetic pair labels; not a production or held-out benchmark.",
+  "cases": [
+    {"id": "exact_ru", "before": "Подготовка управленческой отчётности", "after": "Подготовка управленческой отчётности", "equivalent": true},
+    {"id": "case_and_space", "before": "  СОГЛАСОВАНИЕ закупок ", "after": "согласование закупок", "equivalent": true},
+    {"id": "payroll_paraphrase", "before": "Расчёт заработной платы", "after": "Расчет заработной платы сотрудников", "equivalent": true},
+    {"id": "support_paraphrase", "before": "Обработка обращений клиентов", "after": "Обработка клиентских обращений", "equivalent": true},
+    {"id": "kk_exact", "before": "Қызметкерлерді оқыту", "after": "Қызметкерлерді оқыту", "equivalent": true},
+    {"id": "en_exact", "before": "Incident coordination", "after": "incident coordination", "equivalent": true},
+    {"id": "cross_language", "before": "Составление расписания смен", "after": "Shift scheduling", "equivalent": true},
+    {"id": "ru_kk_translation", "before": "Обучение сотрудников", "after": "Қызметкерлерді оқыту", "equivalent": true},
+    {"id": "unrelated", "before": "Архивирование бумажных актов", "after": "Контроль качества данных", "equivalent": false},
+    {"id": "different_object", "before": "Расчёт заработной платы", "after": "Расчёт стоимости доставки", "equivalent": false},
+    {"id": "different_action", "before": "Подготовка отчёта о закупках", "after": "Утверждение отчёта о закупках", "equivalent": false},
+    {"id": "negation", "before": "Утверждение закупок оборудования", "after": "Запрет утверждения закупок оборудования", "equivalent": false},
+    {"id": "same_topic_different_duty", "before": "Ведение реестра клиентов", "after": "Удаление реестра клиентов", "equivalent": false},
+    {"id": "kk_different", "before": "Қызметкерлерді оқыту", "after": "Деректер сапасын бақылау", "equivalent": false}
+  ]
+}

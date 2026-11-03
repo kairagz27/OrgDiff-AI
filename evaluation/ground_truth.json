@@ -1,0 +1,31 @@
+{
+  "dataset_id": "sever-lab-v1",
+  "description": "Manually authored findings for synthetic partial snapshots. Each expected finding is identified by category and a required responsibility or department token. This answer key is not used by the pipeline.",
+  "matching_pairs": [
+    ["b_report", "a_report"],
+    ["b_proc", "a_proc"],
+    ["b_pay", "a_pay"],
+    ["b_support", "a_support"],
+    ["b_train", "a_train"],
+    ["b_incident", "a_incident"]
+  ],
+  "partial_findings": [
+    {"category": "TRANSFERRED_FUNCTION", "before_id": "b_report", "after_id": "a_report"},
+    {"category": "RENAMED_ROLE", "before_id": "b_proc", "after_id": "a_proc"},
+    {"category": "DUPLICATED_FUNCTION", "after_id": "a_support_dup"},
+    {"category": "POTENTIAL_CONFLICT", "after_id": "a_support_dup"},
+    {"category": "INSUFFICIENT_EVIDENCE", "before_id": "b_archive"},
+    {"category": "INSUFFICIENT_EVIDENCE", "after_id": "a_quality"},
+    {"category": "STRUCTURAL_CHANGE", "text_contains": "Отдел данных"},
+    {"category": "STRUCTURAL_CHANGE", "text_contains": "Архивная служба"}
+  ],
+  "complete_coverage_expectation": {
+    "category": "REMOVED_FUNCTION", "before_id": "b_archive",
+    "added_category": "ADDED_FUNCTION", "after_id": "a_quality",
+    "assumption": "Only in the benchmark copy where before.coverage and after.coverage are explicitly complete."
+  },
+  "must_not_flag": [
+    {"category": "DUPLICATED_FUNCTION", "after_id": "a_incident", "reason": "Joint incident coordination is explicitly shared."},
+    {"category": "REMOVED_FUNCTION", "before_id": "b_archive", "reason": "The ordinary demo after snapshot has partial coverage."}
+  ]
+}

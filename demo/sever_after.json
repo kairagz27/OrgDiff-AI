@@ -1,0 +1,191 @@
+{
+  "side": "after",
+  "coverage": "partial",
+  "departments": [
+    {
+      "id": "a_exec",
+      "name": "Дирекция",
+      "description": "Управление компанией"
+    },
+    {
+      "id": "a_fin",
+      "name": "Финансовый отдел",
+      "parent_department_id": "a_exec"
+    },
+    {
+      "id": "a_ops",
+      "name": "Операционный отдел",
+      "parent_department_id": "a_exec"
+    },
+    {
+      "id": "a_people",
+      "name": "Команда персонала",
+      "parent_department_id": "a_exec"
+    },
+    {
+      "id": "a_data",
+      "name": "Отдел данных",
+      "parent_department_id": "a_exec"
+    }
+  ],
+  "positions": [
+    {
+      "id": "a_director",
+      "title": "Генеральный директор",
+      "department_id": "a_exec",
+      "reports_to_position_id": null,
+      "responsibility_ids": []
+    },
+    {
+      "id": "a_fin",
+      "title": "Финансовый аналитик",
+      "department_id": "a_fin",
+      "reports_to_position_id": "a_director",
+      "responsibility_ids": [
+        "a_pay",
+        "a_incident"
+      ]
+    },
+    {
+      "id": "a_proc",
+      "title": "Координатор закупок",
+      "department_id": "a_ops",
+      "reports_to_position_id": "a_director",
+      "responsibility_ids": [
+        "a_proc"
+      ]
+    },
+    {
+      "id": "a_support",
+      "title": "Менеджер клиентского сервиса",
+      "department_id": "a_ops",
+      "reports_to_position_id": "a_director",
+      "responsibility_ids": [
+        "a_support",
+        "a_incident"
+      ]
+    },
+    {
+      "id": "a_hr",
+      "title": "Специалист по персоналу",
+      "department_id": "a_people",
+      "reports_to_position_id": "a_director",
+      "responsibility_ids": [
+        "a_train"
+      ]
+    },
+    {
+      "id": "a_data",
+      "title": "Аналитик данных",
+      "department_id": "a_data",
+      "reports_to_position_id": "a_director",
+      "responsibility_ids": [
+        "a_report",
+        "a_support_dup",
+        "a_quality"
+      ]
+    }
+  ],
+  "responsibilities": [
+    {
+      "id": "a_report",
+      "title": "Подготовка управленческой отчётности",
+      "description": "Аналитик данных готовит ежемесячную управленческую отчётность.",
+      "assigned_position_ids": [
+        "a_data"
+      ],
+      "ownership": "exclusive"
+    },
+    {
+      "id": "a_proc",
+      "title": "Согласование закупок",
+      "description": "Координатор закупок согласует закупки оборудования.",
+      "assigned_position_ids": [
+        "a_proc"
+      ],
+      "ownership": "exclusive"
+    },
+    {
+      "id": "a_pay",
+      "title": "Расчет заработной платы сотрудников",
+      "description": "Финансовый аналитик рассчитывает заработную плату сотрудников.",
+      "assigned_position_ids": [
+        "a_fin"
+      ],
+      "ownership": "exclusive"
+    },
+    {
+      "id": "a_support",
+      "title": "Обработка обращений клиентов",
+      "description": "Менеджер клиентского сервиса единолично принимает окончательные решения по обращениям клиентов.",
+      "assigned_position_ids": [
+        "a_support"
+      ],
+      "ownership": "exclusive"
+    },
+    {
+      "id": "a_support_dup",
+      "title": "Обработка обращений клиентов",
+      "description": "Аналитик данных единолично принимает окончательные решения по обращениям клиентов.",
+      "assigned_position_ids": [
+        "a_data"
+      ],
+      "ownership": "exclusive"
+    },
+    {
+      "id": "a_train",
+      "title": "Адаптация новых сотрудников",
+      "description": "Специалист по персоналу организует адаптацию новых сотрудников.",
+      "assigned_position_ids": [
+        "a_hr"
+      ],
+      "ownership": "exclusive"
+    },
+    {
+      "id": "a_incident",
+      "title": "Координация инцидентов",
+      "description": "Менеджер клиентского сервиса совместно с финансовым аналитиком координирует инциденты.",
+      "assigned_position_ids": [
+        "a_support",
+        "a_fin"
+      ],
+      "ownership": "shared"
+    },
+    {
+      "id": "a_quality",
+      "title": "Контроль качества данных",
+      "description": "Аналитик данных проверяет полноту и корректность данных в реестрах.",
+      "assigned_position_ids": [
+        "a_data"
+      ],
+      "ownership": "exclusive"
+    }
+  ],
+  "reporting_relationships": [
+    {
+      "id": "a_rel_1",
+      "from_position_id": "a_fin",
+      "to_position_id": "a_director"
+    },
+    {
+      "id": "a_rel_2",
+      "from_position_id": "a_proc",
+      "to_position_id": "a_director"
+    },
+    {
+      "id": "a_rel_3",
+      "from_position_id": "a_support",
+      "to_position_id": "a_director"
+    },
+    {
+      "id": "a_rel_4",
+      "from_position_id": "a_hr",
+      "to_position_id": "a_director"
+    },
+    {
+      "id": "a_rel_5",
+      "from_position_id": "a_data",
+      "to_position_id": "a_director"
+    }
+  ]
+}

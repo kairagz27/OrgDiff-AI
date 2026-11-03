@@ -1,0 +1,10 @@
+{
+  "dataset_id": "qwen-smoke-extraction-v1",
+  "document": "demo/qwen_smoke.docx",
+  "span_policy": "Normalized exact entity label spans. The responsibility annotation starts at the verb; including the actor is an exact-boundary error, even when the underlying fact is correct.",
+  "entities": [
+    {"kind": "department", "text": "Финансовый отдел"},
+    {"kind": "position", "text": "Финансовый аналитик"},
+    {"kind": "responsibility", "text": "готовит ежемесячную управленческую отчётность"}
+  ]
+}

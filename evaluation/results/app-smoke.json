@@ -1,0 +1,48 @@
+{
+  "mock_provider": false,
+  "started_at": 1793686579.4572463,
+  "app_health": {
+    "status": "ok",
+    "version": "0.1.0",
+    "worker_enabled": true
+  },
+  "model_health": {
+    "available": true,
+    "model_available": true,
+    "provider": "llama_cpp",
+    "model": "orgdiff-qwen",
+    "base_url": "http://127.0.0.1:8080/v1",
+    "models": [
+      "orgdiff-qwen"
+    ],
+    "message": "Модель доступна.",
+    "detail": "Модель доступна.",
+    "latency_ms": 39.3
+  },
+  "hybrid_analysis_seconds": 11.111,
+  "project_id": "34c70b2f-7253-48e8-b741-167690dad2c9",
+  "finding_count": 9,
+  "categories": [
+    "ADDED_FUNCTION",
+    "DUPLICATED_FUNCTION",
+    "POTENTIAL_CONFLICT",
+    "REMOVED_FUNCTION",
+    "RENAMED_ROLE",
+    "STRUCTURAL_CHANGE",
+    "TRANSFERRED_FUNCTION"
+  ],
+  "verified_reference_count": 31,
+  "review_saved": true,
+  "json_export": true,
+  "csv_export": true,
+  "real_docx_extraction": {
+    "project_id": "6c400819-e07f-479a-98ef-ae535d1aebcf",
+    "seconds": 2.532,
+    "departments": 1,
+    "positions": 1,
+    "responsibilities": 1,
+    "warnings": []
+  },
+  "status": "passed",
+  "total_seconds": 16.527
+}
