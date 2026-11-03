@@ -6,6 +6,8 @@ if (!(Test-Path '.venv/Scripts/python.exe')) {
     & $Python -m venv .venv
     if ($LASTEXITCODE) { throw 'Python 3.11+ is required. Pass -Python path/to/python.exe.' }
 }
+& '.venv/Scripts/python.exe' -m pip install 'pip==26.3'
+if ($LASTEXITCODE) { throw 'Local package installer update failed.' }
 & '.venv/Scripts/python.exe' -m pip install -r requirements.lock.txt
 if ($LASTEXITCODE) { throw 'Backend dependency installation failed.' }
 & '.venv/Scripts/python.exe' -m pip install -e . --no-deps
