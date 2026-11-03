@@ -1,7 +1,7 @@
 from pathlib import Path
 from urllib.parse import urlparse
 
-from pydantic import Field, field_validator
+from pydantic import Field, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -25,6 +25,12 @@ class Settings(BaseSettings):
     @field_validator("llm_base_url")
     @classmethod
     def loopback_only(cls, value: str) -> str:
+        from app.llm import validate_local_url
+
+        try:
+            value = validate_local_url(value)
+        except ValueError as exc:
+            raise ValueError("LLM endpoint must be a valid local HTTP loopback URL") from exc
         parsed = urlparse(value)
         if (
             parsed.scheme != "http"
@@ -36,6 +42,14 @@ class Settings(BaseSettings):
         ):
             raise ValueError("LLM endpoint must be a local HTTP loopback URL")
         return value.rstrip("/")
+
+    @model_validator(mode="after")
+    def context_budget(self):
+        if self.llm_context_size - self.llm_max_output_tokens < 512:
+            raise ValueError(
+                "LLM_CONTEXT_SIZE must reserve at least 512 tokens beyond LLM_MAX_OUTPUT_TOKENS"
+            )
+        return self
 
 
 def make_provider(settings: Settings):

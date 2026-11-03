@@ -14,6 +14,7 @@ from pydantic import BaseModel, ValidationError
 
 logger = logging.getLogger(__name__)
 T = TypeVar("T", bound=BaseModel)
+MAX_LLM_RESPONSE_BYTES = 2 * 1024 * 1024
 
 
 class LLMError(ValueError):
@@ -27,6 +28,8 @@ class LLMProvider(Protocol):
 
 
 def validate_local_url(value: str) -> str:
+    if any(character.isspace() or ord(character) < 32 for character in value):
+        raise ValueError("LLM_BASE_URL must not contain whitespace or control characters")
     parsed = urlparse(value)
     if parsed.scheme != "http" or parsed.username or parsed.password:
         raise ValueError("LLM_BASE_URL must be an uncredentialed local HTTP URL")
@@ -39,6 +42,12 @@ def validate_local_url(value: str) -> str:
             raise ValueError("LLM_BASE_URL must use localhost or a loopback IP") from exc
     if parsed.query or parsed.fragment:
         raise ValueError("Unexpected query or fragment in LLM_BASE_URL")
+    try:
+        port = parsed.port
+    except ValueError as exc:
+        raise ValueError("Invalid local inference port") from exc
+    if port is not None and not 1 <= port <= 65535:
+        raise ValueError("Invalid local inference port")
     return value.rstrip("/")
 
 
@@ -61,6 +70,10 @@ class LocalLLMProvider:
             raise ValueError("Unknown local LLM provider")
         self.base_url = validate_local_url(base_url)
         self.model = model
+        if context_size < 1024 or max_output_tokens < 1 or context_size - max_output_tokens < 512:
+            raise ValueError("Reserve at least 512 context tokens beyond the output budget")
+        if timeout <= 0 or not 1 <= max_concurrency <= 2:
+            raise ValueError("Invalid local inference timeout or concurrency")
         self.context_size = context_size
         self.timeout = timeout
         self.max_output_tokens = max_output_tokens
@@ -79,6 +92,37 @@ class LocalLLMProvider:
             headers={"Authorization": f"Bearer {self.api_key}"} if self.api_key else {},
         )
 
+    def _request_json(
+        self, client: httpx.Client, method: str, path: str, body: dict[str, Any] | None = None
+    ) -> dict[str, Any]:
+        # Read bounded raw bytes. Reject compression rather than allowing an HTTP
+        # decompressor to allocate a large expansion before the limit is checked.
+        with client.stream(
+            method, self.base_url + path, json=body, headers={"Accept-Encoding": "identity"}
+        ) as response:
+            response.raise_for_status()
+            if response.headers.get("content-encoding", "identity").lower() not in {"", "identity"}:
+                raise LLMError(
+                    "Сжатые ответы inference server не поддерживаются. Используйте identity encoding."
+                )
+            length = response.headers.get("content-length")
+            if length is not None and (
+                not length.isascii()
+                or not length.isdecimal()
+                or int(length) > MAX_LLM_RESPONSE_BYTES
+            ):
+                raise LLMError("Ответ inference server превышает допустимый размер.")
+            content = bytearray()
+            chunks = (response.content,) if response.is_stream_consumed else response.iter_raw()
+            for chunk in chunks:
+                if len(content) + len(chunk) > MAX_LLM_RESPONSE_BYTES:
+                    raise LLMError("Ответ inference server превышает допустимый размер.")
+                content.extend(chunk)
+        payload = json.loads(content)
+        if not isinstance(payload, dict):
+            raise LLMError("Inference server вернул JSON неверного типа.")
+        return payload
+
     def health(self) -> dict[str, Any]:
         result: dict[str, Any] = {
             "available": False,
@@ -91,9 +135,7 @@ class LocalLLMProvider:
         try:
             path = "/api/tags" if self.provider == "ollama" else "/models"
             with self._client(timeout=4) as client:
-                response = client.get(self.base_url + path)
-                response.raise_for_status()
-                payload = response.json()
+                payload = self._request_json(client, "GET", path)
             models = (
                 [item.get("name", "") for item in payload.get("models", [])]
                 if self.provider == "ollama"
@@ -107,7 +149,7 @@ class LocalLLMProvider:
                 if self.model in models
                 else "Сервер доступен, выбранная модель не загружена.",
             )
-        except (httpx.HTTPError, ValueError, TypeError, AttributeError):
+        except (httpx.HTTPError, ValueError, TypeError, AttributeError, RecursionError):
             result["message"] = (
                 "Локальный inference server недоступен. Проверьте его запуск и адрес."
             )
@@ -162,12 +204,7 @@ class LocalLLMProvider:
             for attempt in range(2):
                 try:
                     with self._client() as client:
-                        response = client.post(self.base_url + path, json=body)
-                    if response.status_code in {429, 502, 503, 504} and attempt == 0:
-                        time.sleep(0.3)
-                        continue
-                    response.raise_for_status()
-                    payload = response.json()
+                        payload = self._request_json(client, "POST", path, body)
                     if self.provider == "ollama":
                         content = payload["message"]["content"]
                     else:
@@ -195,12 +232,20 @@ class LocalLLMProvider:
                 except httpx.TimeoutException as exc:
                     # Retrying a long generation would double resource usage; surface timeout.
                     raise LLMError("Истёк таймаут локальной модели.") from exc
+                except httpx.HTTPStatusError as exc:
+                    if exc.response.status_code in {429, 502, 503, 504} and attempt == 0:
+                        time.sleep(0.3)
+                        continue
+                    raise LLMError(
+                        "Локальная модель вернула ошибку HTTP; проверьте её доступность."
+                    ) from exc
                 except (
                     httpx.HTTPError,
                     KeyError,
                     IndexError,
                     TypeError,
                     json.JSONDecodeError,
+                    RecursionError,
                 ) as exc:
                     raise LLMError(
                         "Модель не вернула корректный structured JSON; проверьте настройки сервера."
