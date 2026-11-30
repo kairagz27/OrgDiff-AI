@@ -37,7 +37,11 @@ powershell -ExecutionPolicy Bypass -File scripts/start-model.ps1
 Invoke-RestMethod http://127.0.0.1:8080/health
 ```
 
-The script launches a hidden helper process, writes its PID and logs to ignored `.local`, binds to loopback, uses one slot and a 4096-token context, and reuses the existing weights. It changes only its process environment. It does not modify Windows, WSL, firewall or global PATH settings. If the desired port already has a listener, it leaves that process alone.
+The script launches a hidden helper process, writes its PID and logs to ignored `.local`, binds to loopback, and reuses the existing weights. It reads `.env` as UTF-8, so existing paths with non-ASCII characters work in Windows PowerShell. Explicit process environment variables take precedence over `.env`, matching the application's configuration. The launcher preserves argument boundaries for paths, aliases and existing bearer keys containing spaces, quotes or backslashes; it does not print the key.
+
+The server alias and context follow `LLM_MODEL` and `LLM_CONTEXT_SIZE`; the defaults remain `orgdiff-qwen` and 4096 tokens. The port follows the loopback `/v1` address in `LLM_BASE_URL`. An explicit `-Port` remains available and takes precedence, with a warning when it differs from the application's configured address. Set the application to the same address before testing model availability. IPv6 loopback uses an IPv6 bind. One inference slot remains the resource-conscious default. Context must stay between 1024 and 32768 tokens and reserve at least 512 tokens beyond `LLM_MAX_OUTPUT_TOKENS`; larger valid settings can still require more VRAM than is available.
+
+Use this launcher with `LLM_PROVIDER=llamacpp` or `llama_cpp`. If Ollama or LM Studio is selected, use that existing runtime instead; the helper rejects a different provider before loading another model. It changes only its process environment and its ignored local key/log/PID files. It does not modify Windows, WSL, firewall or global PATH settings. If the desired port already has a listener, it leaves that process alone.
 
 On the audited machine, the final local server uses a bearer key. `get_provider(Settings())` reads `LLM_API_KEY` from ignored `.env`. Do not hardcode that key in scripts, screenshots or reports. Health checks through the application include the configured authorization.
 
@@ -59,7 +63,7 @@ Reproducible direct checks using the same production provider and parsers:
 .\.venv\Scripts\python.exe -X utf8 scripts/smoke_local_model.py --full
 ```
 
-The public artifacts in `docs/evidence/qwen-smoke.json` and `docs/evidence/docx-extraction.json` contain measured real-model results with synthetic documents. The full Word extraction retains heading context and still reports unsupported facts honestly.
+New runs write to ignored `.local/qwen-smoke.json` or `.local/docx-extraction.json` by default. Use `--output` when a separate destination is required. The public artifacts in `docs/evidence/qwen-smoke.json` and `docs/evidence/docx-extraction.json` are historical measured results with synthetic documents; routine verification does not overwrite them. The full Word extraction retains heading context and still reports unsupported facts honestly.
 
 ## Troubleshooting
 
@@ -67,6 +71,8 @@ The public artifacts in `docs/evidence/qwen-smoke.json` and `docs/evidence/docx-
 | --- | --- |
 | Server unavailable | Check its process, loopback port and `.local/logs/model.stderr.log`. |
 | Model missing | Compare `LLM_MODEL` to the server's model IDs, not just the GGUF filename. |
+| Custom port or alias ignored | Use the matching `LLM_BASE_URL` and `LLM_MODEL` in both application and launcher environments; process environment variables override `.env`. |
+| Launcher rejects configuration | Check that the provider is llama.cpp, the base URL is loopback HTTP ending in `/v1`, and the context/output budget leaves 512 tokens for input. |
 | CUDA DLL load error | Set `LLAMA_CUDA_DIR` to the directory containing the existing compatible CUDA runtime DLLs. |
 | Context-budget failure | Reduce document chunk size or output budget; context includes instructions and schema. |
 | Truncated or invalid JSON | Inspect output limits and structured-output support. Do not accept partial records as valid extraction. |

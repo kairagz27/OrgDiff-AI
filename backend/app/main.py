@@ -27,6 +27,7 @@ from app.api_schemas import (
 )
 from app.config import Settings, make_provider
 from app.database import Base, build_database
+from app.ingestion import MAX_UPLOAD_BYTES
 from app.logging_config import configure_logging
 from app.models import Document, FindingRecord, Job, Project, Snapshot, uid
 from app.schemas import OrganizationSnapshot
@@ -51,6 +52,9 @@ def create_app(
     settings: Settings | None = None, *, initialize_database: bool = False, provider=None
 ) -> FastAPI:
     settings = settings or Settings()
+    upload_limit = min(settings.max_upload_mb * 1024 * 1024, MAX_UPLOAD_BYTES)
+    request_limit = upload_limit + 1024 * 1024
+    upload_limit_mb = upload_limit // (1024 * 1024)
     engine, sessions = build_database(settings.database_url)
     if initialize_database:
         Base.metadata.create_all(engine)
@@ -68,7 +72,7 @@ def create_app(
 
     application = FastAPI(
         title="OrgDiff AI",
-        version="0.1.0",
+        version="0.1.1",
         lifespan=lifespan,
         description="Local organizational intelligence. Findings require human review.",
     )
@@ -76,9 +80,7 @@ def create_app(
     application.state.settings = settings
     application.state.worker = worker
     application.state.engine = engine
-    application.add_middleware(
-        BodyLimitMiddleware, max_bytes=(settings.max_upload_mb + 1) * 1024 * 1024
-    )
+    application.add_middleware(BodyLimitMiddleware, max_bytes=request_limit)
     origins = [
         "http://127.0.0.1:8000",
         "http://localhost:8000",
@@ -107,9 +109,7 @@ def create_app(
             )
         length = request.headers.get("content-length")
         if length is not None and (
-            not length.isascii()
-            or not length.isdecimal()
-            or int(length) > (settings.max_upload_mb + 1) * 1024 * 1024
+            not length.isascii() or not length.isdecimal() or int(length) > request_limit
         ):
             return JSONResponse({"detail": "Превышен допустимый размер запроса"}, status_code=413)
         response = await call_next(request)
@@ -150,7 +150,7 @@ def create_app(
     @application.get("/api/health")
     def health(db: Session = Depends(db_session)):
         db.execute(text("SELECT 1"))
-        return {"status": "ok", "version": "0.1.0", "worker_enabled": settings.worker_enabled}
+        return {"status": "ok", "version": "0.1.1", "worker_enabled": settings.worker_enabled}
 
     @application.get("/api/llm/health")
     def llm_health():
@@ -167,7 +167,7 @@ def create_app(
             key: value
             for key, value in settings.model_dump(mode="json").items()
             if key.startswith("llm_") and key != "llm_api_key"
-        } | {"max_upload_mb": settings.max_upload_mb, "local_only": True}
+        } | {"max_upload_mb": upload_limit_mb, "local_only": True}
 
     @application.get("/api/projects", response_model=list[ProjectOut])
     def projects(db: Session = Depends(db_session)):
@@ -260,9 +260,9 @@ def create_app(
         with mutation_lock:
             project_or_404(db, project_id)
             require_idle(db, project_id)
-            data = file.file.read(settings.max_upload_mb * 1024 * 1024 + 1)
-            if len(data) > settings.max_upload_mb * 1024 * 1024:
-                raise HTTPException(413, f"Максимальный размер файла: {settings.max_upload_mb} МБ")
+            data = file.file.read(upload_limit + 1)
+            if len(data) > upload_limit:
+                raise HTTPException(413, f"Максимальный размер файла: {upload_limit_mb} МБ")
             doc = store_document(db, project_id, side, file.filename or "", data, settings.data_dir)
             try:
                 db.commit()
