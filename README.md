@@ -113,7 +113,7 @@ tests extraction, retrieval, matching and abstention separately.
 
 ## Project links
 
-[Changelog](CHANGELOG.md) · [Verification history](docs/VERIFICATION.md) ·
+[Release notes](docs/RELEASE_NOTES_v0.1.1.md) · [Changelog](CHANGELOG.md) ·
 [Report a security issue](SECURITY.md) · [Open an issue](https://github.com/kairagz27/OrgDiff-AI/issues)
 
 Copyright © 2026 OrgDiff AI contributors. Original project files are licensed

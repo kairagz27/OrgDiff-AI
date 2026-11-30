@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.1.1 — 2026-11-30
+
+- Present the product with a walkthrough, real screenshots and documented
+  evaluation limits. Add AGPL-3.0-only licensing and a security reporting policy.
+- Require a real normalized text match before skipping semantic adjudication.
+  Empty normalized strings no longer count as exact matches.
+- Use the effective upload limit consistently in API settings and validation.
+  Align the llama.cpp launcher with the configured local model, port and context.
+- Keep loading, error and empty UI states distinct in the demo and workspace.
+
+See the [release notes](docs/RELEASE_NOTES_v0.1.1.md) for verification and limits.
+
 ## 0.1.0 — 2026-11-03
 
 Experimental local organizational-change review with source evidence and human
