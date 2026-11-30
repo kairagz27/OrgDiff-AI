@@ -46,7 +46,10 @@ def similarity_matrix(before: list[str], after: list[str], method: str = "tfidf"
     if method == "exact":
         return np.array(
             [
-                [float(normalized[i] == normalized[len(before) + j]) for j in range(len(after))]
+                [
+                    float(bool(normalized[i]) and normalized[i] == normalized[len(before) + j])
+                    for j in range(len(after))
+                ]
                 for i in range(len(before))
             ]
         )
@@ -102,6 +105,11 @@ def match_responsibilities(
         raise ValueError("Hybrid matching requires the real local LLM provider")
     before_text = [f"{r.title} {r.description}".strip() for r in before]
     after_text = [f"{r.title} {r.description}".strip() for r in after]
+    normalized_before = [normalize(text) for text in before_text]
+    exact_after: dict[str, int] = {}
+    for index, text in enumerate(after_text):
+        if key := normalize(text):
+            exact_after.setdefault(key, index)
     matrix = similarity_matrix(before_text, after_text, method)
     decisions = 0
     result = []
@@ -114,17 +122,24 @@ def match_responsibilities(
         order = np.argsort(-matrix[i], kind="stable")
         best = int(order[0])
         score = float(matrix[i, best])
+        exact_index = exact_after.get(normalized_before[i])
+        if method == "hybrid" and exact_index is not None:
+            best, score = exact_index, 1.0
         conflict_index: int | None = None
         conflict_explanation = ""
         needs_review = False
         review_reason = ""
-        if method == "hybrid" and score < 0.999999:
+        # TF-IDF feature bags can collide for different text (including step order).
+        # Only an actual nonempty normalized equality can bypass adjudication.
+        if method == "hybrid" and exact_index is None:
             accepted: int | None = None
             # Top three lexical candidates, maximum 36 local calls per analysis.
             for j in order[:3]:
                 if decisions >= MAX_HYBRID_PAIRS:
                     needs_review = True
-                    review_reason = "Достигнут лимит семантических проверок; оставшиеся кандидаты не проверены."
+                    review_reason = (
+                        "Достигнут лимит семантических проверок; оставшиеся кандидаты не проверены."
+                    )
                     break
                 decision = adjudicate_pair(responsibility, after[int(j)], provider)
                 decisions += 1
@@ -138,7 +153,10 @@ def match_responsibilities(
                     break
                 if decision.needs_review:
                     needs_review = True
-                    review_reason = "Недостаточно контекста для семантического сопоставления. " + decision.explanation
+                    review_reason = (
+                        "Недостаточно контекста для семантического сопоставления. "
+                        + decision.explanation
+                    )
                 if decision.conflict and conflict_index is None:
                     conflict_index = int(j)
                     conflict_explanation = decision.explanation
@@ -149,7 +167,10 @@ def match_responsibilities(
                 score = 0.0
                 if len(order) > 3:
                     needs_review = True
-                    review_reason = review_reason or "Проверен только ограниченный список кандидатов; отсутствие эквивалента не установлено."
+                    review_reason = (
+                        review_reason
+                        or "Проверен только ограниченный список кандидатов; отсутствие эквивалента не установлено."
+                    )
                 if conflict_index is not None:
                     best = conflict_index
         result.append(
@@ -159,7 +180,9 @@ def match_responsibilities(
                 score=score,
                 method=method,
                 conflict=conflict_index is not None and score == 0,
-                explanation=(review_reason if needs_review else conflict_explanation) if score == 0 else "",
+                explanation=(review_reason if needs_review else conflict_explanation)
+                if score == 0
+                else "",
                 needs_review=needs_review,
             )
         )
