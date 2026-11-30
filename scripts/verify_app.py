@@ -17,6 +17,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--base-url", default="http://127.0.0.1:8000")
     parser.add_argument("--keep", action="store_true", help="Keep synthetic projects for a live demonstration")
+    parser.add_argument("--output", type=Path, default=ROOT / ".local" / "app-smoke.json")
     args = parser.parse_args()
     if urlparse(args.base_url).hostname not in {"127.0.0.1", "localhost", "::1"}:
         raise ValueError("Only a loopback application URL is allowed")
@@ -89,7 +90,7 @@ def main():
                 for project_id in created:
                     request("DELETE", f"/api/projects/{project_id}")
     result["total_seconds"] = round(time.time() - result["started_at"], 3)
-    output = ROOT / "evaluation/results/app-smoke.json"
+    output = args.output
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(result, ensure_ascii=False, indent=2))

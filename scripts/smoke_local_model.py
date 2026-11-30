@@ -26,6 +26,7 @@ def main() -> None:
     parser.add_argument(
         "--full", action="store_true", help="Exercise both multi-role Word fixtures"
     )
+    parser.add_argument("--output", type=Path, help="Write the run report outside the archived evidence")
     args = parser.parse_args()
     provider = get_provider(Settings(_env_file=ROOT / ".env"))
     health = provider.health()
@@ -88,8 +89,8 @@ def main() -> None:
         )
     output["inference_latencies_seconds"] = provider.latencies
     output["smoke_passed"] = not failed
-    destination = (
-        ROOT / "docs" / "evidence" / ("docx-extraction.json" if args.full else "qwen-smoke.json")
+    destination = args.output or ROOT / ".local" / (
+        "docx-extraction.json" if args.full else "qwen-smoke.json"
     )
     destination.parent.mkdir(parents=True, exist_ok=True)
     destination.write_text(
