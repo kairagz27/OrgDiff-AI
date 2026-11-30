@@ -11,7 +11,7 @@ if (!(Test-Path '.venv/Scripts/python.exe')) {
     if ($LASTEXITCODE) { throw 'Python 3.12+ is required. Pass -Python path/to/python.exe.' }
 }
 & '.venv/Scripts/python.exe' -c 'import sys; sys.exit(0 if sys.version_info >= (3, 12) else 1)'
-if ($LASTEXITCODE) { throw 'The v0.1.0 pinned NumPy/SciPy dependencies require Python 3.12+. Recreate the project venv with a compatible interpreter.' }
+if ($LASTEXITCODE) { throw 'The pinned NumPy/SciPy dependencies require Python 3.12+. Recreate the project venv with a compatible interpreter.' }
 & '.venv/Scripts/python.exe' -m pip install 'pip==26.3'
 if ($LASTEXITCODE) { throw 'Local package installer update failed.' }
 & '.venv/Scripts/python.exe' -m pip install -r requirements.lock.txt
@@ -24,8 +24,5 @@ if ($Pnpm) {
 } else {
     & (Join-Path $PSScriptRoot 'frontend.ps1') install --frozen-lockfile
 }
-if (Test-Path '.env') {
-    Write-Output 'Ready. Existing .env preserved. Run scripts/start-model.ps1 and scripts/start.ps1.'
-} else {
-    Write-Output 'Ready. Copy .env.example to .env, set existing model paths, then run scripts/start-model.ps1 and scripts/start.ps1.'
-}
+Write-Output 'Ready. For the structured demo, run scripts/frontend.ps1 build, then scripts/start.ps1.'
+Write-Output 'For optional local inference, see docs/LOCAL_MODEL_SETUP.md.'
