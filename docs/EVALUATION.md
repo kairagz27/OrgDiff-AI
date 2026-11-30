@@ -2,6 +2,11 @@
 
 ## Portfolio release evaluation
 
+The results below were measured for v0.1.0. Re-running them from a later tag
+exercises that tag's implementation. Use `v0.1.0` to reproduce the original
+matcher. The v0.1.1 fix for collisions between lexical feature vectors is covered
+by dedicated regression tests.
+
 The new release challenge is **96 static synthetic pairs in 24 family-disjoint groups**, separately authored and sealed as dataset **v1.0.1** before predictions. The split contains 24 development and 72 test rows; binary test scoring has 54 determinate rows, while 18 ambiguous rows keep null labels and have a separate review/abstention analysis. See the [dataset card](../evaluation/portfolio_v1/DATASET_CARD.md), [pre-benchmark second review](../evaluation/portfolio_v1/SECOND_REVIEW.md) and [leakage audit](DATA_LEAKAGE_AUDIT.md).
 
 ```powershell

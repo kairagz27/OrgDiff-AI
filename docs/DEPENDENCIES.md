@@ -13,7 +13,13 @@ Research date: 3 November 2026. The repository was empty at the start of the aud
 
 Heavier document orchestration frameworks, automatic OCR downloads, sentence-transformer downloads, and generative-model embeddings are not part of this MVP. TF-IDF does not translate RU/KK/EN synonyms, so cross-language equivalence remains a documented limitation and a target for local Qwen adjudication.
 
-PyMuPDF is offered under AGPL or a commercial license. Review its license before distributing a proprietary hosted derivative. python-docx and openpyxl use MIT licenses, while scikit-learn uses BSD. This repository does not change upstream licensing terms.
+OrgDiff AI's original project files are licensed under
+[AGPL-3.0-only](../LICENSE). The PDF reader uses PyMuPDF, which Artifex offers
+under AGPL v3 or a commercial license. Each upstream dependency retains its
+own terms. python-docx and openpyxl use MIT, scikit-learn uses BSD, and the
+Inter and Lora fonts provided by Fontsource use the SIL Open Font License.
+Separately installed model weights and inference runtimes have their own
+licenses. The source release includes neither model weights nor vendored dependencies.
 
 Primary sources consulted:
 
