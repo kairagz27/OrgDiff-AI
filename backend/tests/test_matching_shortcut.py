@@ -7,6 +7,7 @@ import pytest
 from app.extraction import normalize
 from app.matching import PairDecision, match_responsibilities, pair_similarity
 from app.schemas import Responsibility
+from pydantic import ValidationError
 
 ORDERED_WORKFLOW = "In this order: check panel; seal panel; check panel; unseal panel; check panel."
 REORDERED_WORKFLOW = (
@@ -114,3 +115,27 @@ def test_unicode_and_whitespace_normalized_exact_fast_path_is_preserved(left, ri
 def test_empty_normalized_text_cannot_be_a_lexical_equivalence(left, right, method):
     assert normalize(left) == normalize(right) == ""
     assert pair_similarity(left, right, method) == 0
+
+
+def test_punctuation_only_hybrid_pair_cannot_use_the_exact_shortcut():
+    provider = ControlledDecision(needs_review=True)
+    match = match_responsibilities(
+        [Responsibility(id="old", title="!!!")],
+        [Responsibility(id="new", title="???")],
+        "hybrid",
+        provider,
+    )[0]
+    assert len(provider.calls) == 1
+    assert match.after_id is None and match.needs_review
+
+
+@pytest.mark.parametrize("conflict,review", [(True, False), (False, True)])
+def test_inconsistent_semantic_true_is_rejected_with_every_required_field(conflict, review):
+    # Supplying all fields ensures the consistency validator itself is exercised.
+    with pytest.raises(ValidationError, match="equivalent pair"):
+        PairDecision(
+            equivalent=True,
+            conflict=conflict,
+            needs_review=review,
+            explanation="Controlled inconsistent response, not an incomplete JSON test.",
+        )
