@@ -20,7 +20,7 @@ beforeEach(() => {
   vi.spyOn(api, 'status').mockResolvedValue(job)
 })
 afterEach(() => vi.restoreAllMocks())
-function show(view: 'findings' | 'export') { const client = new QueryClient({ defaultOptions: { queries: { retry: false } } }); render(<QueryClientProvider client={client}><ProjectWorkspace projectId="p1" view={view} /></QueryClientProvider>) }
+function show(view: 'documents' | 'structure' | 'findings' | 'export') { const client = new QueryClient({ defaultOptions: { queries: { retry: false } } }); render(<QueryClientProvider client={client}><ProjectWorkspace projectId="p1" view={view} /></QueryClientProvider>) }
 
 describe('workspace report integrity', () => {
   it('retries the failed original method rather than the current selector default', async () => {
@@ -43,5 +43,20 @@ describe('workspace report integrity', () => {
     await user.click(screen.getByRole('button', { name: 'Открыть источник structure.csv' }))
     expect(screen.getByText('Цитата или реквизиты не совпадают с исходным блоком. Требуется проверка.')).toBeVisible()
     expect(screen.queryByText('Фрагмент найден в документе')).not.toBeInTheDocument()
+  })
+  it('waits for document and job status data before exposing an empty upload workspace', async () => {
+    vi.mocked(api.documents).mockReturnValue(new Promise(() => {}))
+    vi.mocked(api.status).mockReturnValue(new Promise(() => {}))
+    show('documents')
+    expect(await screen.findByText('Загружаем данные проекта…')).toBeVisible()
+    expect(screen.queryByText('Выберите или перетащите документы')).not.toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Анализировать' })).toBeDisabled()
+  })
+  it('does not reinterpret a failed structure query as missing organization data', async () => {
+    vi.mocked(api.snapshots).mockRejectedValue(new Error('Структура временно недоступна'))
+    show('structure')
+    expect(await screen.findByRole('alert')).toHaveTextContent('Структура временно недоступна')
+    expect(screen.queryByRole('heading', { name: 'Структуры ещё не извлечены' })).not.toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Повторить' })).toBeVisible()
   })
 })
