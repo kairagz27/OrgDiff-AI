@@ -7,10 +7,20 @@ reviewing role descriptions, reporting lines and responsibilities. Compare two
 versions of the organization, see where ownership may have moved or overlapped,
 and decide which findings to confirm before sharing a report.
 
+React · TypeScript · Python · FastAPI · SQLAlchemy · SQLite · TF-IDF · Qwen3 via llama.cpp (optional)
+
 [Run the demo](#run-the-demo) · [See the product](#see-the-product) ·
-[Measured results](#what-we-measured) · [Architecture](#how-it-works)
+[My contribution](#my-contribution) · [Architecture](#how-it-works) · [Measured results](#what-we-measured) · [Русский](README.ru.md)
 
 ![The OrgDiff workspace showing a finding, its original quotation and the human review controls](frontend/evidence/uncertainty-detail-desktop.png)
+
+## My contribution
+
+I'm **[Agzam Kairbek](https://github.com/kairagz27)**, the developer and maintainer of OrgDiff AI. My focus was giving reviewers a way to check a model-assisted finding before it became part of a report.
+
+- **Document structure and provenance.** Built the import and extraction flow around source blocks with document locations. The reviewer can inspect and edit the extracted roles and reporting lines before running a comparison. [Ingestion](backend/app/ingestion.py) · [Extraction](backend/app/extraction.py)
+- **Comparison with a local baseline.** Built candidate retrieval with exact matching and TF-IDF, plus an optional local Qwen3 step. Findings retain their source references; when the documents don't cover a responsibility, the result calls for review instead of declaring it removed. [Matching](backend/app/matching.py) · [Analysis](backend/app/analysis.py)
+- **Review, export and evaluation.** Built the workspace for reading quotations next to findings, recording review decisions and exporting them. Documented a reproducible synthetic evaluation and reported the missed ambiguities alongside the scores. [Findings panel](frontend/src/pages/components/FindingsPanel.tsx) · [Review workflow](frontend/VERIFICATION.md) · [Evaluation](docs/EVALUATION.md)
 
 ## See the product
 
@@ -71,11 +81,13 @@ flowchart LR
 
 React and TypeScript provide the workspace. FastAPI and a local SQLite database
 serve documents and persist queued jobs, snapshots and findings. A leased worker
-executes extraction and comparison. The inference adapter accepts loopback HTTP
-only. [Architecture](docs/ARCHITECTURE.md) · [AI pipeline](docs/AI_PIPELINE.md) ·
+executes extraction and comparison. Analysis uses a fixed snapshot revision so later edits can invalidate stale results. The inference adapter accepts
+loopback HTTP only. [Architecture](docs/ARCHITECTURE.md) · [AI pipeline](docs/AI_PIPELINE.md) ·
 [Local OpenAPI docs](http://127.0.0.1:8000/docs).
 
 ## What we measured
+
+The [v0.1.1 verification report](docs/RELEASE_NOTES_v0.1.1.md#verification) records 181 Python tests, 37 frontend tests and four browser scenarios covering the demo with inference unavailable. That verifies the workflow, not model accuracy.
 
 The recorded v0.1.0 evaluation uses 96 AI-assisted synthetic pairs in Russian,
 Kazakh, English and mixed-language settings. It holds out whole case families.
